@@ -40,13 +40,11 @@ test.py
 publish.sh
 .turbo
 
-# Generated SDK output: produced by `pnpm run generate`, never committed
-sdk/typescript/*/src/
-sdk/typescript/*/openapitools.json
-sdk/typescript/*/test/sdk-manifest.json
-sdk/python/*/TikTok*ApiSdk/
-sdk/python/*/EulerApiSdk/
-sdk/python/*/pyproject.toml
-sdk/python/*/README.md
-sdk/python/*/.gitignore
-sdk/python/*/test/sdk_manifest.json
+# The generated SDK code IS committed (see .github/workflows/release.yml:
+# a release cannot publish until it is). Only the retired legacy package's
+# output stays out.
+sdk/python/legacy/EulerApiSdk/
+sdk/python/legacy/pyproject.toml
+sdk/python/legacy/README.md
+sdk/python/legacy/.gitignore
+sdk/python/legacy/test/sdk_manifest.json

@@ -16,8 +16,9 @@ import { renderTemplate } from './render-template.js';
  * key in spec/packages.json: the spec is cut down to that package's tags
  * before generation. Without it the package gets the full spec.
  *
- * Everything this writes (src/, openapitools.json, test/sdk-manifest.json) is
- * git-ignored build output; CI runs the same script.
+ * What this writes (src/, openapitools.json, test/sdk-manifest.json) is
+ * committed. CI runs the same script, and a release commits the result before
+ * it publishes.
  */
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));

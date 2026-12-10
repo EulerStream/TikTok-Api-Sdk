@@ -1,2 +1,4 @@
 openapi-python-client==0.29.1
 poetry
+# Pinned so the committed generated code does not reformat when ruff releases.
+ruff==0.14.14

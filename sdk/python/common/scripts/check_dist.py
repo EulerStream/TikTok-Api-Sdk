@@ -1,8 +1,8 @@
 """Check that a built Python SDK package actually contains its code.
 
-The generated sources are git-ignored in this repository, and Poetry leaves
-VCS-ignored files out of a build unless pyproject.toml includes them
-explicitly. A build that silently drops them still succeeds and produces a
+Poetry leaves VCS-ignored files out of a build unless pyproject.toml includes
+them explicitly, and the generated sources have been git-ignored here before
+(the legacy package still is). A build that silently drops them still succeeds and produces a
 wheel with nothing but metadata, so this script opens what `poetry build`
 wrote to dist/ and looks.
 

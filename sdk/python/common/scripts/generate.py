@@ -20,10 +20,9 @@ number back there after publishing.
 With `specPackage` the spec is cut down to that package's tags before
 generation; without it the package gets the full spec.
 
-Everything this writes into the package folder (the import package,
-pyproject.toml, README.md, .gitignore, test/sdk_manifest.json, build/) is
-git-ignored build output. CI runs the same
-script.
+What this writes into the package folder (the import package, pyproject.toml,
+README.md, .gitignore, test/sdk_manifest.json) is committed; build/ is not.
+CI runs the same script, and a release commits the result before it publishes.
 """
 
 import json
@@ -111,10 +110,9 @@ def main() -> None:
             "project_name_override": sdk["projectName"],
             "package_name_override": package,
             "package_version_override": PLACEHOLDER_VERSION,
-            # The generator cleans up its output with ruff. Its default hooks
-            # run on "." and ruff skips git-ignored folders, which is what the
-            # generated package is in this repository, so the package folder
-            # is named explicitly. The "." hooks keep formatting the rest.
+            # The generator cleans up its output with ruff. The package folder
+            # is named explicitly so ruff reaches it even where it is
+            # git-ignored (the legacy package). The "." hooks format the rest.
             "post_hooks": [
                 f"ruff check --fix-only {package}",
                 f"ruff format {package}",

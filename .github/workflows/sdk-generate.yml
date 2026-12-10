@@ -32,6 +32,18 @@ on:
       go:
         type: boolean
         default: false
+      # Commit what was generated back to the branch the run started from. The
+      # generated code is tracked, so a release sets this: the workflow then
+      # fails, and nothing is published, unless the code it is about to publish
+      # is in the repository.
+      commit:
+        type: boolean
+        default: false
+    outputs:
+      # The commit that holds the generated code: the new commit when `commit`
+      # produced one, otherwise the commit the run started from.
+      sha:
+        value: ${{ jobs.commit-generated.outputs.sha }}
     secrets:
       R2_ACCESS_KEY_ID:
         required: false
@@ -83,6 +95,20 @@ jobs:
         working-directory: sdk/typescript/${{ matrix.package }}
         run: pnpm test
 
+      # Everything generation changed in the tracked tree, as one patch. The
+      # commit-generated job applies these and commits them.
+      - name: Record generated changes
+        run: |
+          git add -A sdk/typescript/${{ matrix.package }}
+          git diff --cached --binary > "$RUNNER_TEMP/generated.patch"
+          git diff --cached --stat | tail -1
+
+      - name: Upload generated changes
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-typescript-${{ matrix.package }}
+          path: ${{ runner.temp }}/generated.patch
+
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
@@ -116,9 +142,8 @@ jobs:
         working-directory: sdk/python/${{ matrix.package }}
         run: python3 ../common/scripts/generate.py
 
-      # The generated sources are git-ignored, and Poetry drops VCS-ignored files
-      # unless pyproject.toml includes them. check_dist.py opens the built wheel
-      # and sdist and fails if the code is not in them.
+      # check_dist.py opens the built wheel and sdist and fails if the code is
+      # not in them.
       - name: Build
         working-directory: sdk/python/${{ matrix.package }}
         run: |
@@ -130,6 +155,20 @@ jobs:
         run: |
           python3 test/test_basic.py
           python3 test/test_surface.py
+
+      # Everything generation changed in the tracked tree, as one patch. The
+      # commit-generated job applies these and commits them.
+      - name: Record generated changes
+        run: |
+          git add -A sdk/python/${{ matrix.package }}
+          git diff --cached --binary > "$RUNNER_TEMP/generated.patch"
+          git diff --cached --stat | tail -1
+
+      - name: Upload generated changes
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-python-${{ matrix.package }}
+          path: ${{ runner.temp }}/generated.patch
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
@@ -217,6 +256,20 @@ jobs:
         working-directory: sdk/csharp/test
         run: dotnet test -c Release
 
+      # Everything generation changed in the tracked tree, as one patch. The
+      # commit-generated job applies these and commits them.
+      - name: Record generated changes
+        run: |
+          git add -A sdk/csharp
+          git diff --cached --binary > "$RUNNER_TEMP/generated.patch"
+          git diff --cached --stat | tail -1
+
+      - name: Upload generated changes
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-csharp
+          path: ${{ runner.temp }}/generated.patch
+
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
@@ -268,6 +321,20 @@ jobs:
         working-directory: sdk/java/src/generated
         run: mvn test
 
+      # Everything generation changed in the tracked tree, as one patch. The
+      # commit-generated job applies these and commits them.
+      - name: Record generated changes
+        run: |
+          git add -A sdk/java
+          git diff --cached --binary > "$RUNNER_TEMP/generated.patch"
+          git diff --cached --stat | tail -1
+
+      - name: Upload generated changes
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-java
+          path: ${{ runner.temp }}/generated.patch
+
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
@@ -317,11 +384,67 @@ jobs:
         working-directory: sdk/go
         run: go test ./... -v
 
+      # Everything generation changed in the tracked tree, as one patch. The
+      # commit-generated job applies these and commits them.
+      - name: Record generated changes
+        run: |
+          git add -A sdk/go
+          git diff --cached --binary > "$RUNNER_TEMP/generated.patch"
+          git diff --cached --stat | tail -1
+
+      - name: Upload generated changes
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-go
+          path: ${{ runner.temp }}/generated.patch
+
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: sdk-go
           path: sdk/go
+
+  # Applies every leg's patch to one checkout and pushes a single commit. The
+  # push is a plain fast-forward: if the branch moved while the run was going,
+  # it fails, and so does the release that asked for it.
+  #
+  # Needs contents: write, which a called workflow can only get from its caller.
+  commit-generated:
+    needs: [generate-typescript, generate-python, generate-csharp, generate-java, generate-go]
+    if: ${{ !cancelled() && inputs.commit && !contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download generated changes
+        uses: actions/download-artifact@v4
+        with:
+          pattern: generated-*
+          path: ${{ runner.temp }}/generated
+
+      - name: Commit and push
+        id: commit
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          while IFS= read -r patch; do
+            if [ -s "$patch" ]; then
+              echo "Applying $patch"
+              git apply --index "$patch"
+            fi
+          done < <(find "$RUNNER_TEMP/generated" -name generated.patch 2>/dev/null | sort)
+          if git diff --cached --quiet; then
+            echo "::notice::The committed SDK code already matches the spec; nothing to commit."
+          else
+            git diff --cached --stat | tail -1
+            git commit -q -m "chore: regenerate SDKs from the spec [skip ci]"
+            git push origin "HEAD:refs/heads/$BRANCH"
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   generate-examples:
     if: always()

@@ -1,0 +1,46 @@
+name: "Generate & Commit SDKs"
+
+# Regenerates the SDKs from spec/openapi.json, builds and tests them, and
+# commits the generated code to the branch the run was started from. Publishes
+# nothing and bumps no version. Run it after the spec, a template or a
+# generator pin changes.
+
+on:
+  workflow_dispatch:
+    inputs:
+      typescript:
+        type: boolean
+        default: true
+      python:
+        type: boolean
+        default: true
+      csharp:
+        type: boolean
+        default: true
+      java:
+        type: boolean
+        default: true
+      go:
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-commit-${{ github.ref }}
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+
+jobs:
+  generate:
+    uses: ./.github/workflows/sdk-generate.yml
+    with:
+      typescript: ${{ inputs.typescript }}
+      python: ${{ inputs.python }}
+      csharp: ${{ inputs.csharp }}
+      java: ${{ inputs.java }}
+      go: ${{ inputs.go }}
+      upload_examples: false
+      commit: true

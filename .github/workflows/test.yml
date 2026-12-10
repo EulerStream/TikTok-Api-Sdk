@@ -27,9 +27,9 @@ jobs:
       - name: Python build check tests
         run: python3 sdk/python/common/test/test_check_dist.py -v
 
-  # The generated TypeScript and Python code is not committed, so each package
-  # is generated here before it is tested. That also runs the LIVE package
-  # through the spec filter on every push.
+  # Each TypeScript and Python package is generated again here before it is
+  # tested, so the tests run against the current spec and templates. That also
+  # runs the LIVE package through the spec filter on every push.
   test-typescript:
     runs-on: ubuntu-latest
     strategy:

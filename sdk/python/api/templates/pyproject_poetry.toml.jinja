@@ -58,10 +58,8 @@ classifiers = [
 packages = [
     { include = "{{ package_name }}" },
 ]
-# The generated sources are git-ignored in the repository, and Poetry leaves
-# VCS-ignored files out of a build unless they are included explicitly. Without
-# these entries a build inside a git checkout ships metadata and no code.
-# common/scripts/check_dist.py verifies what was built.
+# Listed explicitly so a build ships the code whatever git tracks or ignores
+# where it runs. common/scripts/check_dist.py verifies what was built.
 include = [
     { path = "{{ package_name }}/**/*.py", format = ["sdist", "wheel"] },
     { path = "{{ package_name }}/py.typed", format = ["sdist", "wheel"] },
