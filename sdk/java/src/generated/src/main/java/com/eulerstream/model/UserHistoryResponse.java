@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -15,8 +15,8 @@ package com.eulerstream.model;
 
 import java.util.Objects;
 import com.eulerstream.model.AvailableWebcastRankName;
+import com.eulerstream.model.UserDayHistoryResponseUser;
 import com.eulerstream.model.UserHistoryPoint;
-import com.eulerstream.model.UserHistoryResponseUser;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -53,7 +53,7 @@ import com.eulerstream.JSON;
 /**
  * UserHistoryResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-09-21T01:30:55.330854-04:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
 public class UserHistoryResponse {
   public static final String SERIALIZED_NAME_CODE = "code";
   @SerializedName(SERIALIZED_NAME_CODE)
@@ -68,7 +68,7 @@ public class UserHistoryResponse {
   public static final String SERIALIZED_NAME_USER = "user";
   @SerializedName(SERIALIZED_NAME_USER)
   @javax.annotation.Nullable
-  private UserHistoryResponseUser user;
+  private UserDayHistoryResponseUser user;
 
   public static final String SERIALIZED_NAME_REGION = "region";
   @SerializedName(SERIALIZED_NAME_REGION)
@@ -126,7 +126,7 @@ public class UserHistoryResponse {
   }
 
 
-  public UserHistoryResponse user(@javax.annotation.Nullable UserHistoryResponseUser user) {
+  public UserHistoryResponse user(@javax.annotation.Nullable UserDayHistoryResponseUser user) {
     this.user = user;
     return this;
   }
@@ -136,11 +136,11 @@ public class UserHistoryResponse {
    * @return user
    */
   @javax.annotation.Nullable
-  public UserHistoryResponseUser getUser() {
+  public UserDayHistoryResponseUser getUser() {
     return user;
   }
 
-  public void setUser(@javax.annotation.Nullable UserHistoryResponseUser user) {
+  public void setUser(@javax.annotation.Nullable UserDayHistoryResponseUser user) {
     this.user = user;
   }
 
@@ -300,7 +300,7 @@ public class UserHistoryResponse {
       }
       // validate the optional field `user`
       if (jsonObj.get("user") != null && !jsonObj.get("user").isJsonNull()) {
-        UserHistoryResponseUser.validateJsonElement(jsonObj.get("user"));
+        UserDayHistoryResponseUser.validateJsonElement(jsonObj.get("user"));
       }
       if ((jsonObj.get("region") != null && !jsonObj.get("region").isJsonNull()) && !jsonObj.get("region").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `region` to be a primitive type in the JSON string but got `%s`", jsonObj.get("region").toString()));

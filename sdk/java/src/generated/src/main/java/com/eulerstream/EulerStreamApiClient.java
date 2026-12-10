@@ -4,7 +4,7 @@ import com.eulerstream.api.AccountsApi;
 import com.eulerstream.api.AnalyticsApi;
 import com.eulerstream.api.AuthenticationApi;
 import com.eulerstream.api.TikTokCaptchasApi;
-import com.eulerstream.api.TikTokGeneralApi;
+import com.eulerstream.api.TikTokLinksApi;
 import com.eulerstream.api.TikTokLiveAgenciesApi;
 import com.eulerstream.api.TikTokLiveAlertTargetsApi;
 import com.eulerstream.api.TikTokLiveAlertsApi;
@@ -15,7 +15,11 @@ import com.eulerstream.api.TikTokLiveGiftsApi;
 import com.eulerstream.api.TikTokLiveModerationApi;
 import com.eulerstream.api.TikTokLiveRankingsApi;
 import com.eulerstream.api.TikTokLiveRoomsApi;
+import com.eulerstream.api.TikTokOAuthApi;
+import com.eulerstream.api.TikTokSearchApi;
 import com.eulerstream.api.TikTokSigningApi;
+import com.eulerstream.api.TikTokSoundsApi;
+import com.eulerstream.api.TikTokTagsApi;
 import com.eulerstream.api.TikTokUsersApi;
 import com.eulerstream.api.TikTokVideosApi;
 import com.eulerstream.api.TikTokWebSocketApiApi;
@@ -43,7 +47,7 @@ public class EulerStreamApiClient {
     private final AnalyticsApi analytics;
     private final AuthenticationApi authentication;
     private final TikTokCaptchasApi captchas;
-    private final TikTokGeneralApi general;
+    private final TikTokLinksApi tikTokLinks;
     private final TikTokLiveAgenciesApi tikTokLiveAgencies;
     private final TikTokLiveAlertTargetsApi alertTargets;
     private final TikTokLiveAlertsApi alerts;
@@ -54,7 +58,11 @@ public class EulerStreamApiClient {
     private final TikTokLiveModerationApi moderation;
     private final TikTokLiveRankingsApi tikTokLiveRankings;
     private final TikTokLiveRoomsApi tikTokLiveRooms;
+    private final TikTokOAuthApi tikTokOAuth;
+    private final TikTokSearchApi tikTokSearch;
     private final TikTokSigningApi tikTokSigning;
+    private final TikTokSoundsApi tikTokSounds;
+    private final TikTokTagsApi tikTokTags;
     private final TikTokUsersApi tikTokUsers;
     private final TikTokVideosApi tikTokVideos;
     private final TikTokWebSocketApiApi tikTokWebSocketApi;
@@ -67,7 +75,7 @@ public class EulerStreamApiClient {
         this.analytics = new AnalyticsApi(apiClient);
         this.authentication = new AuthenticationApi(apiClient);
         this.captchas = new TikTokCaptchasApi(apiClient);
-        this.general = new TikTokGeneralApi(apiClient);
+        this.tikTokLinks = new TikTokLinksApi(apiClient);
         this.tikTokLiveAgencies = new TikTokLiveAgenciesApi(apiClient);
         this.alertTargets = new TikTokLiveAlertTargetsApi(apiClient);
         this.alerts = new TikTokLiveAlertsApi(apiClient);
@@ -78,7 +86,11 @@ public class EulerStreamApiClient {
         this.moderation = new TikTokLiveModerationApi(apiClient);
         this.tikTokLiveRankings = new TikTokLiveRankingsApi(apiClient);
         this.tikTokLiveRooms = new TikTokLiveRoomsApi(apiClient);
+        this.tikTokOAuth = new TikTokOAuthApi(apiClient);
+        this.tikTokSearch = new TikTokSearchApi(apiClient);
         this.tikTokSigning = new TikTokSigningApi(apiClient);
+        this.tikTokSounds = new TikTokSoundsApi(apiClient);
+        this.tikTokTags = new TikTokTagsApi(apiClient);
         this.tikTokUsers = new TikTokUsersApi(apiClient);
         this.tikTokVideos = new TikTokVideosApi(apiClient);
         this.tikTokWebSocketApi = new TikTokWebSocketApiApi(apiClient);
@@ -130,12 +142,12 @@ public class EulerStreamApiClient {
     }
 
     /**
-     * Get the TikTokGeneralApi instance.
+     * Get the TikTokLinksApi instance.
      *
-     * @return the TikTokGeneralApi
+     * @return the TikTokLinksApi
      */
-    public TikTokGeneralApi general() {
-        return general;
+    public TikTokLinksApi tikTokLinks() {
+        return tikTokLinks;
     }
 
     /**
@@ -229,12 +241,48 @@ public class EulerStreamApiClient {
     }
 
     /**
+     * Get the TikTokOAuthApi instance.
+     *
+     * @return the TikTokOAuthApi
+     */
+    public TikTokOAuthApi tikTokOAuth() {
+        return tikTokOAuth;
+    }
+
+    /**
+     * Get the TikTokSearchApi instance.
+     *
+     * @return the TikTokSearchApi
+     */
+    public TikTokSearchApi tikTokSearch() {
+        return tikTokSearch;
+    }
+
+    /**
      * Get the TikTokSigningApi instance.
      *
      * @return the TikTokSigningApi
      */
     public TikTokSigningApi tikTokSigning() {
         return tikTokSigning;
+    }
+
+    /**
+     * Get the TikTokSoundsApi instance.
+     *
+     * @return the TikTokSoundsApi
+     */
+    public TikTokSoundsApi tikTokSounds() {
+        return tikTokSounds;
+    }
+
+    /**
+     * Get the TikTokTagsApi instance.
+     *
+     * @return the TikTokTagsApi
+     */
+    public TikTokTagsApi tikTokTags() {
+        return tikTokTags;
     }
 
     /**

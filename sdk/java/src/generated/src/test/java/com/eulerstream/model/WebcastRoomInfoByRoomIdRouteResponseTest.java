@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -13,6 +13,7 @@
 
 package com.eulerstream.model;
 
+import com.eulerstream.model.RoomInfoFetchApiRoute;
 import com.eulerstream.model.StableTikTokLiveUser;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;

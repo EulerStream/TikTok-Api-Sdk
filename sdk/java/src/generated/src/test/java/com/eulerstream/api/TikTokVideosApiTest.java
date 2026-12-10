@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -16,7 +16,11 @@ package com.eulerstream.api;
 import com.eulerstream.ApiException;
 import com.eulerstream.model.RetrieveAccountSelf429Response;
 import com.eulerstream.model.RetrieveAccountSelf500Response;
-import com.eulerstream.model.RetrieveTikTokVideoBasicResponse;
+import com.eulerstream.model.RetrieveTikTokVideoCaptionsResponse;
+import com.eulerstream.model.RetrieveTikTokVideoCommentRepliesResponse;
+import com.eulerstream.model.RetrieveTikTokVideoCommentsResponse;
+import com.eulerstream.model.RetrieveTikTokVideoDetailedResponse;
+import com.eulerstream.model.RetrieveTikTokVideoThumbnailResponse;
 import com.eulerstream.model.RouteImageSource;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -35,15 +39,73 @@ public class TikTokVideosApiTest {
     private final TikTokVideosApi api = new TikTokVideosApi();
 
     /**
-     * Retrieve basic public info (thumbnail, description, hashtags, music, author) for a TikTok video by its numeric video ID.
+     * Fetch the captions of a TikTok video by its numeric video ID, in the language the video is spoken in. Redirects to the caption file (WebVTT) by default; with &#x60;redirect&#x3D;false&#x60;, answers the captions parsed into their start time, end time and text, with the file&#39;s URL and language.
      *
      * @throws ApiException if the Api call fails
      */
     @Test
-    public void retrieveTikTokVideoBasicTest() throws ApiException {
+    public void retrieveTikTokVideoCaptionsTest() throws ApiException {
+        String videoId = null;
+        Boolean redirect = null;
+        String xCaptionSource = null;
+        RetrieveTikTokVideoCaptionsResponse response = api.retrieveTikTokVideoCaptions(videoId, redirect, xCaptionSource);
+        // TODO: test validations
+    }
+
+    /**
+     * Retrieve the replies to a comment on a TikTok video. Omit &#x60;cursor&#x60; for the first page; while &#x60;has_more&#x60; is true, pass the returned &#x60;cursor&#x60; back for the next. Requires the Business plan.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void retrieveTikTokVideoCommentRepliesTest() throws ApiException {
+        String videoId = null;
+        String commentId = null;
+        String cursor = null;
+        RouteImageSource xImageSource = null;
+        RetrieveTikTokVideoCommentRepliesResponse response = api.retrieveTikTokVideoCommentReplies(videoId, commentId, cursor, xImageSource);
+        // TODO: test validations
+    }
+
+    /**
+     * Retrieve the comments on a TikTok video by its numeric video ID, in TikTok&#39;s own order. The first page is open to any API key; later pages require the Business plan.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void retrieveTikTokVideoCommentsTest() throws ApiException {
+        String videoId = null;
+        Integer page = null;
+        RouteImageSource xImageSource = null;
+        RetrieveTikTokVideoCommentsResponse response = api.retrieveTikTokVideoComments(videoId, page, xImageSource);
+        // TODO: test validations
+    }
+
+    /**
+     * Retrieve a TikTok video by its numeric video ID: description, hashtags, music, covers, the video URLs with the headers to fetch them and every rendition, captions, dimensions, duration, engagement counts and the author&#39;s profile. Requires the Business plan.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void retrieveTikTokVideoDetailedTest() throws ApiException {
         String videoId = null;
         RouteImageSource xImageSource = null;
-        RetrieveTikTokVideoBasicResponse response = api.retrieveTikTokVideoBasic(videoId, xImageSource);
+        String xCaptionSource = null;
+        RetrieveTikTokVideoDetailedResponse response = api.retrieveTikTokVideoDetailed(videoId, xImageSource, xCaptionSource);
+        // TODO: test validations
+    }
+
+    /**
+     * Fetch the thumbnail URL of a TikTok video by its numeric video ID.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void retrieveTikTokVideoThumbnailTest() throws ApiException {
+        String videoId = null;
+        Boolean redirect = null;
+        RouteImageSource xImageSource = null;
+        RetrieveTikTokVideoThumbnailResponse response = api.retrieveTikTokVideoThumbnail(videoId, redirect, xImageSource);
         // TODO: test validations
     }
 

@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -21,7 +21,9 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -53,6 +55,22 @@ public class RegionOverviewTest {
     @Test
     public void leaguesTest() {
         // TODO: test leagues
+    }
+
+    /**
+     * Test the property 'rankingCreatorCounts'
+     */
+    @Test
+    public void rankingCreatorCountsTest() {
+        // TODO: test rankingCreatorCounts
+    }
+
+    /**
+     * Test the property 'leagueCreatorCounts'
+     */
+    @Test
+    public void leagueCreatorCountsTest() {
+        // TODO: test leagueCreatorCounts
     }
 
 }

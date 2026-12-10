@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -13,9 +13,13 @@
 
 package com.eulerstream.model;
 
+import com.eulerstream.model.GiftGalleryDuelInfo;
+import com.eulerstream.model.GiftGalleryOpsInfo;
 import com.eulerstream.model.GiftGalleryProgressItem;
+import com.eulerstream.model.GiftGallerySpecialList;
 import com.eulerstream.model.NormalGiftItem;
 import com.eulerstream.model.RankingLeagueLevel;
+import com.eulerstream.model.RankingLeagueName;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -98,6 +102,86 @@ public class WebcastGiftGalleryDataTest {
     @Test
     public void anchorRankingLeagueTest() {
         // TODO: test anchorRankingLeague
+    }
+
+    /**
+     * Test the property 'anchorNickName'
+     */
+    @Test
+    public void anchorNickNameTest() {
+        // TODO: test anchorNickName
+    }
+
+    /**
+     * Test the property 'anchorAvatarUrl'
+     */
+    @Test
+    public void anchorAvatarUrlTest() {
+        // TODO: test anchorAvatarUrl
+    }
+
+    /**
+     * Test the property 'galleryRankingLeague'
+     */
+    @Test
+    public void galleryRankingLeagueTest() {
+        // TODO: test galleryRankingLeague
+    }
+
+    /**
+     * Test the property 'galleryRankingIconUrl'
+     */
+    @Test
+    public void galleryRankingIconUrlTest() {
+        // TODO: test galleryRankingIconUrl
+    }
+
+    /**
+     * Test the property 'period'
+     */
+    @Test
+    public void periodTest() {
+        // TODO: test period
+    }
+
+    /**
+     * Test the property 'isNewGalleryCreator'
+     */
+    @Test
+    public void isNewGalleryCreatorTest() {
+        // TODO: test isNewGalleryCreator
+    }
+
+    /**
+     * Test the property 'opsGifts'
+     */
+    @Test
+    public void opsGiftsTest() {
+        // TODO: test opsGifts
+    }
+
+    /**
+     * Test the property 'opsInfo'
+     */
+    @Test
+    public void opsInfoTest() {
+        // TODO: test opsInfo
+    }
+
+    /**
+     * Test the property 'specialGiftLists'
+     */
+    @Test
+    public void specialGiftListsTest() {
+        // TODO: test specialGiftLists
+    }
+
+    /**
+     * Test the property 'galleryDuelInfo'
+     */
+    @Test
+    public void galleryDuelInfoTest() {
+        // TODO: test galleryDuelInfo
     }
 
 }

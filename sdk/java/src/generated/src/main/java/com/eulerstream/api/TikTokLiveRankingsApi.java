@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -31,14 +31,18 @@ import com.eulerstream.model.AvailableDatesResponse;
 import com.eulerstream.model.AvailableRankingsResponse;
 import com.eulerstream.model.AvailableWebcastRankName;
 import com.eulerstream.model.GetAvailableDates503Response;
+import com.eulerstream.model.LeaderboardRegion;
 import com.eulerstream.model.LeaderboardResponse;
 import java.time.OffsetDateTime;
 import com.eulerstream.model.RankingLeagueName;
+import com.eulerstream.model.RankingRegion;
 import com.eulerstream.model.RetrieveAccountSelf429Response;
 import com.eulerstream.model.RetrieveAccountSelf500Response;
 import com.eulerstream.model.SearchUserResponse;
+import com.eulerstream.model.UserDayHistoryResponse;
 import com.eulerstream.model.UserHistoryResponse;
 import com.eulerstream.model.UserLeaderboardsResponse;
+import com.eulerstream.model.UserStreamsResponse;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -101,7 +105,7 @@ public class TikTokLiveRankingsApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAvailableDatesCall(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull String region, @javax.annotation.Nullable RankingLeagueName league, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call getAvailableDatesCall(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull LeaderboardRegion region, @javax.annotation.Nullable RankingLeagueName league, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -152,7 +156,7 @@ public class TikTokLiveRankingsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getAvailableDatesValidateBeforeCall(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull String region, @javax.annotation.Nullable RankingLeagueName league, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getAvailableDatesValidateBeforeCall(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull LeaderboardRegion region, @javax.annotation.Nullable RankingLeagueName league, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'rankName' is set
         if (rankName == null) {
             throw new ApiException("Missing the required parameter 'rankName' when calling getAvailableDates(Async)");
@@ -185,7 +189,7 @@ public class TikTokLiveRankingsApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public AvailableDatesResponse getAvailableDates(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull String region, @javax.annotation.Nullable RankingLeagueName league) throws ApiException {
+    public AvailableDatesResponse getAvailableDates(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull LeaderboardRegion region, @javax.annotation.Nullable RankingLeagueName league) throws ApiException {
         ApiResponse<AvailableDatesResponse> localVarResp = getAvailableDatesWithHttpInfo(rankName, region, league);
         return localVarResp.getData();
     }
@@ -208,7 +212,7 @@ public class TikTokLiveRankingsApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AvailableDatesResponse> getAvailableDatesWithHttpInfo(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull String region, @javax.annotation.Nullable RankingLeagueName league) throws ApiException {
+    public ApiResponse<AvailableDatesResponse> getAvailableDatesWithHttpInfo(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull LeaderboardRegion region, @javax.annotation.Nullable RankingLeagueName league) throws ApiException {
         okhttp3.Call localVarCall = getAvailableDatesValidateBeforeCall(rankName, region, league, null);
         Type localVarReturnType = new TypeToken<AvailableDatesResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -233,7 +237,7 @@ public class TikTokLiveRankingsApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getAvailableDatesAsync(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull String region, @javax.annotation.Nullable RankingLeagueName league, final ApiCallback<AvailableDatesResponse> _callback) throws ApiException {
+    public okhttp3.Call getAvailableDatesAsync(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull LeaderboardRegion region, @javax.annotation.Nullable RankingLeagueName league, final ApiCallback<AvailableDatesResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getAvailableDatesValidateBeforeCall(rankName, region, league, _callback);
         Type localVarReturnType = new TypeToken<AvailableDatesResponse>(){}.getType();
@@ -388,7 +392,7 @@ public class TikTokLiveRankingsApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getLeaderboardCall(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull String region, @javax.annotation.Nullable OffsetDateTime date, @javax.annotation.Nullable RankingLeagueName league, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call getLeaderboardCall(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull LeaderboardRegion region, @javax.annotation.Nullable OffsetDateTime date, @javax.annotation.Nullable RankingLeagueName league, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -443,7 +447,7 @@ public class TikTokLiveRankingsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getLeaderboardValidateBeforeCall(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull String region, @javax.annotation.Nullable OffsetDateTime date, @javax.annotation.Nullable RankingLeagueName league, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getLeaderboardValidateBeforeCall(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull LeaderboardRegion region, @javax.annotation.Nullable OffsetDateTime date, @javax.annotation.Nullable RankingLeagueName league, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'rankName' is set
         if (rankName == null) {
             throw new ApiException("Missing the required parameter 'rankName' when calling getLeaderboard(Async)");
@@ -477,7 +481,7 @@ public class TikTokLiveRankingsApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public LeaderboardResponse getLeaderboard(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull String region, @javax.annotation.Nullable OffsetDateTime date, @javax.annotation.Nullable RankingLeagueName league) throws ApiException {
+    public LeaderboardResponse getLeaderboard(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull LeaderboardRegion region, @javax.annotation.Nullable OffsetDateTime date, @javax.annotation.Nullable RankingLeagueName league) throws ApiException {
         ApiResponse<LeaderboardResponse> localVarResp = getLeaderboardWithHttpInfo(rankName, region, date, league);
         return localVarResp.getData();
     }
@@ -501,7 +505,7 @@ public class TikTokLiveRankingsApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<LeaderboardResponse> getLeaderboardWithHttpInfo(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull String region, @javax.annotation.Nullable OffsetDateTime date, @javax.annotation.Nullable RankingLeagueName league) throws ApiException {
+    public ApiResponse<LeaderboardResponse> getLeaderboardWithHttpInfo(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull LeaderboardRegion region, @javax.annotation.Nullable OffsetDateTime date, @javax.annotation.Nullable RankingLeagueName league) throws ApiException {
         okhttp3.Call localVarCall = getLeaderboardValidateBeforeCall(rankName, region, date, league, null);
         Type localVarReturnType = new TypeToken<LeaderboardResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
@@ -527,7 +531,7 @@ public class TikTokLiveRankingsApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getLeaderboardAsync(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull String region, @javax.annotation.Nullable OffsetDateTime date, @javax.annotation.Nullable RankingLeagueName league, final ApiCallback<LeaderboardResponse> _callback) throws ApiException {
+    public okhttp3.Call getLeaderboardAsync(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull LeaderboardRegion region, @javax.annotation.Nullable OffsetDateTime date, @javax.annotation.Nullable RankingLeagueName league, final ApiCallback<LeaderboardResponse> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getLeaderboardValidateBeforeCall(rankName, region, date, league, _callback);
         Type localVarReturnType = new TypeToken<LeaderboardResponse>(){}.getType();
@@ -535,12 +539,11 @@ public class TikTokLiveRankingsApi {
         return localVarCall;
     }
     /**
-     * Build call for getUserHistory
-     * @param rankName  (required)
+     * Build call for getUserDayHistory
+     * @param rankName The rank type identifier (e.g. \&quot;DAILY_RANK\&quot;, \&quot;RANKING_LEAGUE\&quot;). (required)
      * @param region The leaderboard region (e.g. \&quot;US\&quot;). (required)
-     * @param anchorId TikTok numeric user id of the creator. (required)
-     * @param from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;). (required)
-     * @param to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;). (required)
+     * @param numericId TikTok numeric user id of the creator. (required)
+     * @param date The UTC rank date to retrieve (e.g. \&quot;2026-03-01\&quot;). (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -554,7 +557,7 @@ public class TikTokLiveRankingsApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getUserHistoryCall(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull String region, @javax.annotation.Nonnull String anchorId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call getUserDayHistoryCall(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull RankingRegion region, @javax.annotation.Nonnull String numericId, @javax.annotation.Nonnull OffsetDateTime date, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -571,10 +574,180 @@ public class TikTokLiveRankingsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{anchor_id}/history"
+        String localVarPath = "/webcast/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/history/{date}"
             .replace("{" + "rank_name" + "}", localVarApiClient.escapeString(rankName.toString()))
             .replace("{" + "region" + "}", localVarApiClient.escapeString(region.toString()))
-            .replace("{" + "anchor_id" + "}", localVarApiClient.escapeString(anchorId.toString()));
+            .replace("{" + "numeric_id" + "}", localVarApiClient.escapeString(numericId.toString()))
+            .replace("{" + "date" + "}", localVarApiClient.escapeString(date.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getUserDayHistoryValidateBeforeCall(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull RankingRegion region, @javax.annotation.Nonnull String numericId, @javax.annotation.Nonnull OffsetDateTime date, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'rankName' is set
+        if (rankName == null) {
+            throw new ApiException("Missing the required parameter 'rankName' when calling getUserDayHistory(Async)");
+        }
+
+        // verify the required parameter 'region' is set
+        if (region == null) {
+            throw new ApiException("Missing the required parameter 'region' when calling getUserDayHistory(Async)");
+        }
+
+        // verify the required parameter 'numericId' is set
+        if (numericId == null) {
+            throw new ApiException("Missing the required parameter 'numericId' when calling getUserDayHistory(Async)");
+        }
+
+        // verify the required parameter 'date' is set
+        if (date == null) {
+            throw new ApiException("Missing the required parameter 'date' when calling getUserDayHistory(Async)");
+        }
+
+        return getUserDayHistoryCall(rankName, region, numericId, date, _callback);
+
+    }
+
+    /**
+     * 
+     * Retrieve every intraday datapoint recorded for a creator on a given board for a single UTC date, oldest first. Consecutive points carry the day&#39;s cumulative score as it grew — the deltas between them are the creator&#39;s per-interval earnings (e.g. for an earnings-per-hour view).  Requests to catalogue endpoints do NOT count towards normal API limits.
+     * @param rankName The rank type identifier (e.g. \&quot;DAILY_RANK\&quot;, \&quot;RANKING_LEAGUE\&quot;). (required)
+     * @param region The leaderboard region (e.g. \&quot;US\&quot;). (required)
+     * @param numericId TikTok numeric user id of the creator. (required)
+     * @param date The UTC rank date to retrieve (e.g. \&quot;2026-03-01\&quot;). (required)
+     * @return UserDayHistoryResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public UserDayHistoryResponse getUserDayHistory(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull RankingRegion region, @javax.annotation.Nonnull String numericId, @javax.annotation.Nonnull OffsetDateTime date) throws ApiException {
+        ApiResponse<UserDayHistoryResponse> localVarResp = getUserDayHistoryWithHttpInfo(rankName, region, numericId, date);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * Retrieve every intraday datapoint recorded for a creator on a given board for a single UTC date, oldest first. Consecutive points carry the day&#39;s cumulative score as it grew — the deltas between them are the creator&#39;s per-interval earnings (e.g. for an earnings-per-hour view).  Requests to catalogue endpoints do NOT count towards normal API limits.
+     * @param rankName The rank type identifier (e.g. \&quot;DAILY_RANK\&quot;, \&quot;RANKING_LEAGUE\&quot;). (required)
+     * @param region The leaderboard region (e.g. \&quot;US\&quot;). (required)
+     * @param numericId TikTok numeric user id of the creator. (required)
+     * @param date The UTC rank date to retrieve (e.g. \&quot;2026-03-01\&quot;). (required)
+     * @return ApiResponse&lt;UserDayHistoryResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<UserDayHistoryResponse> getUserDayHistoryWithHttpInfo(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull RankingRegion region, @javax.annotation.Nonnull String numericId, @javax.annotation.Nonnull OffsetDateTime date) throws ApiException {
+        okhttp3.Call localVarCall = getUserDayHistoryValidateBeforeCall(rankName, region, numericId, date, null);
+        Type localVarReturnType = new TypeToken<UserDayHistoryResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * Retrieve every intraday datapoint recorded for a creator on a given board for a single UTC date, oldest first. Consecutive points carry the day&#39;s cumulative score as it grew — the deltas between them are the creator&#39;s per-interval earnings (e.g. for an earnings-per-hour view).  Requests to catalogue endpoints do NOT count towards normal API limits.
+     * @param rankName The rank type identifier (e.g. \&quot;DAILY_RANK\&quot;, \&quot;RANKING_LEAGUE\&quot;). (required)
+     * @param region The leaderboard region (e.g. \&quot;US\&quot;). (required)
+     * @param numericId TikTok numeric user id of the creator. (required)
+     * @param date The UTC rank date to retrieve (e.g. \&quot;2026-03-01\&quot;). (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getUserDayHistoryAsync(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull RankingRegion region, @javax.annotation.Nonnull String numericId, @javax.annotation.Nonnull OffsetDateTime date, final ApiCallback<UserDayHistoryResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getUserDayHistoryValidateBeforeCall(rankName, region, numericId, date, _callback);
+        Type localVarReturnType = new TypeToken<UserDayHistoryResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getUserHistory
+     * @param rankName  (required)
+     * @param region The leaderboard region (e.g. \&quot;US\&quot;). (required)
+     * @param numericId TikTok numeric user id of the creator. (required)
+     * @param from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;). (required)
+     * @param to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;). (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getUserHistoryCall(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull RankingRegion region, @javax.annotation.Nonnull String numericId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/webcast/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/history"
+            .replace("{" + "rank_name" + "}", localVarApiClient.escapeString(rankName.toString()))
+            .replace("{" + "region" + "}", localVarApiClient.escapeString(region.toString()))
+            .replace("{" + "numeric_id" + "}", localVarApiClient.escapeString(numericId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -610,7 +783,7 @@ public class TikTokLiveRankingsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getUserHistoryValidateBeforeCall(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull String region, @javax.annotation.Nonnull String anchorId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call getUserHistoryValidateBeforeCall(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull RankingRegion region, @javax.annotation.Nonnull String numericId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'rankName' is set
         if (rankName == null) {
             throw new ApiException("Missing the required parameter 'rankName' when calling getUserHistory(Async)");
@@ -621,9 +794,9 @@ public class TikTokLiveRankingsApi {
             throw new ApiException("Missing the required parameter 'region' when calling getUserHistory(Async)");
         }
 
-        // verify the required parameter 'anchorId' is set
-        if (anchorId == null) {
-            throw new ApiException("Missing the required parameter 'anchorId' when calling getUserHistory(Async)");
+        // verify the required parameter 'numericId' is set
+        if (numericId == null) {
+            throw new ApiException("Missing the required parameter 'numericId' when calling getUserHistory(Async)");
         }
 
         // verify the required parameter 'from' is set
@@ -636,7 +809,7 @@ public class TikTokLiveRankingsApi {
             throw new ApiException("Missing the required parameter 'to' when calling getUserHistory(Async)");
         }
 
-        return getUserHistoryCall(rankName, region, anchorId, from, to, _callback);
+        return getUserHistoryCall(rankName, region, numericId, from, to, _callback);
 
     }
 
@@ -645,7 +818,7 @@ public class TikTokLiveRankingsApi {
      * Retrieve a creator&#39;s daily standing on a given board over a UTC date range, oldest first.  Requests to catalogue endpoints do NOT count towards normal API limits.
      * @param rankName  (required)
      * @param region The leaderboard region (e.g. \&quot;US\&quot;). (required)
-     * @param anchorId TikTok numeric user id of the creator. (required)
+     * @param numericId TikTok numeric user id of the creator. (required)
      * @param from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;). (required)
      * @param to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;). (required)
      * @return UserHistoryResponse
@@ -660,8 +833,8 @@ public class TikTokLiveRankingsApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public UserHistoryResponse getUserHistory(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull String region, @javax.annotation.Nonnull String anchorId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to) throws ApiException {
-        ApiResponse<UserHistoryResponse> localVarResp = getUserHistoryWithHttpInfo(rankName, region, anchorId, from, to);
+    public UserHistoryResponse getUserHistory(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull RankingRegion region, @javax.annotation.Nonnull String numericId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to) throws ApiException {
+        ApiResponse<UserHistoryResponse> localVarResp = getUserHistoryWithHttpInfo(rankName, region, numericId, from, to);
         return localVarResp.getData();
     }
 
@@ -670,7 +843,7 @@ public class TikTokLiveRankingsApi {
      * Retrieve a creator&#39;s daily standing on a given board over a UTC date range, oldest first.  Requests to catalogue endpoints do NOT count towards normal API limits.
      * @param rankName  (required)
      * @param region The leaderboard region (e.g. \&quot;US\&quot;). (required)
-     * @param anchorId TikTok numeric user id of the creator. (required)
+     * @param numericId TikTok numeric user id of the creator. (required)
      * @param from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;). (required)
      * @param to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;). (required)
      * @return ApiResponse&lt;UserHistoryResponse&gt;
@@ -685,8 +858,8 @@ public class TikTokLiveRankingsApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<UserHistoryResponse> getUserHistoryWithHttpInfo(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull String region, @javax.annotation.Nonnull String anchorId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to) throws ApiException {
-        okhttp3.Call localVarCall = getUserHistoryValidateBeforeCall(rankName, region, anchorId, from, to, null);
+    public ApiResponse<UserHistoryResponse> getUserHistoryWithHttpInfo(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull RankingRegion region, @javax.annotation.Nonnull String numericId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to) throws ApiException {
+        okhttp3.Call localVarCall = getUserHistoryValidateBeforeCall(rankName, region, numericId, from, to, null);
         Type localVarReturnType = new TypeToken<UserHistoryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -696,7 +869,7 @@ public class TikTokLiveRankingsApi {
      * Retrieve a creator&#39;s daily standing on a given board over a UTC date range, oldest first.  Requests to catalogue endpoints do NOT count towards normal API limits.
      * @param rankName  (required)
      * @param region The leaderboard region (e.g. \&quot;US\&quot;). (required)
-     * @param anchorId TikTok numeric user id of the creator. (required)
+     * @param numericId TikTok numeric user id of the creator. (required)
      * @param from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;). (required)
      * @param to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;). (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -712,16 +885,16 @@ public class TikTokLiveRankingsApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getUserHistoryAsync(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull String region, @javax.annotation.Nonnull String anchorId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to, final ApiCallback<UserHistoryResponse> _callback) throws ApiException {
+    public okhttp3.Call getUserHistoryAsync(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull RankingRegion region, @javax.annotation.Nonnull String numericId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to, final ApiCallback<UserHistoryResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getUserHistoryValidateBeforeCall(rankName, region, anchorId, from, to, _callback);
+        okhttp3.Call localVarCall = getUserHistoryValidateBeforeCall(rankName, region, numericId, from, to, _callback);
         Type localVarReturnType = new TypeToken<UserHistoryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for getUserLeaderboardsOverTimespan
-     * @param anchorId TikTok numeric user id of the creator. (required)
+     * @param numericId TikTok numeric user id of the creator. (required)
      * @param from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;). (required)
      * @param to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;). (required)
      * @param _callback Callback for upload/download progress
@@ -737,7 +910,7 @@ public class TikTokLiveRankingsApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getUserLeaderboardsOverTimespanCall(@javax.annotation.Nonnull String anchorId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call getUserLeaderboardsOverTimespanCall(@javax.annotation.Nonnull String numericId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -754,8 +927,8 @@ public class TikTokLiveRankingsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/rankings/catalog/anchors/{anchor_id}/rank_names"
-            .replace("{" + "anchor_id" + "}", localVarApiClient.escapeString(anchorId.toString()));
+        String localVarPath = "/webcast/rankings/catalog/anchors/{numeric_id}/rank_names"
+            .replace("{" + "numeric_id" + "}", localVarApiClient.escapeString(numericId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -791,10 +964,10 @@ public class TikTokLiveRankingsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getUserLeaderboardsOverTimespanValidateBeforeCall(@javax.annotation.Nonnull String anchorId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'anchorId' is set
-        if (anchorId == null) {
-            throw new ApiException("Missing the required parameter 'anchorId' when calling getUserLeaderboardsOverTimespan(Async)");
+    private okhttp3.Call getUserLeaderboardsOverTimespanValidateBeforeCall(@javax.annotation.Nonnull String numericId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'numericId' is set
+        if (numericId == null) {
+            throw new ApiException("Missing the required parameter 'numericId' when calling getUserLeaderboardsOverTimespan(Async)");
         }
 
         // verify the required parameter 'from' is set
@@ -807,14 +980,14 @@ public class TikTokLiveRankingsApi {
             throw new ApiException("Missing the required parameter 'to' when calling getUserLeaderboardsOverTimespan(Async)");
         }
 
-        return getUserLeaderboardsOverTimespanCall(anchorId, from, to, _callback);
+        return getUserLeaderboardsOverTimespanCall(numericId, from, to, _callback);
 
     }
 
     /**
      * 
      * Discovery: The leaderboards a creator appears on within a UTC date range, returned as a map of region to rank_types.  Rate limited to 30 requests/min. Does NOT count towards normal API limits.
-     * @param anchorId TikTok numeric user id of the creator. (required)
+     * @param numericId TikTok numeric user id of the creator. (required)
      * @param from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;). (required)
      * @param to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;). (required)
      * @return UserLeaderboardsResponse
@@ -829,15 +1002,15 @@ public class TikTokLiveRankingsApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public UserLeaderboardsResponse getUserLeaderboardsOverTimespan(@javax.annotation.Nonnull String anchorId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to) throws ApiException {
-        ApiResponse<UserLeaderboardsResponse> localVarResp = getUserLeaderboardsOverTimespanWithHttpInfo(anchorId, from, to);
+    public UserLeaderboardsResponse getUserLeaderboardsOverTimespan(@javax.annotation.Nonnull String numericId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to) throws ApiException {
+        ApiResponse<UserLeaderboardsResponse> localVarResp = getUserLeaderboardsOverTimespanWithHttpInfo(numericId, from, to);
         return localVarResp.getData();
     }
 
     /**
      * 
      * Discovery: The leaderboards a creator appears on within a UTC date range, returned as a map of region to rank_types.  Rate limited to 30 requests/min. Does NOT count towards normal API limits.
-     * @param anchorId TikTok numeric user id of the creator. (required)
+     * @param numericId TikTok numeric user id of the creator. (required)
      * @param from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;). (required)
      * @param to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;). (required)
      * @return ApiResponse&lt;UserLeaderboardsResponse&gt;
@@ -852,8 +1025,8 @@ public class TikTokLiveRankingsApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<UserLeaderboardsResponse> getUserLeaderboardsOverTimespanWithHttpInfo(@javax.annotation.Nonnull String anchorId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to) throws ApiException {
-        okhttp3.Call localVarCall = getUserLeaderboardsOverTimespanValidateBeforeCall(anchorId, from, to, null);
+    public ApiResponse<UserLeaderboardsResponse> getUserLeaderboardsOverTimespanWithHttpInfo(@javax.annotation.Nonnull String numericId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to) throws ApiException {
+        okhttp3.Call localVarCall = getUserLeaderboardsOverTimespanValidateBeforeCall(numericId, from, to, null);
         Type localVarReturnType = new TypeToken<UserLeaderboardsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -861,7 +1034,7 @@ public class TikTokLiveRankingsApi {
     /**
      *  (asynchronously)
      * Discovery: The leaderboards a creator appears on within a UTC date range, returned as a map of region to rank_types.  Rate limited to 30 requests/min. Does NOT count towards normal API limits.
-     * @param anchorId TikTok numeric user id of the creator. (required)
+     * @param numericId TikTok numeric user id of the creator. (required)
      * @param from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;). (required)
      * @param to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;). (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -877,10 +1050,195 @@ public class TikTokLiveRankingsApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getUserLeaderboardsOverTimespanAsync(@javax.annotation.Nonnull String anchorId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to, final ApiCallback<UserLeaderboardsResponse> _callback) throws ApiException {
+    public okhttp3.Call getUserLeaderboardsOverTimespanAsync(@javax.annotation.Nonnull String numericId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to, final ApiCallback<UserLeaderboardsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getUserLeaderboardsOverTimespanValidateBeforeCall(anchorId, from, to, _callback);
+        okhttp3.Call localVarCall = getUserLeaderboardsOverTimespanValidateBeforeCall(numericId, from, to, _callback);
         Type localVarReturnType = new TypeToken<UserLeaderboardsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getUserStreams
+     * @param rankName  (required)
+     * @param region The leaderboard region (e.g. \&quot;US\&quot;). (required)
+     * @param numericId TikTok numeric user id of the creator. (required)
+     * @param from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;). (required)
+     * @param to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;). (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getUserStreamsCall(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull RankingRegion region, @javax.annotation.Nonnull String numericId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/webcast/rankings/catalog/leaderboards/{region}/{rank_name}/anchors/{numeric_id}/streams"
+            .replace("{" + "rank_name" + "}", localVarApiClient.escapeString(rankName.toString()))
+            .replace("{" + "region" + "}", localVarApiClient.escapeString(region.toString()))
+            .replace("{" + "numeric_id" + "}", localVarApiClient.escapeString(numericId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (from != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("from", from));
+        }
+
+        if (to != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("to", to));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getUserStreamsValidateBeforeCall(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull RankingRegion region, @javax.annotation.Nonnull String numericId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'rankName' is set
+        if (rankName == null) {
+            throw new ApiException("Missing the required parameter 'rankName' when calling getUserStreams(Async)");
+        }
+
+        // verify the required parameter 'region' is set
+        if (region == null) {
+            throw new ApiException("Missing the required parameter 'region' when calling getUserStreams(Async)");
+        }
+
+        // verify the required parameter 'numericId' is set
+        if (numericId == null) {
+            throw new ApiException("Missing the required parameter 'numericId' when calling getUserStreams(Async)");
+        }
+
+        // verify the required parameter 'from' is set
+        if (from == null) {
+            throw new ApiException("Missing the required parameter 'from' when calling getUserStreams(Async)");
+        }
+
+        // verify the required parameter 'to' is set
+        if (to == null) {
+            throw new ApiException("Missing the required parameter 'to' when calling getUserStreams(Async)");
+        }
+
+        return getUserStreamsCall(rankName, region, numericId, from, to, _callback);
+
+    }
+
+    /**
+     * 
+     * Retrieve the list of Room IDs in which a creator was observed in the Top 99 of the given TikTok LIVE board over a UTC date range, newest first, with their estimated earnings across each stream (daily board only; every other board reports null earnings).  Requests to catalogue endpoints do NOT count towards normal API limits.
+     * @param rankName  (required)
+     * @param region The leaderboard region (e.g. \&quot;US\&quot;). (required)
+     * @param numericId TikTok numeric user id of the creator. (required)
+     * @param from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;). (required)
+     * @param to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;). (required)
+     * @return UserStreamsResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public UserStreamsResponse getUserStreams(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull RankingRegion region, @javax.annotation.Nonnull String numericId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to) throws ApiException {
+        ApiResponse<UserStreamsResponse> localVarResp = getUserStreamsWithHttpInfo(rankName, region, numericId, from, to);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * Retrieve the list of Room IDs in which a creator was observed in the Top 99 of the given TikTok LIVE board over a UTC date range, newest first, with their estimated earnings across each stream (daily board only; every other board reports null earnings).  Requests to catalogue endpoints do NOT count towards normal API limits.
+     * @param rankName  (required)
+     * @param region The leaderboard region (e.g. \&quot;US\&quot;). (required)
+     * @param numericId TikTok numeric user id of the creator. (required)
+     * @param from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;). (required)
+     * @param to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;). (required)
+     * @return ApiResponse&lt;UserStreamsResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<UserStreamsResponse> getUserStreamsWithHttpInfo(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull RankingRegion region, @javax.annotation.Nonnull String numericId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to) throws ApiException {
+        okhttp3.Call localVarCall = getUserStreamsValidateBeforeCall(rankName, region, numericId, from, to, null);
+        Type localVarReturnType = new TypeToken<UserStreamsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * Retrieve the list of Room IDs in which a creator was observed in the Top 99 of the given TikTok LIVE board over a UTC date range, newest first, with their estimated earnings across each stream (daily board only; every other board reports null earnings).  Requests to catalogue endpoints do NOT count towards normal API limits.
+     * @param rankName  (required)
+     * @param region The leaderboard region (e.g. \&quot;US\&quot;). (required)
+     * @param numericId TikTok numeric user id of the creator. (required)
+     * @param from Start of the UTC date range, inclusive (e.g. \&quot;2026-03-01\&quot;). (required)
+     * @param to End of the UTC date range, inclusive (e.g. \&quot;2026-03-31\&quot;). (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getUserStreamsAsync(@javax.annotation.Nonnull AvailableWebcastRankName rankName, @javax.annotation.Nonnull RankingRegion region, @javax.annotation.Nonnull String numericId, @javax.annotation.Nonnull OffsetDateTime from, @javax.annotation.Nonnull OffsetDateTime to, final ApiCallback<UserStreamsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getUserStreamsValidateBeforeCall(rankName, region, numericId, from, to, _callback);
+        Type localVarReturnType = new TypeToken<UserStreamsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

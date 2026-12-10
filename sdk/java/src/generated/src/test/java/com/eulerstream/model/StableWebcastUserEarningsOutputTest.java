@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -13,6 +13,7 @@
 
 package com.eulerstream.model;
 
+import com.eulerstream.model.RankingLeagueName;
 import com.eulerstream.model.StableTikTokLiveUser;
 import com.eulerstream.model.WebcastUserEarningsOutputPeriod;
 import com.google.gson.TypeAdapter;
@@ -86,6 +87,14 @@ public class StableWebcastUserEarningsOutputTest {
     @Test
     public void earningsEstimateCurrencyTest() {
         // TODO: test earningsEstimateCurrency
+    }
+
+    /**
+     * Test the property 'league'
+     */
+    @Test
+    public void leagueTest() {
+        // TODO: test league
     }
 
     /**

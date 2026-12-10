@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -14,6 +14,7 @@
 package com.eulerstream.model;
 
 import java.util.Objects;
+import com.eulerstream.model.RoomInfoFetchApiRoute;
 import com.eulerstream.model.StableTikTokLiveUser;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -51,7 +52,7 @@ import com.eulerstream.JSON;
 /**
  * WebcastRoomInfoByRoomIdRouteResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-09-21T01:30:55.330854-04:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
 public class WebcastRoomInfoByRoomIdRouteResponse {
   public static final String SERIALIZED_NAME_CODE = "code";
   @SerializedName(SERIALIZED_NAME_CODE)
@@ -76,7 +77,7 @@ public class WebcastRoomInfoByRoomIdRouteResponse {
   public static final String SERIALIZED_NAME_SOURCE = "source";
   @SerializedName(SERIALIZED_NAME_SOURCE)
   @javax.annotation.Nullable
-  private String source;
+  private RoomInfoFetchApiRoute source;
 
   public static final String SERIALIZED_NAME_DATA = "data";
   @SerializedName(SERIALIZED_NAME_DATA)
@@ -170,21 +171,21 @@ public class WebcastRoomInfoByRoomIdRouteResponse {
   }
 
 
-  public WebcastRoomInfoByRoomIdRouteResponse source(@javax.annotation.Nullable String source) {
+  public WebcastRoomInfoByRoomIdRouteResponse source(@javax.annotation.Nullable RoomInfoFetchApiRoute source) {
     this.source = source;
     return this;
   }
 
   /**
-   * Which source produced &#x60;data&#x60;. &#x60;CACHE&#x60; indicates an Euler cache hit. Typed &#x60;string&#x60; rather than &#x60;RoomInfoByRoomIdSource&#x60;: the pinned SDK (0.15.0) still types this route&#39;s &#x60;source&#x60; as a plain string. Tighten to the enum once the SDK carrying the room-info enum restructure is published.
+   * Which source produced &#x60;data&#x60;. &#x60;CACHE&#x60; means the room came from the cache.
    * @return source
    */
   @javax.annotation.Nullable
-  public String getSource() {
+  public RoomInfoFetchApiRoute getSource() {
     return source;
   }
 
-  public void setSource(@javax.annotation.Nullable String source) {
+  public void setSource(@javax.annotation.Nullable RoomInfoFetchApiRoute source) {
     this.source = source;
   }
 
@@ -302,8 +303,9 @@ public class WebcastRoomInfoByRoomIdRouteResponse {
       } else if (!jsonObj.get("routes_attempted").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `routes_attempted` to be an array in the JSON string but got `%s`", jsonObj.get("routes_attempted").toString()));
       }
-      if ((jsonObj.get("source") != null && !jsonObj.get("source").isJsonNull()) && !jsonObj.get("source").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `source` to be a primitive type in the JSON string but got `%s`", jsonObj.get("source").toString()));
+      if (jsonObj.get("source") != null && !jsonObj.get("source").isJsonNull()) {
+      // validate the required field `source`
+      RoomInfoFetchApiRoute.validateJsonElement(jsonObj.get("source"));
       }
       if (jsonObj.get("data") != null && !jsonObj.get("data").isJsonNull()) {
       // validate the required field `data`

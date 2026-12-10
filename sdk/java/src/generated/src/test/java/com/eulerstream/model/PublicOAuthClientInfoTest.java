@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -103,6 +103,14 @@ public class PublicOAuthClientInfoTest {
     @Test
     public void logoTest() {
         // TODO: test logo
+    }
+
+    /**
+     * Test the property 'animatedBackground'
+     */
+    @Test
+    public void animatedBackgroundTest() {
+        // TODO: test animatedBackground
     }
 
 }

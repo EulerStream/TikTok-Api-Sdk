@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -320,7 +320,7 @@ public class TikTokLiveAlertTargetsApi {
 
     /**
      * 
-     * Delete an alert target from the Sign API
+     * Delete an alert target from the Euler Stream API
      * @param accountId The ID of the account to delete the alert target from (required)
      * @param alertId The ID of the alert to delete the target from (required)
      * @param targetId The ID of the target to delete (required)
@@ -342,7 +342,7 @@ public class TikTokLiveAlertTargetsApi {
 
     /**
      * 
-     * Delete an alert target from the Sign API
+     * Delete an alert target from the Euler Stream API
      * @param accountId The ID of the account to delete the alert target from (required)
      * @param alertId The ID of the alert to delete the target from (required)
      * @param targetId The ID of the target to delete (required)
@@ -365,7 +365,7 @@ public class TikTokLiveAlertTargetsApi {
 
     /**
      *  (asynchronously)
-     * Delete an alert target from the Sign API
+     * Delete an alert target from the Euler Stream API
      * @param accountId The ID of the account to delete the alert target from (required)
      * @param alertId The ID of the alert to delete the target from (required)
      * @param targetId The ID of the target to delete (required)

@@ -5,7 +5,7 @@
     <artifactId>euler-api-sdk</artifactId>
     <packaging>jar</packaging>
     <name>TikTok LIVE API SDK for Java</name>
-    <version>0.4.0</version>
+    <version>0.7.0</version>
     <url>https://www.eulerstream.com</url>
     <description>TikTok LIVE API SDK for Java. Real-time TikTok LIVE chat, gifts, likes, follows, viewer counts and PK battles via the EulerStream managed TikTok LIVE API, with a typed client for webcast signing, rooms, gifts, rankings, LIVE alerts, moderation, captchas and analytics. Free tier at https://www.eulerstream.com</description>
     <scm>

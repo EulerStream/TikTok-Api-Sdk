@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -13,6 +13,7 @@
 
 package com.eulerstream.model;
 
+import com.eulerstream.model.RoomResolutionDetail;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -101,6 +102,14 @@ public class WebcastRoomIdRouteResponseTest {
     @Test
     public void sourceTest() {
         // TODO: test source
+    }
+
+    /**
+     * Test the property 'detail'
+     */
+    @Test
+    public void detailTest() {
+        // TODO: test detail
     }
 
 }

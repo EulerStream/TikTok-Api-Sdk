@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -365,7 +365,7 @@ public class TikTokLiveAgenciesApi {
     }
     /**
      * Build call for retrieveAgencyByAnchorId
-     * @param anchorId The numeric TikTok user id of the agency&#39;s creator. (required)
+     * @param numericId The numeric TikTok user id of the agency&#39;s creator. (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -379,7 +379,7 @@ public class TikTokLiveAgenciesApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call retrieveAgencyByAnchorIdCall(@javax.annotation.Nonnull String anchorId, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call retrieveAgencyByAnchorIdCall(@javax.annotation.Nonnull String numericId, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -396,8 +396,8 @@ public class TikTokLiveAgenciesApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/agencies/catalog/anchors/{anchor_id}"
-            .replace("{" + "anchor_id" + "}", localVarApiClient.escapeString(anchorId.toString()));
+        String localVarPath = "/webcast/agencies/catalog/anchors/{numeric_id}"
+            .replace("{" + "numeric_id" + "}", localVarApiClient.escapeString(numericId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -425,20 +425,20 @@ public class TikTokLiveAgenciesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call retrieveAgencyByAnchorIdValidateBeforeCall(@javax.annotation.Nonnull String anchorId, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'anchorId' is set
-        if (anchorId == null) {
-            throw new ApiException("Missing the required parameter 'anchorId' when calling retrieveAgencyByAnchorId(Async)");
+    private okhttp3.Call retrieveAgencyByAnchorIdValidateBeforeCall(@javax.annotation.Nonnull String numericId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'numericId' is set
+        if (numericId == null) {
+            throw new ApiException("Missing the required parameter 'numericId' when calling retrieveAgencyByAnchorId(Async)");
         }
 
-        return retrieveAgencyByAnchorIdCall(anchorId, _callback);
+        return retrieveAgencyByAnchorIdCall(numericId, _callback);
 
     }
 
     /**
      * 
      * Reverse-look up a TikTok LIVE agency by the numeric TikTok user id of its linked creator (anchor).  Requests to catalogue endpoints do NOT count towards normal API limits.
-     * @param anchorId The numeric TikTok user id of the agency&#39;s creator. (required)
+     * @param numericId The numeric TikTok user id of the agency&#39;s creator. (required)
      * @return AgencyCatalogEntryResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -451,15 +451,15 @@ public class TikTokLiveAgenciesApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public AgencyCatalogEntryResponse retrieveAgencyByAnchorId(@javax.annotation.Nonnull String anchorId) throws ApiException {
-        ApiResponse<AgencyCatalogEntryResponse> localVarResp = retrieveAgencyByAnchorIdWithHttpInfo(anchorId);
+    public AgencyCatalogEntryResponse retrieveAgencyByAnchorId(@javax.annotation.Nonnull String numericId) throws ApiException {
+        ApiResponse<AgencyCatalogEntryResponse> localVarResp = retrieveAgencyByAnchorIdWithHttpInfo(numericId);
         return localVarResp.getData();
     }
 
     /**
      * 
      * Reverse-look up a TikTok LIVE agency by the numeric TikTok user id of its linked creator (anchor).  Requests to catalogue endpoints do NOT count towards normal API limits.
-     * @param anchorId The numeric TikTok user id of the agency&#39;s creator. (required)
+     * @param numericId The numeric TikTok user id of the agency&#39;s creator. (required)
      * @return ApiResponse&lt;AgencyCatalogEntryResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -472,8 +472,8 @@ public class TikTokLiveAgenciesApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AgencyCatalogEntryResponse> retrieveAgencyByAnchorIdWithHttpInfo(@javax.annotation.Nonnull String anchorId) throws ApiException {
-        okhttp3.Call localVarCall = retrieveAgencyByAnchorIdValidateBeforeCall(anchorId, null);
+    public ApiResponse<AgencyCatalogEntryResponse> retrieveAgencyByAnchorIdWithHttpInfo(@javax.annotation.Nonnull String numericId) throws ApiException {
+        okhttp3.Call localVarCall = retrieveAgencyByAnchorIdValidateBeforeCall(numericId, null);
         Type localVarReturnType = new TypeToken<AgencyCatalogEntryResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -481,7 +481,7 @@ public class TikTokLiveAgenciesApi {
     /**
      *  (asynchronously)
      * Reverse-look up a TikTok LIVE agency by the numeric TikTok user id of its linked creator (anchor).  Requests to catalogue endpoints do NOT count towards normal API limits.
-     * @param anchorId The numeric TikTok user id of the agency&#39;s creator. (required)
+     * @param numericId The numeric TikTok user id of the agency&#39;s creator. (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -495,9 +495,9 @@ public class TikTokLiveAgenciesApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call retrieveAgencyByAnchorIdAsync(@javax.annotation.Nonnull String anchorId, final ApiCallback<AgencyCatalogEntryResponse> _callback) throws ApiException {
+    public okhttp3.Call retrieveAgencyByAnchorIdAsync(@javax.annotation.Nonnull String numericId, final ApiCallback<AgencyCatalogEntryResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = retrieveAgencyByAnchorIdValidateBeforeCall(anchorId, _callback);
+        okhttp3.Call localVarCall = retrieveAgencyByAnchorIdValidateBeforeCall(numericId, _callback);
         Type localVarReturnType = new TypeToken<AgencyCatalogEntryResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

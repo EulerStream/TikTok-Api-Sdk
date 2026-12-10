@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -36,6 +36,10 @@ public enum RateLimitType {
   RATE_LIMITS("RATE_LIMITS"),
   
   CATALOG("CATALOG"),
+  
+  ROOMS("ROOMS"),
+  
+  CAPTCHAS("CAPTCHAS"),
   
   RANKINGS("RANKINGS");
 

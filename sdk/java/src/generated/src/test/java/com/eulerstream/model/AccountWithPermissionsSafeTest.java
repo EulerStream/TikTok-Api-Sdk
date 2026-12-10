@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -95,6 +95,22 @@ public class AccountWithPermissionsSafeTest {
     @Test
     public void maxWebsocketsTest() {
         // TODO: test maxWebsockets
+    }
+
+    /**
+     * Test the property 'maxDailyRooms'
+     */
+    @Test
+    public void maxDailyRoomsTest() {
+        // TODO: test maxDailyRooms
+    }
+
+    /**
+     * Test the property 'dailyRoomsGrandfatheredUntil'
+     */
+    @Test
+    public void dailyRoomsGrandfatheredUntilTest() {
+        // TODO: test dailyRoomsGrandfatheredUntil
     }
 
     /**

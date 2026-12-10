@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -24,6 +24,7 @@ import com.eulerstream.model.WebcastFetchPlatform;
 import com.eulerstream.model.WebcastLanguage;
 import com.eulerstream.model.WebcastRoomChatRouteResponse;
 import com.eulerstream.model.WebcastRoomInfoByRoomIdRouteResponse;
+import com.eulerstream.model.WebcastRoomRankingsResponse;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -41,7 +42,7 @@ public class TikTokLiveRoomsApiTest {
     private final TikTokLiveRoomsApi api = new TikTokLiveRoomsApi();
 
     /**
-     * Fetch the WebSocket URL &amp; first payload for a TikTok LIVE Room given a Room ID.  **Authentication (Optional):** Anonymous access is supported. For authenticated requests, provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+     * Fetch the WebSocket URL &amp; first payload for a TikTok LIVE Room given a Room ID.  **Authentication (Optional):** Anonymous access is supported. For authenticated requests, provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.  With a JWT, encode the session in the JWT instead (&#x60;websockets.config.oauthToken&#x60;, or &#x60;sessionId&#x60; and &#x60;ttTargetIdc&#x60;); a JWT request may not send these headers. The &#x60;mobile&#x60; platform requires a session.
      *
      * @throws ApiException if the Api call fails
      */
@@ -82,6 +83,22 @@ public class TikTokLiveRoomsApiTest {
         String roomId = null;
         RouteImageSource xImageSource = null;
         WebcastRoomInfoByRoomIdRouteResponse response = api.retrieveRoomInfoByRoomId(roomId, xImageSource);
+        // TODO: test validations
+    }
+
+    /**
+     * Retrieve the top viewers of a TikTok LIVE room: who is watching and how many coins each has given this LIVE, ranked. &#x60;total&#x60; is the audience count TikTok reports; &#x60;ranks&#x60; lists only the viewers it ranks.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void retrieveRoomRankingsTest() throws ApiException {
+        String roomId = null;
+        String anchorId = null;
+        String xOauthToken = null;
+        String xCookieHeader = null;
+        RouteImageSource xImageSource = null;
+        WebcastRoomRankingsResponse response = api.retrieveRoomRankings(roomId, anchorId, xOauthToken, xCookieHeader, xImageSource);
         // TODO: test validations
     }
 

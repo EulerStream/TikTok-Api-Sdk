@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -52,7 +52,7 @@ import com.eulerstream.JSON;
 /**
  * PublicOAuthClientInfo
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-09-21T01:30:55.330854-04:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
 public class PublicOAuthClientInfo {
   public static final String SERIALIZED_NAME_CLIENT_ID = "client_id";
   @SerializedName(SERIALIZED_NAME_CLIENT_ID)
@@ -93,6 +93,11 @@ public class PublicOAuthClientInfo {
   @SerializedName(SERIALIZED_NAME_LOGO)
   @javax.annotation.Nullable
   private String logo;
+
+  public static final String SERIALIZED_NAME_ANIMATED_BACKGROUND = "animated_background";
+  @SerializedName(SERIALIZED_NAME_ANIMATED_BACKGROUND)
+  @javax.annotation.Nonnull
+  private Boolean animatedBackground;
 
   public PublicOAuthClientInfo() {
   }
@@ -265,6 +270,25 @@ public class PublicOAuthClientInfo {
   }
 
 
+  public PublicOAuthClientInfo animatedBackground(@javax.annotation.Nonnull Boolean animatedBackground) {
+    this.animatedBackground = animatedBackground;
+    return this;
+  }
+
+  /**
+   * Whether the consent screen shows the animated background
+   * @return animatedBackground
+   */
+  @javax.annotation.Nonnull
+  public Boolean getAnimatedBackground() {
+    return animatedBackground;
+  }
+
+  public void setAnimatedBackground(@javax.annotation.Nonnull Boolean animatedBackground) {
+    this.animatedBackground = animatedBackground;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -282,12 +306,13 @@ public class PublicOAuthClientInfo {
         Objects.equals(this.supportedScopes, publicOAuthClientInfo.supportedScopes) &&
         Objects.equals(this.theme, publicOAuthClientInfo.theme) &&
         Objects.equals(this.mode, publicOAuthClientInfo.mode) &&
-        Objects.equals(this.logo, publicOAuthClientInfo.logo);
+        Objects.equals(this.logo, publicOAuthClientInfo.logo) &&
+        Objects.equals(this.animatedBackground, publicOAuthClientInfo.animatedBackground);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(clientId, name, description, redirectUris, supportedScopes, theme, mode, logo);
+    return Objects.hash(clientId, name, description, redirectUris, supportedScopes, theme, mode, logo, animatedBackground);
   }
 
   @Override
@@ -302,6 +327,7 @@ public class PublicOAuthClientInfo {
     sb.append("    theme: ").append(toIndentedString(theme)).append("\n");
     sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
     sb.append("    logo: ").append(toIndentedString(logo)).append("\n");
+    sb.append("    animatedBackground: ").append(toIndentedString(animatedBackground)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -320,10 +346,10 @@ public class PublicOAuthClientInfo {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("client_id", "name", "description", "redirect_uris", "supported_scopes", "theme", "mode", "logo"));
+    openapiFields = new HashSet<String>(Arrays.asList("client_id", "name", "description", "redirect_uris", "supported_scopes", "theme", "mode", "logo", "animated_background"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("client_id", "name", "description", "redirect_uris", "supported_scopes", "theme", "mode", "logo"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("client_id", "name", "description", "redirect_uris", "supported_scopes", "theme", "mode", "logo", "animated_background"));
   }
 
   /**

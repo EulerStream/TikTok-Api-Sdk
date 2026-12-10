@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -52,7 +52,7 @@ import com.eulerstream.JSON;
 /**
  * AccountWithPermissionsSafe
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-09-21T01:30:55.330854-04:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
 public class AccountWithPermissionsSafe {
   public static final String SERIALIZED_NAME_DAY = "day";
   @SerializedName(SERIALIZED_NAME_DAY)
@@ -88,6 +88,16 @@ public class AccountWithPermissionsSafe {
   @SerializedName(SERIALIZED_NAME_MAX_WEBSOCKETS)
   @javax.annotation.Nonnull
   private Double maxWebsockets;
+
+  public static final String SERIALIZED_NAME_MAX_DAILY_ROOMS = "max_daily_rooms";
+  @SerializedName(SERIALIZED_NAME_MAX_DAILY_ROOMS)
+  @javax.annotation.Nullable
+  private Double maxDailyRooms;
+
+  public static final String SERIALIZED_NAME_DAILY_ROOMS_GRANDFATHERED_UNTIL = "daily_rooms_grandfathered_until";
+  @SerializedName(SERIALIZED_NAME_DAILY_ROOMS_GRANDFATHERED_UNTIL)
+  @javax.annotation.Nullable
+  private OffsetDateTime dailyRoomsGrandfatheredUntil;
 
   public static final String SERIALIZED_NAME_EXPIRES_AT = "expires_at";
   @SerializedName(SERIALIZED_NAME_EXPIRES_AT)
@@ -255,6 +265,44 @@ public class AccountWithPermissionsSafe {
   }
 
 
+  public AccountWithPermissionsSafe maxDailyRooms(@javax.annotation.Nullable Double maxDailyRooms) {
+    this.maxDailyRooms = maxDailyRooms;
+    return this;
+  }
+
+  /**
+   * Distinct TikTok LIVE rooms the account may connect to per UTC day; null is unlimited.
+   * @return maxDailyRooms
+   */
+  @javax.annotation.Nullable
+  public Double getMaxDailyRooms() {
+    return maxDailyRooms;
+  }
+
+  public void setMaxDailyRooms(@javax.annotation.Nullable Double maxDailyRooms) {
+    this.maxDailyRooms = maxDailyRooms;
+  }
+
+
+  public AccountWithPermissionsSafe dailyRoomsGrandfatheredUntil(@javax.annotation.Nullable OffsetDateTime dailyRoomsGrandfatheredUntil) {
+    this.dailyRoomsGrandfatheredUntil = dailyRoomsGrandfatheredUntil;
+    return this;
+  }
+
+  /**
+   * Until this time, a max_daily_rooms of 1,000 or more is not enforced; null when the account is not grandfathered.
+   * @return dailyRoomsGrandfatheredUntil
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getDailyRoomsGrandfatheredUntil() {
+    return dailyRoomsGrandfatheredUntil;
+  }
+
+  public void setDailyRoomsGrandfatheredUntil(@javax.annotation.Nullable OffsetDateTime dailyRoomsGrandfatheredUntil) {
+    this.dailyRoomsGrandfatheredUntil = dailyRoomsGrandfatheredUntil;
+  }
+
+
   public AccountWithPermissionsSafe expiresAt(@javax.annotation.Nullable OffsetDateTime expiresAt) {
     this.expiresAt = expiresAt;
     return this;
@@ -280,7 +328,7 @@ public class AccountWithPermissionsSafe {
   }
 
   /**
-   * Get purchasedCaptchaCredits
+   * Deprecated: always 0. CAPTCHAs are limited by rate rather than billed for usage.
    * @return purchasedCaptchaCredits
    */
   @javax.annotation.Nonnull
@@ -394,6 +442,8 @@ public class AccountWithPermissionsSafe {
         Objects.equals(this.webhookSecret, accountWithPermissionsSafe.webhookSecret) &&
         Objects.equals(this.maxAlerts, accountWithPermissionsSafe.maxAlerts) &&
         Objects.equals(this.maxWebsockets, accountWithPermissionsSafe.maxWebsockets) &&
+        Objects.equals(this.maxDailyRooms, accountWithPermissionsSafe.maxDailyRooms) &&
+        Objects.equals(this.dailyRoomsGrandfatheredUntil, accountWithPermissionsSafe.dailyRoomsGrandfatheredUntil) &&
         Objects.equals(this.expiresAt, accountWithPermissionsSafe.expiresAt) &&
         Objects.equals(this.purchasedCaptchaCredits, accountWithPermissionsSafe.purchasedCaptchaCredits) &&
         Objects.equals(this.updatedAt, accountWithPermissionsSafe.updatedAt) &&
@@ -404,7 +454,7 @@ public class AccountWithPermissionsSafe {
 
   @Override
   public int hashCode() {
-    return Objects.hash(day, hour, minute, name, webhookSecret, maxAlerts, maxWebsockets, expiresAt, purchasedCaptchaCredits, updatedAt, createdAt, id, scopes);
+    return Objects.hash(day, hour, minute, name, webhookSecret, maxAlerts, maxWebsockets, maxDailyRooms, dailyRoomsGrandfatheredUntil, expiresAt, purchasedCaptchaCredits, updatedAt, createdAt, id, scopes);
   }
 
   @Override
@@ -418,6 +468,8 @@ public class AccountWithPermissionsSafe {
     sb.append("    webhookSecret: ").append(toIndentedString(webhookSecret)).append("\n");
     sb.append("    maxAlerts: ").append(toIndentedString(maxAlerts)).append("\n");
     sb.append("    maxWebsockets: ").append(toIndentedString(maxWebsockets)).append("\n");
+    sb.append("    maxDailyRooms: ").append(toIndentedString(maxDailyRooms)).append("\n");
+    sb.append("    dailyRoomsGrandfatheredUntil: ").append(toIndentedString(dailyRoomsGrandfatheredUntil)).append("\n");
     sb.append("    expiresAt: ").append(toIndentedString(expiresAt)).append("\n");
     sb.append("    purchasedCaptchaCredits: ").append(toIndentedString(purchasedCaptchaCredits)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
@@ -442,10 +494,10 @@ public class AccountWithPermissionsSafe {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("day", "hour", "minute", "name", "webhook_secret", "max_alerts", "max_websockets", "expires_at", "purchased_captcha_credits", "updated_at", "created_at", "id", "scopes"));
+    openapiFields = new HashSet<String>(Arrays.asList("day", "hour", "minute", "name", "webhook_secret", "max_alerts", "max_websockets", "max_daily_rooms", "daily_rooms_grandfathered_until", "expires_at", "purchased_captcha_credits", "updated_at", "created_at", "id", "scopes"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("day", "hour", "minute", "name", "webhook_secret", "max_alerts", "max_websockets", "expires_at", "purchased_captcha_credits", "updated_at", "created_at", "id", "scopes"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("day", "hour", "minute", "name", "webhook_secret", "max_alerts", "max_websockets", "max_daily_rooms", "daily_rooms_grandfathered_until", "expires_at", "purchased_captcha_credits", "updated_at", "created_at", "id", "scopes"));
   }
 
   /**

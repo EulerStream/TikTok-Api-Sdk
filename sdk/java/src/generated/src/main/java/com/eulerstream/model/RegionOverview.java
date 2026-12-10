@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -22,7 +22,9 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -50,7 +52,7 @@ import com.eulerstream.JSON;
 /**
  * RegionOverview
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-09-21T01:30:55.330854-04:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
 public class RegionOverview {
   /**
    * Gets or Sets rankings
@@ -59,9 +61,21 @@ public class RegionOverview {
   public enum RankingsEnum {
     DAILY_RANK("DAILY_RANK"),
     
+    HOURLY_RANK("HOURLY_RANK"),
+    
     FANS_TEAM_RANK("FANS_TEAM_RANK"),
     
     SALE_RANK("SALE_RANK"),
+    
+    DAILY_GAME_RANK("DAILY_GAME_RANK"),
+    
+    WEEKLY_GAME_RANK("WEEKLY_GAME_RANK"),
+    
+    WEEKLY_GAME_HIGHLIGHT_1("WEEKLY_GAME_HIGHLIGHT_1"),
+    
+    WEEKLY_GAME_HIGHLIGHT_2("WEEKLY_GAME_HIGHLIGHT_2"),
+    
+    WEEKLY_GAME_HIGHLIGHT_3("WEEKLY_GAME_HIGHLIGHT_3"),
     
     RANKING_LEAGUE("RANKING_LEAGUE");
 
@@ -204,6 +218,16 @@ public class RegionOverview {
   @javax.annotation.Nonnull
   private List<LeaguesEnum> leagues = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_RANKING_CREATOR_COUNTS = "ranking_creator_counts";
+  @SerializedName(SERIALIZED_NAME_RANKING_CREATOR_COUNTS)
+  @javax.annotation.Nonnull
+  private Map<String, Integer> rankingCreatorCounts = new HashMap<>();
+
+  public static final String SERIALIZED_NAME_LEAGUE_CREATOR_COUNTS = "league_creator_counts";
+  @SerializedName(SERIALIZED_NAME_LEAGUE_CREATOR_COUNTS)
+  @javax.annotation.Nonnull
+  private Map<String, Integer> leagueCreatorCounts = new HashMap<>();
+
   public RegionOverview() {
   }
 
@@ -261,6 +285,60 @@ public class RegionOverview {
   }
 
 
+  public RegionOverview rankingCreatorCounts(@javax.annotation.Nonnull Map<String, Integer> rankingCreatorCounts) {
+    this.rankingCreatorCounts = rankingCreatorCounts;
+    return this;
+  }
+
+  public RegionOverview putRankingCreatorCountsItem(String key, Integer rankingCreatorCountsItem) {
+    if (this.rankingCreatorCounts == null) {
+      this.rankingCreatorCounts = new HashMap<>();
+    }
+    this.rankingCreatorCounts.put(key, rankingCreatorCountsItem);
+    return this;
+  }
+
+  /**
+   * Creators on each advertised ranking&#39;s most recent board snapshot, keyed by rank name; RANKING_LEAGUE sums its league tiers. Empty for the worldwide pseudo-region, whose board is a capped merge of every region.
+   * @return rankingCreatorCounts
+   */
+  @javax.annotation.Nonnull
+  public Map<String, Integer> getRankingCreatorCounts() {
+    return rankingCreatorCounts;
+  }
+
+  public void setRankingCreatorCounts(@javax.annotation.Nonnull Map<String, Integer> rankingCreatorCounts) {
+    this.rankingCreatorCounts = rankingCreatorCounts;
+  }
+
+
+  public RegionOverview leagueCreatorCounts(@javax.annotation.Nonnull Map<String, Integer> leagueCreatorCounts) {
+    this.leagueCreatorCounts = leagueCreatorCounts;
+    return this;
+  }
+
+  public RegionOverview putLeagueCreatorCountsItem(String key, Integer leagueCreatorCountsItem) {
+    if (this.leagueCreatorCounts == null) {
+      this.leagueCreatorCounts = new HashMap<>();
+    }
+    this.leagueCreatorCounts.put(key, leagueCreatorCountsItem);
+    return this;
+  }
+
+  /**
+   * Creators on each league tier&#39;s most recent board snapshot, keyed by tier.
+   * @return leagueCreatorCounts
+   */
+  @javax.annotation.Nonnull
+  public Map<String, Integer> getLeagueCreatorCounts() {
+    return leagueCreatorCounts;
+  }
+
+  public void setLeagueCreatorCounts(@javax.annotation.Nonnull Map<String, Integer> leagueCreatorCounts) {
+    this.leagueCreatorCounts = leagueCreatorCounts;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -272,12 +350,14 @@ public class RegionOverview {
     }
     RegionOverview regionOverview = (RegionOverview) o;
     return Objects.equals(this.rankings, regionOverview.rankings) &&
-        Objects.equals(this.leagues, regionOverview.leagues);
+        Objects.equals(this.leagues, regionOverview.leagues) &&
+        Objects.equals(this.rankingCreatorCounts, regionOverview.rankingCreatorCounts) &&
+        Objects.equals(this.leagueCreatorCounts, regionOverview.leagueCreatorCounts);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(rankings, leagues);
+    return Objects.hash(rankings, leagues, rankingCreatorCounts, leagueCreatorCounts);
   }
 
   @Override
@@ -286,6 +366,8 @@ public class RegionOverview {
     sb.append("class RegionOverview {\n");
     sb.append("    rankings: ").append(toIndentedString(rankings)).append("\n");
     sb.append("    leagues: ").append(toIndentedString(leagues)).append("\n");
+    sb.append("    rankingCreatorCounts: ").append(toIndentedString(rankingCreatorCounts)).append("\n");
+    sb.append("    leagueCreatorCounts: ").append(toIndentedString(leagueCreatorCounts)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -304,10 +386,10 @@ public class RegionOverview {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("rankings", "leagues"));
+    openapiFields = new HashSet<String>(Arrays.asList("rankings", "leagues", "ranking_creator_counts", "league_creator_counts"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("rankings", "leagues"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("rankings", "leagues", "ranking_creator_counts", "league_creator_counts"));
   }
 
   /**

@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -13,6 +13,7 @@
 
 package com.eulerstream.model;
 
+import com.eulerstream.model.TikTokUserBasicExtraInfo;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -85,6 +86,14 @@ public class TikTokUserBasicUserTest {
     @Test
     public void uniqueIdTest() {
         // TODO: test uniqueId
+    }
+
+    /**
+     * Test the property 'extraInfo'
+     */
+    @Test
+    public void extraInfoTest() {
+        // TODO: test extraInfo
     }
 
 }

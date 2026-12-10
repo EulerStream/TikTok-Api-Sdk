@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -15,6 +15,7 @@ package com.eulerstream.model;
 
 import java.util.Objects;
 import com.eulerstream.model.RoomInfoFetchApiRoute;
+import com.eulerstream.model.RoomResolutionDetail;
 import com.eulerstream.model.StableTikTokLiveUser;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -52,7 +53,7 @@ import com.eulerstream.JSON;
 /**
  * WebcastRoomInfoRouteResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-09-21T01:30:55.330854-04:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
 public class WebcastRoomInfoRouteResponse {
   public static final String SERIALIZED_NAME_CODE = "code";
   @SerializedName(SERIALIZED_NAME_CODE)
@@ -83,6 +84,11 @@ public class WebcastRoomInfoRouteResponse {
   @SerializedName(SERIALIZED_NAME_DATA)
   @javax.annotation.Nullable
   private StableTikTokLiveUser data;
+
+  public static final String SERIALIZED_NAME_DETAIL = "detail";
+  @SerializedName(SERIALIZED_NAME_DETAIL)
+  @javax.annotation.Nullable
+  private RoomResolutionDetail detail;
 
   public WebcastRoomInfoRouteResponse() {
   }
@@ -177,7 +183,7 @@ public class WebcastRoomInfoRouteResponse {
   }
 
   /**
-   * Which source produced &#x60;data&#x60;. &#x60;CACHE&#x60; / &#x60;CACHE_UNVERIFIED&#x60; indicate the room info came out of Euler&#39;s cache — &#x60;CACHE&#x60; means its live state was revalidated, &#x60;CACHE_UNVERIFIED&#x60; means it could not be. Without this, &#x60;X-Cache-Hit&#x60; is a bare boolean and those two are indistinguishable.
+   * Which source produced &#x60;data&#x60;. &#x60;CACHE&#x60; means the room came from the cache; &#x60;ALERTS&#x60; means the live check answered offline and no room was fetched.
    * @return source
    */
   @javax.annotation.Nullable
@@ -209,6 +215,25 @@ public class WebcastRoomInfoRouteResponse {
   }
 
 
+  public WebcastRoomInfoRouteResponse detail(@javax.annotation.Nullable RoomResolutionDetail detail) {
+    this.detail = detail;
+    return this;
+  }
+
+  /**
+   * Why the answer came out as it did, or null when there is nothing to add. Only a 404 carries it today; read it on any answer.
+   * @return detail
+   */
+  @javax.annotation.Nullable
+  public RoomResolutionDetail getDetail() {
+    return detail;
+  }
+
+  public void setDetail(@javax.annotation.Nullable RoomResolutionDetail detail) {
+    this.detail = detail;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -224,12 +249,13 @@ public class WebcastRoomInfoRouteResponse {
         Objects.equals(this.ok, webcastRoomInfoRouteResponse.ok) &&
         Objects.equals(this.routesAttempted, webcastRoomInfoRouteResponse.routesAttempted) &&
         Objects.equals(this.source, webcastRoomInfoRouteResponse.source) &&
-        Objects.equals(this.data, webcastRoomInfoRouteResponse.data);
+        Objects.equals(this.data, webcastRoomInfoRouteResponse.data) &&
+        Objects.equals(this.detail, webcastRoomInfoRouteResponse.detail);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, message, ok, routesAttempted, source, data);
+    return Objects.hash(code, message, ok, routesAttempted, source, data, detail);
   }
 
   @Override
@@ -242,6 +268,7 @@ public class WebcastRoomInfoRouteResponse {
     sb.append("    routesAttempted: ").append(toIndentedString(routesAttempted)).append("\n");
     sb.append("    source: ").append(toIndentedString(source)).append("\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
+    sb.append("    detail: ").append(toIndentedString(detail)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -260,10 +287,10 @@ public class WebcastRoomInfoRouteResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("code", "message", "ok", "routes_attempted", "source", "data"));
+    openapiFields = new HashSet<String>(Arrays.asList("code", "message", "ok", "routes_attempted", "source", "data", "detail"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("code", "ok", "routes_attempted", "source", "data"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("code", "ok", "routes_attempted", "source", "data", "detail"));
   }
 
   /**
@@ -310,6 +337,10 @@ public class WebcastRoomInfoRouteResponse {
       if (jsonObj.get("data") != null && !jsonObj.get("data").isJsonNull()) {
       // validate the required field `data`
       StableTikTokLiveUser.validateJsonElement(jsonObj.get("data"));
+      }
+      if (jsonObj.get("detail") != null && !jsonObj.get("detail").isJsonNull()) {
+      // validate the required field `detail`
+      RoomResolutionDetail.validateJsonElement(jsonObj.get("detail"));
       }
   }
 

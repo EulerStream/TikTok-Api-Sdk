@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -51,9 +51,9 @@ import java.util.Set;
 import com.eulerstream.JSON;
 
 /**
- * An entry of &#x60;data.normal_gifts&#x60; — a sponsorable gallery gift.
+ * A sponsorable gallery gift: an entry of &#x60;normal_gifts&#x60;, &#x60;ops_gifts&#x60; and every special list.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-09-21T01:30:55.330854-04:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
 public class NormalGiftItem {
   public static final String SERIALIZED_NAME_UNLIGHTED_IMAGE_URL = "unlighted_image_url";
   @SerializedName(SERIALIZED_NAME_UNLIGHTED_IMAGE_URL)
@@ -76,6 +76,7 @@ public class NormalGiftItem {
   private Boolean sponsored;
 
   public static final String SERIALIZED_NAME_SPONSOR_RANK = "sponsor_rank";
+  @Deprecated
   @SerializedName(SERIALIZED_NAME_SPONSOR_RANK)
   @javax.annotation.Nonnull
   private List<Object> sponsorRank = new ArrayList<>();
@@ -111,11 +112,13 @@ public class NormalGiftItem {
   private String giftId;
 
   public static final String SERIALIZED_NAME_GALLERY_GIFT_TAG_URL = "gallery_gift_tag_url";
+  @Deprecated
   @SerializedName(SERIALIZED_NAME_GALLERY_GIFT_TAG_URL)
   @javax.annotation.Nonnull
   private String galleryGiftTagUrl;
 
   public static final String SERIALIZED_NAME_GALLERY_GIFT_TAG_TYPE = "gallery_gift_tag_type";
+  @Deprecated
   @SerializedName(SERIALIZED_NAME_GALLERY_GIFT_TAG_TYPE)
   @javax.annotation.Nonnull
   private Double galleryGiftTagType;
@@ -136,6 +139,7 @@ public class NormalGiftItem {
   private Boolean canSponsor;
 
   public static final String SERIALIZED_NAME_BIZ_EXTRA = "biz_extra";
+  @Deprecated
   @SerializedName(SERIALIZED_NAME_BIZ_EXTRA)
   @javax.annotation.Nonnull
   private Map<String, Object> bizExtra = new HashMap<>();
@@ -219,6 +223,7 @@ public class NormalGiftItem {
   }
 
 
+  @Deprecated
   public NormalGiftItem sponsorRank(@javax.annotation.Nonnull List<Object> sponsorRank) {
     this.sponsorRank = sponsorRank;
     return this;
@@ -233,14 +238,17 @@ public class NormalGiftItem {
   }
 
   /**
-   * Get sponsorRank
+   * Deprecated, slated for removal: TikTok&#39;s raw value, kept for backwards compatibility. &#x60;[]&#x60; when TikTok sends none.
    * @return sponsorRank
+   * @deprecated
    */
+  @Deprecated
   @javax.annotation.Nonnull
   public List<Object> getSponsorRank() {
     return sponsorRank;
   }
 
+  @Deprecated
   public void setSponsorRank(@javax.annotation.Nonnull List<Object> sponsorRank) {
     this.sponsorRank = sponsorRank;
   }
@@ -360,39 +368,47 @@ public class NormalGiftItem {
   }
 
 
+  @Deprecated
   public NormalGiftItem galleryGiftTagUrl(@javax.annotation.Nonnull String galleryGiftTagUrl) {
     this.galleryGiftTagUrl = galleryGiftTagUrl;
     return this;
   }
 
   /**
-   * Get galleryGiftTagUrl
+   * Deprecated, slated for removal: TikTok&#39;s raw value, kept for backwards compatibility. Empty when TikTok sends none.
    * @return galleryGiftTagUrl
+   * @deprecated
    */
+  @Deprecated
   @javax.annotation.Nonnull
   public String getGalleryGiftTagUrl() {
     return galleryGiftTagUrl;
   }
 
+  @Deprecated
   public void setGalleryGiftTagUrl(@javax.annotation.Nonnull String galleryGiftTagUrl) {
     this.galleryGiftTagUrl = galleryGiftTagUrl;
   }
 
 
+  @Deprecated
   public NormalGiftItem galleryGiftTagType(@javax.annotation.Nonnull Double galleryGiftTagType) {
     this.galleryGiftTagType = galleryGiftTagType;
     return this;
   }
 
   /**
-   * Get galleryGiftTagType
+   * Deprecated, slated for removal: TikTok&#39;s raw value, kept for backwards compatibility. &#x60;0&#x60; when TikTok sends none.
    * @return galleryGiftTagType
+   * @deprecated
    */
+  @Deprecated
   @javax.annotation.Nonnull
   public Double getGalleryGiftTagType() {
     return galleryGiftTagType;
   }
 
+  @Deprecated
   public void setGalleryGiftTagType(@javax.annotation.Nonnull Double galleryGiftTagType) {
     this.galleryGiftTagType = galleryGiftTagType;
   }
@@ -455,6 +471,7 @@ public class NormalGiftItem {
   }
 
 
+  @Deprecated
   public NormalGiftItem bizExtra(@javax.annotation.Nonnull Map<String, Object> bizExtra) {
     this.bizExtra = bizExtra;
     return this;
@@ -469,14 +486,17 @@ public class NormalGiftItem {
   }
 
   /**
-   * Get bizExtra
+   * Deprecated, slated for removal: TikTok&#39;s raw value, kept for backwards compatibility. &#x60;{}&#x60; when TikTok sends none.
    * @return bizExtra
+   * @deprecated
    */
+  @Deprecated
   @javax.annotation.Nonnull
   public Map<String, Object> getBizExtra() {
     return bizExtra;
   }
 
+  @Deprecated
   public void setBizExtra(@javax.annotation.Nonnull Map<String, Object> bizExtra) {
     this.bizExtra = bizExtra;
   }

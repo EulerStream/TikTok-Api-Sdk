@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -24,30 +24,22 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 
 /**
- * Every source that can answer a room-info request.  The complete vocabulary for &#x60;source&#x60; and &#x60;routes_attempted&#x60; across the room-info subsystem — room-info producers, the two room-ID producers (&#x60;LIVE_ROOM_ID&#x60; / &#x60;ALERTS&#x60;), and the two cache states. The scraper narrows this enum rather than declaring its own lookalike, so a value crosses the wire boundary without a cast: string enums are NOMINAL in TypeScript, and two separately-declared enums with identical members are not interchangeable.  &#x60;CACHE&#x60; means the payload came from Redis with its live state revalidated; &#x60;CACHE_UNVERIFIED&#x60; means it came from Redis but revalidation failed.
+ * Every value &#x60;source&#x60; and &#x60;routes_attempted&#x60; can carry.  &#x60;GET_INFO_BY_ROOM_ID&#x60;, &#x60;PRELOAD_ROOM&#x60; and &#x60;ROOM_INFO_BY_ID&#x60; are the three upstreams that return a room; &#x60;CACHE&#x60; is a room served from the snapshot; &#x60;ALERTS&#x60; is the live check, named when the answer is \&quot;offline\&quot; and no room was fetched; &#x60;HTML&#x60; is the room the LIVE page server-renders. One enum narrowed per route, so a value crosses routes without a cast.
  */
 @JsonAdapter(RoomInfoFetchApiRoute.Adapter.class)
 public enum RoomInfoFetchApiRoute {
   
   CACHE("CACHE"),
   
-  CACHE_UNVERIFIED("CACHE_UNVERIFIED"),
-  
-  API_LIVE("API_LIVE"),
-  
-  INFO_BY_USER("INFO_BY_USER"),
-  
-  GET_LATEST_ROOM("GET_LATEST_ROOM"),
-  
   PRELOAD_ROOM("PRELOAD_ROOM"),
   
-  MGET_INFO("MGET_INFO"),
+  GET_INFO_BY_ROOM_ID("GET_INFO_BY_ROOM_ID"),
   
   ROOM_INFO_BY_ID("ROOM_INFO_BY_ID"),
   
-  LIVE_ROOM_ID("LIVE_ROOM_ID"),
+  ALERTS("ALERTS"),
   
-  ALERTS("ALERTS");
+  HTML("HTML");
 
   private String value;
 

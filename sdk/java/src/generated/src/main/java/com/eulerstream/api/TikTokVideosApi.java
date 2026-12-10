@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -29,7 +29,11 @@ import java.io.IOException;
 
 import com.eulerstream.model.RetrieveAccountSelf429Response;
 import com.eulerstream.model.RetrieveAccountSelf500Response;
-import com.eulerstream.model.RetrieveTikTokVideoBasicResponse;
+import com.eulerstream.model.RetrieveTikTokVideoCaptionsResponse;
+import com.eulerstream.model.RetrieveTikTokVideoCommentRepliesResponse;
+import com.eulerstream.model.RetrieveTikTokVideoCommentsResponse;
+import com.eulerstream.model.RetrieveTikTokVideoDetailedResponse;
+import com.eulerstream.model.RetrieveTikTokVideoThumbnailResponse;
 import com.eulerstream.model.RouteImageSource;
 
 import java.lang.reflect.Type;
@@ -76,9 +80,10 @@ public class TikTokVideosApi {
     }
 
     /**
-     * Build call for retrieveTikTokVideoBasic
+     * Build call for retrieveTikTokVideoCaptions
      * @param videoId The numeric TikTok video ID. (required)
-     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param redirect Whether to redirect to the caption file directly (optional, default to true)
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -91,7 +96,7 @@ public class TikTokVideosApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call retrieveTikTokVideoBasicCall(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call retrieveTikTokVideoCaptionsCall(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable Boolean redirect, @javax.annotation.Nullable String xCaptionSource, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -108,7 +113,473 @@ public class TikTokVideosApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/tiktok/videos/{video_id}/basic"
+        String localVarPath = "/tiktok/videos/{video_id}/captions"
+            .replace("{" + "video_id" + "}", localVarApiClient.escapeString(videoId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (redirect != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("redirect", redirect));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (xCaptionSource != null) {
+            localVarHeaderParams.put("x-caption-source", localVarApiClient.parameterToString(xCaptionSource));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call retrieveTikTokVideoCaptionsValidateBeforeCall(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable Boolean redirect, @javax.annotation.Nullable String xCaptionSource, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'videoId' is set
+        if (videoId == null) {
+            throw new ApiException("Missing the required parameter 'videoId' when calling retrieveTikTokVideoCaptions(Async)");
+        }
+
+        return retrieveTikTokVideoCaptionsCall(videoId, redirect, xCaptionSource, _callback);
+
+    }
+
+    /**
+     * 
+     * Fetch the captions of a TikTok video by its numeric video ID, in the language the video is spoken in. Redirects to the caption file (WebVTT) by default; with &#x60;redirect&#x3D;false&#x60;, answers the captions parsed into their start time, end time and text, with the file&#39;s URL and language.
+     * @param videoId The numeric TikTok video ID. (required)
+     * @param redirect Whether to redirect to the caption file directly (optional, default to true)
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return RetrieveTikTokVideoCaptionsResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public RetrieveTikTokVideoCaptionsResponse retrieveTikTokVideoCaptions(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable Boolean redirect, @javax.annotation.Nullable String xCaptionSource) throws ApiException {
+        ApiResponse<RetrieveTikTokVideoCaptionsResponse> localVarResp = retrieveTikTokVideoCaptionsWithHttpInfo(videoId, redirect, xCaptionSource);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * Fetch the captions of a TikTok video by its numeric video ID, in the language the video is spoken in. Redirects to the caption file (WebVTT) by default; with &#x60;redirect&#x3D;false&#x60;, answers the captions parsed into their start time, end time and text, with the file&#39;s URL and language.
+     * @param videoId The numeric TikTok video ID. (required)
+     * @param redirect Whether to redirect to the caption file directly (optional, default to true)
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return ApiResponse&lt;RetrieveTikTokVideoCaptionsResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<RetrieveTikTokVideoCaptionsResponse> retrieveTikTokVideoCaptionsWithHttpInfo(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable Boolean redirect, @javax.annotation.Nullable String xCaptionSource) throws ApiException {
+        okhttp3.Call localVarCall = retrieveTikTokVideoCaptionsValidateBeforeCall(videoId, redirect, xCaptionSource, null);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokVideoCaptionsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * Fetch the captions of a TikTok video by its numeric video ID, in the language the video is spoken in. Redirects to the caption file (WebVTT) by default; with &#x60;redirect&#x3D;false&#x60;, answers the captions parsed into their start time, end time and text, with the file&#39;s URL and language.
+     * @param videoId The numeric TikTok video ID. (required)
+     * @param redirect Whether to redirect to the caption file directly (optional, default to true)
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokVideoCaptionsAsync(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable Boolean redirect, @javax.annotation.Nullable String xCaptionSource, final ApiCallback<RetrieveTikTokVideoCaptionsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = retrieveTikTokVideoCaptionsValidateBeforeCall(videoId, redirect, xCaptionSource, _callback);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokVideoCaptionsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for retrieveTikTokVideoCommentReplies
+     * @param videoId The numeric TikTok video ID. (required)
+     * @param commentId The numeric ID of the comment whose replies to list. (required)
+     * @param cursor &#x60;cursor&#x60; from the previous page. Omit for the first page. (optional)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokVideoCommentRepliesCall(@javax.annotation.Nonnull String videoId, @javax.annotation.Nonnull String commentId, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/tiktok/videos/{video_id}/comments/{comment_id}/replies"
+            .replace("{" + "video_id" + "}", localVarApiClient.escapeString(videoId.toString()))
+            .replace("{" + "comment_id" + "}", localVarApiClient.escapeString(commentId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (cursor != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("cursor", cursor));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (xImageSource != null) {
+            localVarHeaderParams.put("x-image-source", localVarApiClient.parameterToString(xImageSource));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call retrieveTikTokVideoCommentRepliesValidateBeforeCall(@javax.annotation.Nonnull String videoId, @javax.annotation.Nonnull String commentId, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'videoId' is set
+        if (videoId == null) {
+            throw new ApiException("Missing the required parameter 'videoId' when calling retrieveTikTokVideoCommentReplies(Async)");
+        }
+
+        // verify the required parameter 'commentId' is set
+        if (commentId == null) {
+            throw new ApiException("Missing the required parameter 'commentId' when calling retrieveTikTokVideoCommentReplies(Async)");
+        }
+
+        return retrieveTikTokVideoCommentRepliesCall(videoId, commentId, cursor, xImageSource, _callback);
+
+    }
+
+    /**
+     * 
+     * Retrieve the replies to a comment on a TikTok video. Omit &#x60;cursor&#x60; for the first page; while &#x60;has_more&#x60; is true, pass the returned &#x60;cursor&#x60; back for the next. Requires the Business plan.
+     * @param videoId The numeric TikTok video ID. (required)
+     * @param commentId The numeric ID of the comment whose replies to list. (required)
+     * @param cursor &#x60;cursor&#x60; from the previous page. Omit for the first page. (optional)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return RetrieveTikTokVideoCommentRepliesResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public RetrieveTikTokVideoCommentRepliesResponse retrieveTikTokVideoCommentReplies(@javax.annotation.Nonnull String videoId, @javax.annotation.Nonnull String commentId, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable RouteImageSource xImageSource) throws ApiException {
+        ApiResponse<RetrieveTikTokVideoCommentRepliesResponse> localVarResp = retrieveTikTokVideoCommentRepliesWithHttpInfo(videoId, commentId, cursor, xImageSource);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * Retrieve the replies to a comment on a TikTok video. Omit &#x60;cursor&#x60; for the first page; while &#x60;has_more&#x60; is true, pass the returned &#x60;cursor&#x60; back for the next. Requires the Business plan.
+     * @param videoId The numeric TikTok video ID. (required)
+     * @param commentId The numeric ID of the comment whose replies to list. (required)
+     * @param cursor &#x60;cursor&#x60; from the previous page. Omit for the first page. (optional)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return ApiResponse&lt;RetrieveTikTokVideoCommentRepliesResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<RetrieveTikTokVideoCommentRepliesResponse> retrieveTikTokVideoCommentRepliesWithHttpInfo(@javax.annotation.Nonnull String videoId, @javax.annotation.Nonnull String commentId, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable RouteImageSource xImageSource) throws ApiException {
+        okhttp3.Call localVarCall = retrieveTikTokVideoCommentRepliesValidateBeforeCall(videoId, commentId, cursor, xImageSource, null);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokVideoCommentRepliesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * Retrieve the replies to a comment on a TikTok video. Omit &#x60;cursor&#x60; for the first page; while &#x60;has_more&#x60; is true, pass the returned &#x60;cursor&#x60; back for the next. Requires the Business plan.
+     * @param videoId The numeric TikTok video ID. (required)
+     * @param commentId The numeric ID of the comment whose replies to list. (required)
+     * @param cursor &#x60;cursor&#x60; from the previous page. Omit for the first page. (optional)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokVideoCommentRepliesAsync(@javax.annotation.Nonnull String videoId, @javax.annotation.Nonnull String commentId, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback<RetrieveTikTokVideoCommentRepliesResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = retrieveTikTokVideoCommentRepliesValidateBeforeCall(videoId, commentId, cursor, xImageSource, _callback);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokVideoCommentRepliesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for retrieveTikTokVideoComments
+     * @param videoId The numeric TikTok video ID. (required)
+     * @param page Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan. (optional, default to 0)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokVideoCommentsCall(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/tiktok/videos/{video_id}/comments"
+            .replace("{" + "video_id" + "}", localVarApiClient.escapeString(videoId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (xImageSource != null) {
+            localVarHeaderParams.put("x-image-source", localVarApiClient.parameterToString(xImageSource));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call retrieveTikTokVideoCommentsValidateBeforeCall(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'videoId' is set
+        if (videoId == null) {
+            throw new ApiException("Missing the required parameter 'videoId' when calling retrieveTikTokVideoComments(Async)");
+        }
+
+        return retrieveTikTokVideoCommentsCall(videoId, page, xImageSource, _callback);
+
+    }
+
+    /**
+     * 
+     * Retrieve the comments on a TikTok video by its numeric video ID, in TikTok&#39;s own order. The first page is open to any API key; later pages require the Business plan.
+     * @param videoId The numeric TikTok video ID. (required)
+     * @param page Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan. (optional, default to 0)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return RetrieveTikTokVideoCommentsResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public RetrieveTikTokVideoCommentsResponse retrieveTikTokVideoComments(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable RouteImageSource xImageSource) throws ApiException {
+        ApiResponse<RetrieveTikTokVideoCommentsResponse> localVarResp = retrieveTikTokVideoCommentsWithHttpInfo(videoId, page, xImageSource);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * Retrieve the comments on a TikTok video by its numeric video ID, in TikTok&#39;s own order. The first page is open to any API key; later pages require the Business plan.
+     * @param videoId The numeric TikTok video ID. (required)
+     * @param page Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan. (optional, default to 0)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return ApiResponse&lt;RetrieveTikTokVideoCommentsResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<RetrieveTikTokVideoCommentsResponse> retrieveTikTokVideoCommentsWithHttpInfo(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable RouteImageSource xImageSource) throws ApiException {
+        okhttp3.Call localVarCall = retrieveTikTokVideoCommentsValidateBeforeCall(videoId, page, xImageSource, null);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokVideoCommentsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * Retrieve the comments on a TikTok video by its numeric video ID, in TikTok&#39;s own order. The first page is open to any API key; later pages require the Business plan.
+     * @param videoId The numeric TikTok video ID. (required)
+     * @param page Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan. (optional, default to 0)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokVideoCommentsAsync(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback<RetrieveTikTokVideoCommentsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = retrieveTikTokVideoCommentsValidateBeforeCall(videoId, page, xImageSource, _callback);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokVideoCommentsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for retrieveTikTokVideoDetailed
+     * @param videoId The numeric TikTok video ID. (required)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokVideoDetailedCall(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/tiktok/videos/{video_id}"
             .replace("{" + "video_id" + "}", localVarApiClient.escapeString(videoId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -137,27 +608,33 @@ public class TikTokVideosApi {
         }
 
 
+        if (xCaptionSource != null) {
+            localVarHeaderParams.put("x-caption-source", localVarApiClient.parameterToString(xCaptionSource));
+        }
+
+
         String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
         return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call retrieveTikTokVideoBasicValidateBeforeCall(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call retrieveTikTokVideoDetailedValidateBeforeCall(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'videoId' is set
         if (videoId == null) {
-            throw new ApiException("Missing the required parameter 'videoId' when calling retrieveTikTokVideoBasic(Async)");
+            throw new ApiException("Missing the required parameter 'videoId' when calling retrieveTikTokVideoDetailed(Async)");
         }
 
-        return retrieveTikTokVideoBasicCall(videoId, xImageSource, _callback);
+        return retrieveTikTokVideoDetailedCall(videoId, xImageSource, xCaptionSource, _callback);
 
     }
 
     /**
      * 
-     * Retrieve basic public info (thumbnail, description, hashtags, music, author) for a TikTok video by its numeric video ID.
+     * Retrieve a TikTok video by its numeric video ID: description, hashtags, music, covers, the video URLs with the headers to fetch them and every rendition, captions, dimensions, duration, engagement counts and the author&#39;s profile. Requires the Business plan.
      * @param videoId The numeric TikTok video ID. (required)
      * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
-     * @return RetrieveTikTokVideoBasicResponse
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return RetrieveTikTokVideoDetailedResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -168,17 +645,18 @@ public class TikTokVideosApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
-    public RetrieveTikTokVideoBasicResponse retrieveTikTokVideoBasic(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable RouteImageSource xImageSource) throws ApiException {
-        ApiResponse<RetrieveTikTokVideoBasicResponse> localVarResp = retrieveTikTokVideoBasicWithHttpInfo(videoId, xImageSource);
+    public RetrieveTikTokVideoDetailedResponse retrieveTikTokVideoDetailed(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource) throws ApiException {
+        ApiResponse<RetrieveTikTokVideoDetailedResponse> localVarResp = retrieveTikTokVideoDetailedWithHttpInfo(videoId, xImageSource, xCaptionSource);
         return localVarResp.getData();
     }
 
     /**
      * 
-     * Retrieve basic public info (thumbnail, description, hashtags, music, author) for a TikTok video by its numeric video ID.
+     * Retrieve a TikTok video by its numeric video ID: description, hashtags, music, covers, the video URLs with the headers to fetch them and every rendition, captions, dimensions, duration, engagement counts and the author&#39;s profile. Requires the Business plan.
      * @param videoId The numeric TikTok video ID. (required)
      * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
-     * @return ApiResponse&lt;RetrieveTikTokVideoBasicResponse&gt;
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return ApiResponse&lt;RetrieveTikTokVideoDetailedResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -189,16 +667,169 @@ public class TikTokVideosApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<RetrieveTikTokVideoBasicResponse> retrieveTikTokVideoBasicWithHttpInfo(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable RouteImageSource xImageSource) throws ApiException {
-        okhttp3.Call localVarCall = retrieveTikTokVideoBasicValidateBeforeCall(videoId, xImageSource, null);
-        Type localVarReturnType = new TypeToken<RetrieveTikTokVideoBasicResponse>(){}.getType();
+    public ApiResponse<RetrieveTikTokVideoDetailedResponse> retrieveTikTokVideoDetailedWithHttpInfo(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource) throws ApiException {
+        okhttp3.Call localVarCall = retrieveTikTokVideoDetailedValidateBeforeCall(videoId, xImageSource, xCaptionSource, null);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokVideoDetailedResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      *  (asynchronously)
-     * Retrieve basic public info (thumbnail, description, hashtags, music, author) for a TikTok video by its numeric video ID.
+     * Retrieve a TikTok video by its numeric video ID: description, hashtags, music, covers, the video URLs with the headers to fetch them and every rendition, captions, dimensions, duration, engagement counts and the author&#39;s profile. Requires the Business plan.
      * @param videoId The numeric TikTok video ID. (required)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokVideoDetailedAsync(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource, final ApiCallback<RetrieveTikTokVideoDetailedResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = retrieveTikTokVideoDetailedValidateBeforeCall(videoId, xImageSource, xCaptionSource, _callback);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokVideoDetailedResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for retrieveTikTokVideoThumbnail
+     * @param videoId The numeric TikTok video ID. (required)
+     * @param redirect Whether to redirect to the URL directly (optional, default to true)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokVideoThumbnailCall(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable Boolean redirect, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/tiktok/videos/{video_id}/thumbnail"
+            .replace("{" + "video_id" + "}", localVarApiClient.escapeString(videoId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (redirect != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("redirect", redirect));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (xImageSource != null) {
+            localVarHeaderParams.put("x-image-source", localVarApiClient.parameterToString(xImageSource));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call retrieveTikTokVideoThumbnailValidateBeforeCall(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable Boolean redirect, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'videoId' is set
+        if (videoId == null) {
+            throw new ApiException("Missing the required parameter 'videoId' when calling retrieveTikTokVideoThumbnail(Async)");
+        }
+
+        return retrieveTikTokVideoThumbnailCall(videoId, redirect, xImageSource, _callback);
+
+    }
+
+    /**
+     * 
+     * Fetch the thumbnail URL of a TikTok video by its numeric video ID.
+     * @param videoId The numeric TikTok video ID. (required)
+     * @param redirect Whether to redirect to the URL directly (optional, default to true)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return RetrieveTikTokVideoThumbnailResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public RetrieveTikTokVideoThumbnailResponse retrieveTikTokVideoThumbnail(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable Boolean redirect, @javax.annotation.Nullable RouteImageSource xImageSource) throws ApiException {
+        ApiResponse<RetrieveTikTokVideoThumbnailResponse> localVarResp = retrieveTikTokVideoThumbnailWithHttpInfo(videoId, redirect, xImageSource);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * Fetch the thumbnail URL of a TikTok video by its numeric video ID.
+     * @param videoId The numeric TikTok video ID. (required)
+     * @param redirect Whether to redirect to the URL directly (optional, default to true)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return ApiResponse&lt;RetrieveTikTokVideoThumbnailResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<RetrieveTikTokVideoThumbnailResponse> retrieveTikTokVideoThumbnailWithHttpInfo(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable Boolean redirect, @javax.annotation.Nullable RouteImageSource xImageSource) throws ApiException {
+        okhttp3.Call localVarCall = retrieveTikTokVideoThumbnailValidateBeforeCall(videoId, redirect, xImageSource, null);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokVideoThumbnailResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * Fetch the thumbnail URL of a TikTok video by its numeric video ID.
+     * @param videoId The numeric TikTok video ID. (required)
+     * @param redirect Whether to redirect to the URL directly (optional, default to true)
      * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -212,10 +843,10 @@ public class TikTokVideosApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call retrieveTikTokVideoBasicAsync(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback<RetrieveTikTokVideoBasicResponse> _callback) throws ApiException {
+    public okhttp3.Call retrieveTikTokVideoThumbnailAsync(@javax.annotation.Nonnull String videoId, @javax.annotation.Nullable Boolean redirect, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback<RetrieveTikTokVideoThumbnailResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = retrieveTikTokVideoBasicValidateBeforeCall(videoId, xImageSource, _callback);
-        Type localVarReturnType = new TypeToken<RetrieveTikTokVideoBasicResponse>(){}.getType();
+        okhttp3.Call localVarCall = retrieveTikTokVideoThumbnailValidateBeforeCall(videoId, redirect, xImageSource, _callback);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokVideoThumbnailResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

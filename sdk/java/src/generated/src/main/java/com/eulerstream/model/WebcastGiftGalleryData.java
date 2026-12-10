@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -14,9 +14,13 @@
 package com.eulerstream.model;
 
 import java.util.Objects;
+import com.eulerstream.model.GiftGalleryDuelInfo;
+import com.eulerstream.model.GiftGalleryOpsInfo;
 import com.eulerstream.model.GiftGalleryProgressItem;
+import com.eulerstream.model.GiftGallerySpecialList;
 import com.eulerstream.model.NormalGiftItem;
 import com.eulerstream.model.RankingLeagueLevel;
+import com.eulerstream.model.RankingLeagueName;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -53,9 +57,9 @@ import java.util.Set;
 import com.eulerstream.JSON;
 
 /**
- * Gallery entrance payload. Only the fields we model are typed; the rest of the (large) TikTok response rides through as &#x60;any&#x60;.
+ * The creator&#39;s gift gallery: the fields of the former gallery entrance plus the gallery&#39;s own.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-09-21T01:30:55.330854-04:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
 public class WebcastGiftGalleryData {
   public static final String SERIALIZED_NAME_NORMAL_GIFTS = "normal_gifts";
   @SerializedName(SERIALIZED_NAME_NORMAL_GIFTS)
@@ -87,70 +91,60 @@ public class WebcastGiftGalleryData {
   @javax.annotation.Nonnull
   private RankingLeagueLevel classType;
 
-  /**
-   * Gets or Sets anchorRankingLeague
-   */
-  @JsonAdapter(AnchorRankingLeagueEnum.Adapter.class)
-  public enum AnchorRankingLeagueEnum {
-    TO_STRING("toString"),
-    
-    TO_FIXED("toFixed"),
-    
-    TO_EXPONENTIAL("toExponential"),
-    
-    TO_PRECISION("toPrecision"),
-    
-    VALUE_OF("valueOf"),
-    
-    TO_LOCALE_STRING("toLocaleString");
-
-    private String value;
-
-    AnchorRankingLeagueEnum(String value) {
-      this.value = value;
-    }
-
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    public static AnchorRankingLeagueEnum fromValue(String value) {
-      for (AnchorRankingLeagueEnum b : AnchorRankingLeagueEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
-    }
-
-    public static class Adapter extends TypeAdapter<AnchorRankingLeagueEnum> {
-      @Override
-      public void write(final JsonWriter jsonWriter, final AnchorRankingLeagueEnum enumeration) throws IOException {
-        jsonWriter.value(enumeration.getValue());
-      }
-
-      @Override
-      public AnchorRankingLeagueEnum read(final JsonReader jsonReader) throws IOException {
-        String value =  jsonReader.nextString();
-        return AnchorRankingLeagueEnum.fromValue(value);
-      }
-    }
-
-    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
-      String value = jsonElement.getAsString();
-      AnchorRankingLeagueEnum.fromValue(value);
-    }
-  }
-
   public static final String SERIALIZED_NAME_ANCHOR_RANKING_LEAGUE = "anchor_ranking_league";
   @SerializedName(SERIALIZED_NAME_ANCHOR_RANKING_LEAGUE)
   @javax.annotation.Nonnull
-  private AnchorRankingLeagueEnum anchorRankingLeague;
+  private RankingLeagueName anchorRankingLeague;
+
+  public static final String SERIALIZED_NAME_ANCHOR_NICK_NAME = "anchor_nick_name";
+  @SerializedName(SERIALIZED_NAME_ANCHOR_NICK_NAME)
+  @javax.annotation.Nonnull
+  private String anchorNickName;
+
+  public static final String SERIALIZED_NAME_ANCHOR_AVATAR_URL = "anchor_avatar_url";
+  @SerializedName(SERIALIZED_NAME_ANCHOR_AVATAR_URL)
+  @javax.annotation.Nonnull
+  private String anchorAvatarUrl;
+
+  public static final String SERIALIZED_NAME_GALLERY_RANKING_LEAGUE = "gallery_ranking_league";
+  @SerializedName(SERIALIZED_NAME_GALLERY_RANKING_LEAGUE)
+  @javax.annotation.Nonnull
+  private String galleryRankingLeague;
+
+  public static final String SERIALIZED_NAME_GALLERY_RANKING_ICON_URL = "gallery_ranking_icon_url";
+  @SerializedName(SERIALIZED_NAME_GALLERY_RANKING_ICON_URL)
+  @javax.annotation.Nonnull
+  private String galleryRankingIconUrl;
+
+  public static final String SERIALIZED_NAME_PERIOD = "period";
+  @SerializedName(SERIALIZED_NAME_PERIOD)
+  @javax.annotation.Nonnull
+  private Double period;
+
+  public static final String SERIALIZED_NAME_IS_NEW_GALLERY_CREATOR = "is_new_gallery_creator";
+  @SerializedName(SERIALIZED_NAME_IS_NEW_GALLERY_CREATOR)
+  @javax.annotation.Nonnull
+  private Boolean isNewGalleryCreator;
+
+  public static final String SERIALIZED_NAME_OPS_GIFTS = "ops_gifts";
+  @SerializedName(SERIALIZED_NAME_OPS_GIFTS)
+  @javax.annotation.Nonnull
+  private List<NormalGiftItem> opsGifts = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_OPS_INFO = "ops_info";
+  @SerializedName(SERIALIZED_NAME_OPS_INFO)
+  @javax.annotation.Nonnull
+  private GiftGalleryOpsInfo opsInfo;
+
+  public static final String SERIALIZED_NAME_SPECIAL_GIFT_LISTS = "special_gift_lists";
+  @SerializedName(SERIALIZED_NAME_SPECIAL_GIFT_LISTS)
+  @javax.annotation.Nonnull
+  private List<GiftGallerySpecialList> specialGiftLists = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_GALLERY_DUEL_INFO = "gallery_duel_info";
+  @SerializedName(SERIALIZED_NAME_GALLERY_DUEL_INFO)
+  @javax.annotation.Nonnull
+  private GiftGalleryDuelInfo galleryDuelInfo;
 
   public WebcastGiftGalleryData() {
   }
@@ -285,68 +279,230 @@ public class WebcastGiftGalleryData {
   }
 
 
-  public WebcastGiftGalleryData anchorRankingLeague(@javax.annotation.Nonnull AnchorRankingLeagueEnum anchorRankingLeague) {
+  public WebcastGiftGalleryData anchorRankingLeague(@javax.annotation.Nonnull RankingLeagueName anchorRankingLeague) {
     this.anchorRankingLeague = anchorRankingLeague;
     return this;
   }
 
   /**
-   * Get anchorRankingLeague
+   * The anchor&#39;s league tier name, the same tier the leaderboard rows carry.
    * @return anchorRankingLeague
    */
   @javax.annotation.Nonnull
-  public AnchorRankingLeagueEnum getAnchorRankingLeague() {
+  public RankingLeagueName getAnchorRankingLeague() {
     return anchorRankingLeague;
   }
 
-  public void setAnchorRankingLeague(@javax.annotation.Nonnull AnchorRankingLeagueEnum anchorRankingLeague) {
+  public void setAnchorRankingLeague(@javax.annotation.Nonnull RankingLeagueName anchorRankingLeague) {
     this.anchorRankingLeague = anchorRankingLeague;
   }
 
-  /**
-   * A container for additional, undeclared properties.
-   * This is a holder for any undeclared properties as specified with
-   * the 'additionalProperties' keyword in the OAS document.
-   */
-  private Map<String, Object> additionalProperties;
 
-  /**
-   * Set the additional (undeclared) property with the specified name and value.
-   * If the property does not already exist, create it otherwise replace it.
-   *
-   * @param key name of the property
-   * @param value value of the property
-   * @return the WebcastGiftGalleryData instance itself
-   */
-  public WebcastGiftGalleryData putAdditionalProperty(String key, Object value) {
-    if (this.additionalProperties == null) {
-        this.additionalProperties = new HashMap<String, Object>();
-    }
-    this.additionalProperties.put(key, value);
+  public WebcastGiftGalleryData anchorNickName(@javax.annotation.Nonnull String anchorNickName) {
+    this.anchorNickName = anchorNickName;
     return this;
   }
 
   /**
-   * Return the additional (undeclared) property.
-   *
-   * @return a map of objects
+   * Get anchorNickName
+   * @return anchorNickName
    */
-  public Map<String, Object> getAdditionalProperties() {
-    return additionalProperties;
+  @javax.annotation.Nonnull
+  public String getAnchorNickName() {
+    return anchorNickName;
+  }
+
+  public void setAnchorNickName(@javax.annotation.Nonnull String anchorNickName) {
+    this.anchorNickName = anchorNickName;
+  }
+
+
+  public WebcastGiftGalleryData anchorAvatarUrl(@javax.annotation.Nonnull String anchorAvatarUrl) {
+    this.anchorAvatarUrl = anchorAvatarUrl;
+    return this;
   }
 
   /**
-   * Return the additional (undeclared) property with the specified name.
-   *
-   * @param key name of the property
-   * @return an object
+   * Get anchorAvatarUrl
+   * @return anchorAvatarUrl
    */
-  public Object getAdditionalProperty(String key) {
-    if (this.additionalProperties == null) {
-        return null;
-    }
-    return this.additionalProperties.get(key);
+  @javax.annotation.Nonnull
+  public String getAnchorAvatarUrl() {
+    return anchorAvatarUrl;
   }
+
+  public void setAnchorAvatarUrl(@javax.annotation.Nonnull String anchorAvatarUrl) {
+    this.anchorAvatarUrl = anchorAvatarUrl;
+  }
+
+
+  public WebcastGiftGalleryData galleryRankingLeague(@javax.annotation.Nonnull String galleryRankingLeague) {
+    this.galleryRankingLeague = galleryRankingLeague;
+    return this;
+  }
+
+  /**
+   * The league letter class of the gallery (\&quot;A\&quot; … \&quot;D\&quot;).
+   * @return galleryRankingLeague
+   */
+  @javax.annotation.Nonnull
+  public String getGalleryRankingLeague() {
+    return galleryRankingLeague;
+  }
+
+  public void setGalleryRankingLeague(@javax.annotation.Nonnull String galleryRankingLeague) {
+    this.galleryRankingLeague = galleryRankingLeague;
+  }
+
+
+  public WebcastGiftGalleryData galleryRankingIconUrl(@javax.annotation.Nonnull String galleryRankingIconUrl) {
+    this.galleryRankingIconUrl = galleryRankingIconUrl;
+    return this;
+  }
+
+  /**
+   * Get galleryRankingIconUrl
+   * @return galleryRankingIconUrl
+   */
+  @javax.annotation.Nonnull
+  public String getGalleryRankingIconUrl() {
+    return galleryRankingIconUrl;
+  }
+
+  public void setGalleryRankingIconUrl(@javax.annotation.Nonnull String galleryRankingIconUrl) {
+    this.galleryRankingIconUrl = galleryRankingIconUrl;
+  }
+
+
+  public WebcastGiftGalleryData period(@javax.annotation.Nonnull Double period) {
+    this.period = period;
+    return this;
+  }
+
+  /**
+   * The gallery period as a UTC date, yyyymmdd (e.g. 20261019).
+   * @return period
+   */
+  @javax.annotation.Nonnull
+  public Double getPeriod() {
+    return period;
+  }
+
+  public void setPeriod(@javax.annotation.Nonnull Double period) {
+    this.period = period;
+  }
+
+
+  public WebcastGiftGalleryData isNewGalleryCreator(@javax.annotation.Nonnull Boolean isNewGalleryCreator) {
+    this.isNewGalleryCreator = isNewGalleryCreator;
+    return this;
+  }
+
+  /**
+   * Get isNewGalleryCreator
+   * @return isNewGalleryCreator
+   */
+  @javax.annotation.Nonnull
+  public Boolean getIsNewGalleryCreator() {
+    return isNewGalleryCreator;
+  }
+
+  public void setIsNewGalleryCreator(@javax.annotation.Nonnull Boolean isNewGalleryCreator) {
+    this.isNewGalleryCreator = isNewGalleryCreator;
+  }
+
+
+  public WebcastGiftGalleryData opsGifts(@javax.annotation.Nonnull List<NormalGiftItem> opsGifts) {
+    this.opsGifts = opsGifts;
+    return this;
+  }
+
+  public WebcastGiftGalleryData addOpsGiftsItem(NormalGiftItem opsGiftsItem) {
+    if (this.opsGifts == null) {
+      this.opsGifts = new ArrayList<>();
+    }
+    this.opsGifts.add(opsGiftsItem);
+    return this;
+  }
+
+  /**
+   * Get opsGifts
+   * @return opsGifts
+   */
+  @javax.annotation.Nonnull
+  public List<NormalGiftItem> getOpsGifts() {
+    return opsGifts;
+  }
+
+  public void setOpsGifts(@javax.annotation.Nonnull List<NormalGiftItem> opsGifts) {
+    this.opsGifts = opsGifts;
+  }
+
+
+  public WebcastGiftGalleryData opsInfo(@javax.annotation.Nonnull GiftGalleryOpsInfo opsInfo) {
+    this.opsInfo = opsInfo;
+    return this;
+  }
+
+  /**
+   * Get opsInfo
+   * @return opsInfo
+   */
+  @javax.annotation.Nonnull
+  public GiftGalleryOpsInfo getOpsInfo() {
+    return opsInfo;
+  }
+
+  public void setOpsInfo(@javax.annotation.Nonnull GiftGalleryOpsInfo opsInfo) {
+    this.opsInfo = opsInfo;
+  }
+
+
+  public WebcastGiftGalleryData specialGiftLists(@javax.annotation.Nonnull List<GiftGallerySpecialList> specialGiftLists) {
+    this.specialGiftLists = specialGiftLists;
+    return this;
+  }
+
+  public WebcastGiftGalleryData addSpecialGiftListsItem(GiftGallerySpecialList specialGiftListsItem) {
+    if (this.specialGiftLists == null) {
+      this.specialGiftLists = new ArrayList<>();
+    }
+    this.specialGiftLists.add(specialGiftListsItem);
+    return this;
+  }
+
+  /**
+   * Get specialGiftLists
+   * @return specialGiftLists
+   */
+  @javax.annotation.Nonnull
+  public List<GiftGallerySpecialList> getSpecialGiftLists() {
+    return specialGiftLists;
+  }
+
+  public void setSpecialGiftLists(@javax.annotation.Nonnull List<GiftGallerySpecialList> specialGiftLists) {
+    this.specialGiftLists = specialGiftLists;
+  }
+
+
+  public WebcastGiftGalleryData galleryDuelInfo(@javax.annotation.Nonnull GiftGalleryDuelInfo galleryDuelInfo) {
+    this.galleryDuelInfo = galleryDuelInfo;
+    return this;
+  }
+
+  /**
+   * Get galleryDuelInfo
+   * @return galleryDuelInfo
+   */
+  @javax.annotation.Nonnull
+  public GiftGalleryDuelInfo getGalleryDuelInfo() {
+    return galleryDuelInfo;
+  }
+
+  public void setGalleryDuelInfo(@javax.annotation.Nonnull GiftGalleryDuelInfo galleryDuelInfo) {
+    this.galleryDuelInfo = galleryDuelInfo;
+  }
+
 
 
   @Override
@@ -364,13 +520,22 @@ public class WebcastGiftGalleryData {
         Objects.equals(this.currentPeriodStartsAt, webcastGiftGalleryData.currentPeriodStartsAt) &&
         Objects.equals(this.currentPeriodEndsAt, webcastGiftGalleryData.currentPeriodEndsAt) &&
         Objects.equals(this.classType, webcastGiftGalleryData.classType) &&
-        Objects.equals(this.anchorRankingLeague, webcastGiftGalleryData.anchorRankingLeague)&&
-        Objects.equals(this.additionalProperties, webcastGiftGalleryData.additionalProperties);
+        Objects.equals(this.anchorRankingLeague, webcastGiftGalleryData.anchorRankingLeague) &&
+        Objects.equals(this.anchorNickName, webcastGiftGalleryData.anchorNickName) &&
+        Objects.equals(this.anchorAvatarUrl, webcastGiftGalleryData.anchorAvatarUrl) &&
+        Objects.equals(this.galleryRankingLeague, webcastGiftGalleryData.galleryRankingLeague) &&
+        Objects.equals(this.galleryRankingIconUrl, webcastGiftGalleryData.galleryRankingIconUrl) &&
+        Objects.equals(this.period, webcastGiftGalleryData.period) &&
+        Objects.equals(this.isNewGalleryCreator, webcastGiftGalleryData.isNewGalleryCreator) &&
+        Objects.equals(this.opsGifts, webcastGiftGalleryData.opsGifts) &&
+        Objects.equals(this.opsInfo, webcastGiftGalleryData.opsInfo) &&
+        Objects.equals(this.specialGiftLists, webcastGiftGalleryData.specialGiftLists) &&
+        Objects.equals(this.galleryDuelInfo, webcastGiftGalleryData.galleryDuelInfo);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(normalGifts, currentUserProgress, currentTimestamp, currentPeriodStartsAt, currentPeriodEndsAt, classType, anchorRankingLeague, additionalProperties);
+    return Objects.hash(normalGifts, currentUserProgress, currentTimestamp, currentPeriodStartsAt, currentPeriodEndsAt, classType, anchorRankingLeague, anchorNickName, anchorAvatarUrl, galleryRankingLeague, galleryRankingIconUrl, period, isNewGalleryCreator, opsGifts, opsInfo, specialGiftLists, galleryDuelInfo);
   }
 
   @Override
@@ -384,7 +549,16 @@ public class WebcastGiftGalleryData {
     sb.append("    currentPeriodEndsAt: ").append(toIndentedString(currentPeriodEndsAt)).append("\n");
     sb.append("    classType: ").append(toIndentedString(classType)).append("\n");
     sb.append("    anchorRankingLeague: ").append(toIndentedString(anchorRankingLeague)).append("\n");
-    sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
+    sb.append("    anchorNickName: ").append(toIndentedString(anchorNickName)).append("\n");
+    sb.append("    anchorAvatarUrl: ").append(toIndentedString(anchorAvatarUrl)).append("\n");
+    sb.append("    galleryRankingLeague: ").append(toIndentedString(galleryRankingLeague)).append("\n");
+    sb.append("    galleryRankingIconUrl: ").append(toIndentedString(galleryRankingIconUrl)).append("\n");
+    sb.append("    period: ").append(toIndentedString(period)).append("\n");
+    sb.append("    isNewGalleryCreator: ").append(toIndentedString(isNewGalleryCreator)).append("\n");
+    sb.append("    opsGifts: ").append(toIndentedString(opsGifts)).append("\n");
+    sb.append("    opsInfo: ").append(toIndentedString(opsInfo)).append("\n");
+    sb.append("    specialGiftLists: ").append(toIndentedString(specialGiftLists)).append("\n");
+    sb.append("    galleryDuelInfo: ").append(toIndentedString(galleryDuelInfo)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -403,10 +577,10 @@ public class WebcastGiftGalleryData {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("normal_gifts", "current_user_progress", "current_timestamp", "current_period_starts_at", "current_period_ends_at", "class_type", "anchor_ranking_league"));
+    openapiFields = new HashSet<String>(Arrays.asList("normal_gifts", "current_user_progress", "current_timestamp", "current_period_starts_at", "current_period_ends_at", "class_type", "anchor_ranking_league", "anchor_nick_name", "anchor_avatar_url", "gallery_ranking_league", "gallery_ranking_icon_url", "period", "is_new_gallery_creator", "ops_gifts", "ops_info", "special_gift_lists", "gallery_duel_info"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("normal_gifts", "current_timestamp", "current_period_starts_at", "current_period_ends_at", "class_type", "anchor_ranking_league"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("normal_gifts", "current_timestamp", "current_period_starts_at", "current_period_ends_at", "class_type", "anchor_ranking_league", "anchor_nick_name", "anchor_avatar_url", "gallery_ranking_league", "gallery_ranking_icon_url", "period", "is_new_gallery_creator", "ops_gifts", "ops_info", "special_gift_lists", "gallery_duel_info"));
   }
 
   /**
@@ -419,6 +593,14 @@ public class WebcastGiftGalleryData {
       if (jsonElement == null) {
         if (!WebcastGiftGalleryData.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in WebcastGiftGalleryData is not found in the empty JSON string", WebcastGiftGalleryData.openapiRequiredFields.toString()));
+        }
+      }
+
+      Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
+      // check to see if the JSON string contains additional fields
+      for (Map.Entry<String, JsonElement> entry : entries) {
+        if (!WebcastGiftGalleryData.openapiFields.contains(entry.getKey())) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `WebcastGiftGalleryData` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
 
@@ -441,11 +623,44 @@ public class WebcastGiftGalleryData {
       }
       // validate the required field `class_type`
       RankingLeagueLevel.validateJsonElement(jsonObj.get("class_type"));
-      if (!jsonObj.get("anchor_ranking_league").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `anchor_ranking_league` to be a primitive type in the JSON string but got `%s`", jsonObj.get("anchor_ranking_league").toString()));
-      }
       // validate the required field `anchor_ranking_league`
-      AnchorRankingLeagueEnum.validateJsonElement(jsonObj.get("anchor_ranking_league"));
+      RankingLeagueName.validateJsonElement(jsonObj.get("anchor_ranking_league"));
+      if (!jsonObj.get("anchor_nick_name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `anchor_nick_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("anchor_nick_name").toString()));
+      }
+      if (!jsonObj.get("anchor_avatar_url").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `anchor_avatar_url` to be a primitive type in the JSON string but got `%s`", jsonObj.get("anchor_avatar_url").toString()));
+      }
+      if (!jsonObj.get("gallery_ranking_league").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `gallery_ranking_league` to be a primitive type in the JSON string but got `%s`", jsonObj.get("gallery_ranking_league").toString()));
+      }
+      if (!jsonObj.get("gallery_ranking_icon_url").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `gallery_ranking_icon_url` to be a primitive type in the JSON string but got `%s`", jsonObj.get("gallery_ranking_icon_url").toString()));
+      }
+      if (jsonObj.get("ops_gifts") != null) {
+        if (!jsonObj.get("ops_gifts").isJsonArray()) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ops_gifts` to be an array in the JSON string but got `%s`", jsonObj.get("ops_gifts").toString()));
+        }
+        JsonArray jsonArrayopsGifts = jsonObj.getAsJsonArray("ops_gifts");
+        // validate the required field `ops_gifts` (array)
+        for (int i = 0; i < jsonArrayopsGifts.size(); i++) {
+          NormalGiftItem.validateJsonElement(jsonArrayopsGifts.get(i));
+        }
+      }
+      // validate the required field `ops_info`
+      GiftGalleryOpsInfo.validateJsonElement(jsonObj.get("ops_info"));
+      if (jsonObj.get("special_gift_lists") != null) {
+        if (!jsonObj.get("special_gift_lists").isJsonArray()) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `special_gift_lists` to be an array in the JSON string but got `%s`", jsonObj.get("special_gift_lists").toString()));
+        }
+        JsonArray jsonArrayspecialGiftLists = jsonObj.getAsJsonArray("special_gift_lists");
+        // validate the required field `special_gift_lists` (array)
+        for (int i = 0; i < jsonArrayspecialGiftLists.size(); i++) {
+          GiftGallerySpecialList.validateJsonElement(jsonArrayspecialGiftLists.get(i));
+        }
+      }
+      // validate the required field `gallery_duel_info`
+      GiftGalleryDuelInfo.validateJsonElement(jsonObj.get("gallery_duel_info"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
@@ -463,28 +678,6 @@ public class WebcastGiftGalleryData {
            @Override
            public void write(JsonWriter out, WebcastGiftGalleryData value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
-             obj.remove("additionalProperties");
-             // serialize additional properties
-             if (value.getAdditionalProperties() != null) {
-               for (Map.Entry<String, Object> entry : value.getAdditionalProperties().entrySet()) {
-                 if (entry.getValue() instanceof String)
-                   obj.addProperty(entry.getKey(), (String) entry.getValue());
-                 else if (entry.getValue() instanceof Number)
-                   obj.addProperty(entry.getKey(), (Number) entry.getValue());
-                 else if (entry.getValue() instanceof Boolean)
-                   obj.addProperty(entry.getKey(), (Boolean) entry.getValue());
-                 else if (entry.getValue() instanceof Character)
-                   obj.addProperty(entry.getKey(), (Character) entry.getValue());
-                 else {
-                   JsonElement jsonElement = gson.toJsonTree(entry.getValue());
-                   if (jsonElement.isJsonArray()) {
-                     obj.add(entry.getKey(), jsonElement.getAsJsonArray());
-                   } else {
-                     obj.add(entry.getKey(), jsonElement.getAsJsonObject());
-                   }
-                 }
-               }
-             }
              elementAdapter.write(out, obj);
            }
 
@@ -492,28 +685,7 @@ public class WebcastGiftGalleryData {
            public WebcastGiftGalleryData read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
-             JsonObject jsonObj = jsonElement.getAsJsonObject();
-             // store additional fields in the deserialized instance
-             WebcastGiftGalleryData instance = thisAdapter.fromJsonTree(jsonObj);
-             for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
-               if (!openapiFields.contains(entry.getKey())) {
-                 if (entry.getValue().isJsonPrimitive()) { // primitive type
-                   if (entry.getValue().getAsJsonPrimitive().isString())
-                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsString());
-                   else if (entry.getValue().getAsJsonPrimitive().isNumber())
-                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsNumber());
-                   else if (entry.getValue().getAsJsonPrimitive().isBoolean())
-                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsBoolean());
-                   else
-                     throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` has unknown primitive type. Value: %s", entry.getKey(), entry.getValue().toString()));
-                 } else if (entry.getValue().isJsonArray()) {
-                     instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), List.class));
-                 } else { // JSON object
-                     instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), HashMap.class));
-                 }
-               }
-             }
-             return instance;
+             return thisAdapter.fromJsonTree(jsonElement);
            }
 
        }.nullSafe();

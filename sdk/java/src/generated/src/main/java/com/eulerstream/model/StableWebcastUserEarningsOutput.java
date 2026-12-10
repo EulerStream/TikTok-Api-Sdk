@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -14,6 +14,7 @@
 package com.eulerstream.model;
 
 import java.util.Objects;
+import com.eulerstream.model.RankingLeagueName;
 import com.eulerstream.model.StableTikTokLiveUser;
 import com.eulerstream.model.WebcastUserEarningsOutputPeriod;
 import com.google.gson.TypeAdapter;
@@ -51,7 +52,7 @@ import com.eulerstream.JSON;
 /**
  * StableWebcastUserEarningsOutput
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-09-21T01:30:55.330854-04:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
 public class StableWebcastUserEarningsOutput {
   public static final String SERIALIZED_NAME_RESETS_IN = "resets_in";
   @SerializedName(SERIALIZED_NAME_RESETS_IN)
@@ -132,6 +133,11 @@ public class StableWebcastUserEarningsOutput {
   @SerializedName(SERIALIZED_NAME_EARNINGS_ESTIMATE_CURRENCY)
   @javax.annotation.Nullable
   private EarningsEstimateCurrencyEnum earningsEstimateCurrency;
+
+  public static final String SERIALIZED_NAME_LEAGUE = "league";
+  @SerializedName(SERIALIZED_NAME_LEAGUE)
+  @javax.annotation.Nullable
+  private RankingLeagueName league;
 
   public static final String SERIALIZED_NAME_USER = "user";
   @SerializedName(SERIALIZED_NAME_USER)
@@ -255,6 +261,25 @@ public class StableWebcastUserEarningsOutput {
   }
 
 
+  public StableWebcastUserEarningsOutput league(@javax.annotation.Nullable RankingLeagueName league) {
+    this.league = league;
+    return this;
+  }
+
+  /**
+   * The creator&#39;s league tier as their daily board reports it (the same tier the leaderboard rows carry); null when the board does not label them.
+   * @return league
+   */
+  @javax.annotation.Nullable
+  public RankingLeagueName getLeague() {
+    return league;
+  }
+
+  public void setLeague(@javax.annotation.Nullable RankingLeagueName league) {
+    this.league = league;
+  }
+
+
   public StableWebcastUserEarningsOutput user(@javax.annotation.Nonnull StableTikTokLiveUser user) {
     this.user = user;
     return this;
@@ -290,12 +315,13 @@ public class StableWebcastUserEarningsOutput {
         Objects.equals(this.diamonds, stableWebcastUserEarningsOutput.diamonds) &&
         Objects.equals(this.earningsEstimate, stableWebcastUserEarningsOutput.earningsEstimate) &&
         Objects.equals(this.earningsEstimateCurrency, stableWebcastUserEarningsOutput.earningsEstimateCurrency) &&
+        Objects.equals(this.league, stableWebcastUserEarningsOutput.league) &&
         Objects.equals(this.user, stableWebcastUserEarningsOutput.user);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(resetsIn, resetsAt, period, diamonds, earningsEstimate, earningsEstimateCurrency, user);
+    return Objects.hash(resetsIn, resetsAt, period, diamonds, earningsEstimate, earningsEstimateCurrency, league, user);
   }
 
   @Override
@@ -308,6 +334,7 @@ public class StableWebcastUserEarningsOutput {
     sb.append("    diamonds: ").append(toIndentedString(diamonds)).append("\n");
     sb.append("    earningsEstimate: ").append(toIndentedString(earningsEstimate)).append("\n");
     sb.append("    earningsEstimateCurrency: ").append(toIndentedString(earningsEstimateCurrency)).append("\n");
+    sb.append("    league: ").append(toIndentedString(league)).append("\n");
     sb.append("    user: ").append(toIndentedString(user)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -327,10 +354,10 @@ public class StableWebcastUserEarningsOutput {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("resets_in", "resets_at", "period", "diamonds", "earnings_estimate", "earnings_estimate_currency", "user"));
+    openapiFields = new HashSet<String>(Arrays.asList("resets_in", "resets_at", "period", "diamonds", "earnings_estimate", "earnings_estimate_currency", "league", "user"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("resets_in", "resets_at", "period", "diamonds", "earnings_estimate", "earnings_estimate_currency", "user"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("resets_in", "resets_at", "period", "diamonds", "earnings_estimate", "earnings_estimate_currency", "league", "user"));
   }
 
   /**
@@ -369,6 +396,10 @@ public class StableWebcastUserEarningsOutput {
       if (jsonObj.get("earnings_estimate_currency") != null && !jsonObj.get("earnings_estimate_currency").isJsonNull()) {
       // validate the required field `earnings_estimate_currency`
       EarningsEstimateCurrencyEnum.validateJsonElement(jsonObj.get("earnings_estimate_currency"));
+      }
+      if (jsonObj.get("league") != null && !jsonObj.get("league").isJsonNull()) {
+      // validate the required field `league`
+      RankingLeagueName.validateJsonElement(jsonObj.get("league"));
       }
       // validate the required field `user`
       StableTikTokLiveUser.validateJsonElement(jsonObj.get("user"));

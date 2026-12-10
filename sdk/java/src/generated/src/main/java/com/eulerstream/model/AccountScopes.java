@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -46,6 +46,8 @@ public enum AccountScopes {
   
   NUMBER_6(new BigDecimal("6")),
   
+  NUMBER_7(new BigDecimal("7")),
+  
   NUMBER_12(new BigDecimal("12")),
   
   NUMBER_13(new BigDecimal("13")),
@@ -60,7 +62,11 @@ public enum AccountScopes {
   
   NUMBER_18(new BigDecimal("18")),
   
-  NUMBER_19(new BigDecimal("19"));
+  NUMBER_19(new BigDecimal("19")),
+  
+  NUMBER_20(new BigDecimal("20")),
+  
+  NUMBER_22(new BigDecimal("22"));
 
   private BigDecimal value;
 

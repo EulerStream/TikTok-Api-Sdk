@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -14,6 +14,7 @@
 package com.eulerstream.model;
 
 import com.eulerstream.model.AvailableWebcastRankName;
+import com.eulerstream.model.LeaderboardEarnings;
 import com.eulerstream.model.LeaderboardRow;
 import com.eulerstream.model.RankingLeagueName;
 import com.google.gson.TypeAdapter;
@@ -113,6 +114,22 @@ public class LeaderboardResponseTest {
     @Test
     public void isLatestTest() {
         // TODO: test isLatest
+    }
+
+    /**
+     * Test the property 'earnings'
+     */
+    @Test
+    public void earningsTest() {
+        // TODO: test earnings
+    }
+
+    /**
+     * Test the property 'totalLive'
+     */
+    @Test
+    public void totalLiveTest() {
+        // TODO: test totalLive
     }
 
     /**

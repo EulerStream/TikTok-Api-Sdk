@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -79,7 +79,7 @@ public class TikTokLiveEventsApi {
 
     /**
      * Build call for retrieveWebcastAnchorEvents
-     * @param anchorId The anchor&#39;s numeric TikTok user ID. (required)
+     * @param numericId The anchor&#39;s numeric TikTok user ID. (required)
      * @param page Zero-based page of events (20 per page). (optional)
      * @param xOauthToken OAuth access token for session resolution (optional)
      * @param xCookieHeader Cookie header containing sessionid and tt-target-idc (optional)
@@ -96,7 +96,7 @@ public class TikTokLiveEventsApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call retrieveWebcastAnchorEventsCall(@javax.annotation.Nonnull String anchorId, @javax.annotation.Nullable Double page, @javax.annotation.Nullable String xOauthToken, @javax.annotation.Nullable String xCookieHeader, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call retrieveWebcastAnchorEventsCall(@javax.annotation.Nonnull String numericId, @javax.annotation.Nullable Double page, @javax.annotation.Nullable String xOauthToken, @javax.annotation.Nullable String xCookieHeader, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -113,8 +113,8 @@ public class TikTokLiveEventsApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/webcast/events/anchors/{anchor_id}"
-            .replace("{" + "anchor_id" + "}", localVarApiClient.escapeString(anchorId.toString()));
+        String localVarPath = "/webcast/events/anchors/{numeric_id}"
+            .replace("{" + "numeric_id" + "}", localVarApiClient.escapeString(numericId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -156,20 +156,20 @@ public class TikTokLiveEventsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call retrieveWebcastAnchorEventsValidateBeforeCall(@javax.annotation.Nonnull String anchorId, @javax.annotation.Nullable Double page, @javax.annotation.Nullable String xOauthToken, @javax.annotation.Nullable String xCookieHeader, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'anchorId' is set
-        if (anchorId == null) {
-            throw new ApiException("Missing the required parameter 'anchorId' when calling retrieveWebcastAnchorEvents(Async)");
+    private okhttp3.Call retrieveWebcastAnchorEventsValidateBeforeCall(@javax.annotation.Nonnull String numericId, @javax.annotation.Nullable Double page, @javax.annotation.Nullable String xOauthToken, @javax.annotation.Nullable String xCookieHeader, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'numericId' is set
+        if (numericId == null) {
+            throw new ApiException("Missing the required parameter 'numericId' when calling retrieveWebcastAnchorEvents(Async)");
         }
 
-        return retrieveWebcastAnchorEventsCall(anchorId, page, xOauthToken, xCookieHeader, _callback);
+        return retrieveWebcastAnchorEventsCall(numericId, page, xOauthToken, xCookieHeader, _callback);
 
     }
 
     /**
      * 
      * List the scheduled/live TikTok LIVE events for an anchor (creator).  The upstream endpoint is session-bound, so a session is required.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
-     * @param anchorId The anchor&#39;s numeric TikTok user ID. (required)
+     * @param numericId The anchor&#39;s numeric TikTok user ID. (required)
      * @param page Zero-based page of events (20 per page). (optional)
      * @param xOauthToken OAuth access token for session resolution (optional)
      * @param xCookieHeader Cookie header containing sessionid and tt-target-idc (optional)
@@ -185,15 +185,15 @@ public class TikTokLiveEventsApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public RetrieveWebcastAnchorEventsResponse retrieveWebcastAnchorEvents(@javax.annotation.Nonnull String anchorId, @javax.annotation.Nullable Double page, @javax.annotation.Nullable String xOauthToken, @javax.annotation.Nullable String xCookieHeader) throws ApiException {
-        ApiResponse<RetrieveWebcastAnchorEventsResponse> localVarResp = retrieveWebcastAnchorEventsWithHttpInfo(anchorId, page, xOauthToken, xCookieHeader);
+    public RetrieveWebcastAnchorEventsResponse retrieveWebcastAnchorEvents(@javax.annotation.Nonnull String numericId, @javax.annotation.Nullable Double page, @javax.annotation.Nullable String xOauthToken, @javax.annotation.Nullable String xCookieHeader) throws ApiException {
+        ApiResponse<RetrieveWebcastAnchorEventsResponse> localVarResp = retrieveWebcastAnchorEventsWithHttpInfo(numericId, page, xOauthToken, xCookieHeader);
         return localVarResp.getData();
     }
 
     /**
      * 
      * List the scheduled/live TikTok LIVE events for an anchor (creator).  The upstream endpoint is session-bound, so a session is required.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
-     * @param anchorId The anchor&#39;s numeric TikTok user ID. (required)
+     * @param numericId The anchor&#39;s numeric TikTok user ID. (required)
      * @param page Zero-based page of events (20 per page). (optional)
      * @param xOauthToken OAuth access token for session resolution (optional)
      * @param xCookieHeader Cookie header containing sessionid and tt-target-idc (optional)
@@ -209,8 +209,8 @@ public class TikTokLiveEventsApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<RetrieveWebcastAnchorEventsResponse> retrieveWebcastAnchorEventsWithHttpInfo(@javax.annotation.Nonnull String anchorId, @javax.annotation.Nullable Double page, @javax.annotation.Nullable String xOauthToken, @javax.annotation.Nullable String xCookieHeader) throws ApiException {
-        okhttp3.Call localVarCall = retrieveWebcastAnchorEventsValidateBeforeCall(anchorId, page, xOauthToken, xCookieHeader, null);
+    public ApiResponse<RetrieveWebcastAnchorEventsResponse> retrieveWebcastAnchorEventsWithHttpInfo(@javax.annotation.Nonnull String numericId, @javax.annotation.Nullable Double page, @javax.annotation.Nullable String xOauthToken, @javax.annotation.Nullable String xCookieHeader) throws ApiException {
+        okhttp3.Call localVarCall = retrieveWebcastAnchorEventsValidateBeforeCall(numericId, page, xOauthToken, xCookieHeader, null);
         Type localVarReturnType = new TypeToken<RetrieveWebcastAnchorEventsResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -218,7 +218,7 @@ public class TikTokLiveEventsApi {
     /**
      *  (asynchronously)
      * List the scheduled/live TikTok LIVE events for an anchor (creator).  The upstream endpoint is session-bound, so a session is required.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
-     * @param anchorId The anchor&#39;s numeric TikTok user ID. (required)
+     * @param numericId The anchor&#39;s numeric TikTok user ID. (required)
      * @param page Zero-based page of events (20 per page). (optional)
      * @param xOauthToken OAuth access token for session resolution (optional)
      * @param xCookieHeader Cookie header containing sessionid and tt-target-idc (optional)
@@ -235,9 +235,9 @@ public class TikTokLiveEventsApi {
         <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call retrieveWebcastAnchorEventsAsync(@javax.annotation.Nonnull String anchorId, @javax.annotation.Nullable Double page, @javax.annotation.Nullable String xOauthToken, @javax.annotation.Nullable String xCookieHeader, final ApiCallback<RetrieveWebcastAnchorEventsResponse> _callback) throws ApiException {
+    public okhttp3.Call retrieveWebcastAnchorEventsAsync(@javax.annotation.Nonnull String numericId, @javax.annotation.Nullable Double page, @javax.annotation.Nullable String xOauthToken, @javax.annotation.Nullable String xCookieHeader, final ApiCallback<RetrieveWebcastAnchorEventsResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = retrieveWebcastAnchorEventsValidateBeforeCall(anchorId, page, xOauthToken, xCookieHeader, _callback);
+        okhttp3.Call localVarCall = retrieveWebcastAnchorEventsValidateBeforeCall(numericId, page, xOauthToken, xCookieHeader, _callback);
         Type localVarReturnType = new TypeToken<RetrieveWebcastAnchorEventsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

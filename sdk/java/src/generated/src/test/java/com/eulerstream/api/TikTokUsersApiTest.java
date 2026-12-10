@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -16,10 +16,20 @@ package com.eulerstream.api;
 import com.eulerstream.ApiException;
 import com.eulerstream.model.RetrieveAccountSelf429Response;
 import com.eulerstream.model.RetrieveAccountSelf500Response;
+import com.eulerstream.model.RetrieveTikTokPlaylistVideosResponse;
 import com.eulerstream.model.RetrieveTikTokUserBasicResponse;
-import com.eulerstream.model.RetrieveTikTokUserDetailedResponse;
 import com.eulerstream.model.RetrieveTikTokUserInfoResponse;
+import com.eulerstream.model.RetrieveTikTokUserPlaylistsResponse;
+import com.eulerstream.model.RetrieveTikTokUserProfileCrawledResponse;
+import com.eulerstream.model.RetrieveTikTokUserProfileResponse;
+import com.eulerstream.model.RetrieveTikTokUserRepostsResponse;
+import com.eulerstream.model.RetrieveTikTokUserStoriesResponse;
+import com.eulerstream.model.RetrieveTikTokUserVideosResponse;
+import com.eulerstream.model.RetrieveTikTokUsersCatalogNumericIdResponse;
+import com.eulerstream.model.RetrieveTikTokUsersCatalogUsernameResponse;
 import com.eulerstream.model.RouteImageSource;
+import com.eulerstream.model.SearchTikTokUsersCatalogResponse;
+import com.eulerstream.model.UserCatalogSearchMatch;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -37,7 +47,23 @@ public class TikTokUsersApiTest {
     private final TikTokUsersApi api = new TikTokUsersApi();
 
     /**
-     * Retrieve basic public profile info (avatars, nickname, region) for a TikTok user by their unique ID (handle).
+     * Retrieve the videos in a TikTok playlist by its numeric playlist ID. The playlist is found by its ID alone; the handle in the path is not checked. Requires the Business plan.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void retrieveTikTokPlaylistVideosTest() throws ApiException {
+        String uniqueId = null;
+        String playlistId = null;
+        Integer page = null;
+        RouteImageSource xImageSource = null;
+        String xCaptionSource = null;
+        RetrieveTikTokPlaylistVideosResponse response = api.retrieveTikTokPlaylistVideos(uniqueId, playlistId, page, xImageSource, xCaptionSource);
+        // TODO: test validations
+    }
+
+    /**
+     * Retrieve basic public profile info (avatars, nickname, region) for a TikTok user by their unique ID (handle). Works for 18+ accounts &amp; private accounts.
      *
      * @throws ApiException if the Api call fails
      */
@@ -50,28 +76,137 @@ public class TikTokUsersApiTest {
     }
 
     /**
-     * Retrieve a TikTok user&#39;s detailed public profile (bio, verification, privacy, follower, following and like counts) and their latest videos by their unique ID (handle).
-     *
-     * @throws ApiException if the Api call fails
-     */
-    @Test
-    public void retrieveTikTokUserDetailedTest() throws ApiException {
-        String uniqueId = null;
-        RouteImageSource xImageSource = null;
-        RetrieveTikTokUserDetailedResponse response = api.retrieveTikTokUserDetailed(uniqueId, xImageSource);
-        // TODO: test validations
-    }
-
-    /**
      * Retrieve profile info (avatars, follow counts, verification) for a TikTok user by their numeric user ID.
      *
      * @throws ApiException if the Api call fails
      */
     @Test
     public void retrieveTikTokUserInfoTest() throws ApiException {
-        String numericUserId = null;
+        String numericId = null;
         RouteImageSource xImageSource = null;
-        RetrieveTikTokUserInfoResponse response = api.retrieveTikTokUserInfo(numericUserId, xImageSource);
+        RetrieveTikTokUserInfoResponse response = api.retrieveTikTokUserInfo(numericId, xImageSource);
+        // TODO: test validations
+    }
+
+    /**
+     * Retrieve the playlists on a TikTok user&#39;s profile by their unique ID (handle).
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void retrieveTikTokUserPlaylistsTest() throws ApiException {
+        String uniqueId = null;
+        Integer page = null;
+        RouteImageSource xImageSource = null;
+        RetrieveTikTokUserPlaylistsResponse response = api.retrieveTikTokUserPlaylists(uniqueId, page, xImageSource);
+        // TODO: test validations
+    }
+
+    /**
+     * Retrieve a TikTok user&#39;s profile by their unique ID (handle): identifiers, nickname, bio, avatars, verification, and follower, following, like and video counts. A private account&#39;s profile is returned with &#x60;is_private&#x60; set.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void retrieveTikTokUserProfileTest() throws ApiException {
+        String uniqueId = null;
+        RouteImageSource xImageSource = null;
+        RetrieveTikTokUserProfileResponse response = api.retrieveTikTokUserProfile(uniqueId, xImageSource);
+        // TODO: test validations
+    }
+
+    /**
+     * Retrieve a TikTok user&#39;s profile by their unique ID (handle), read from their public profile page. Carries the same profile as the profile route, plus the account&#39;s creation time and language. Requires the Business plan.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void retrieveTikTokUserProfileCrawledTest() throws ApiException {
+        String uniqueId = null;
+        RouteImageSource xImageSource = null;
+        RetrieveTikTokUserProfileCrawledResponse response = api.retrieveTikTokUserProfileCrawled(uniqueId, xImageSource);
+        // TODO: test validations
+    }
+
+    /**
+     * Retrieve the videos a TikTok user has reposted, by their unique ID (handle). The first page is open to any API key; later pages require the Business plan.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void retrieveTikTokUserRepostsTest() throws ApiException {
+        String uniqueId = null;
+        Integer page = null;
+        RouteImageSource xImageSource = null;
+        String xCaptionSource = null;
+        RetrieveTikTokUserRepostsResponse response = api.retrieveTikTokUserReposts(uniqueId, page, xImageSource, xCaptionSource);
+        // TODO: test validations
+    }
+
+    /**
+     * Retrieve a TikTok user&#39;s current stories by their unique ID (handle). Each story is a video with &#x60;story_expires_at&#x60; set. Omit &#x60;cursor&#x60; for the first page; while &#x60;has_more&#x60; is true, pass the returned &#x60;cursor&#x60; back for the next. The first page is open to any API key; later pages require the Business plan.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void retrieveTikTokUserStoriesTest() throws ApiException {
+        String uniqueId = null;
+        String cursor = null;
+        RouteImageSource xImageSource = null;
+        String xCaptionSource = null;
+        RetrieveTikTokUserStoriesResponse response = api.retrieveTikTokUserStories(uniqueId, cursor, xImageSource, xCaptionSource);
+        // TODO: test validations
+    }
+
+    /**
+     * Retrieve a TikTok user&#39;s videos and photo posts, newest first, by their unique ID (handle). Omit &#x60;cursor&#x60; for the first page; while &#x60;has_more&#x60; is true, pass the returned &#x60;cursor&#x60; back for the next. The first page is open to any API key; later pages require the Business plan.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void retrieveTikTokUserVideosTest() throws ApiException {
+        String uniqueId = null;
+        String cursor = null;
+        RouteImageSource xImageSource = null;
+        String xCaptionSource = null;
+        RetrieveTikTokUserVideosResponse response = api.retrieveTikTokUserVideos(uniqueId, cursor, xImageSource, xCaptionSource);
+        // TODO: test validations
+    }
+
+    /**
+     * Look a numeric TikTok user ID up in the TikTok users catalog, from any record our pipelines have stored, however old.  An ID the catalog has never seen answers 404; use the live user routes to resolve it from TikTok.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void retrieveTikTokUsersCatalogNumericIdTest() throws ApiException {
+        String numericId = null;
+        RetrieveTikTokUsersCatalogNumericIdResponse response = api.retrieveTikTokUsersCatalogNumericId(numericId);
+        // TODO: test validations
+    }
+
+    /**
+     * Look a handle (unique_id) up in the TikTok users catalog: the user who most recently held it, from any record our pipelines have stored, however old.  The handle is matched exactly after normalization (a leading @ and letter case are ignored). A handle the catalog has never seen answers 404; use the live user routes to resolve it from TikTok.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void retrieveTikTokUsersCatalogUsernameTest() throws ApiException {
+        String uniqueId = null;
+        RetrieveTikTokUsersCatalogUsernameResponse response = api.retrieveTikTokUsersCatalogUsername(uniqueId);
+        // TODO: test validations
+    }
+
+    /**
+     * Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by &#x60;match&#x60;: the handle (&#x60;unique_id&#x60;, the default) or the display name (&#x60;nickname&#x60;). A search never matches the other field.  The match is a case-insensitive substring match served by the catalog&#39;s trigram index, so the query must be at least 3 characters. Results are ranked exact match first, then prefix match, then substring match; ties go to the higher follower count, then to the more recently updated record. At most 10 users are returned.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void searchTikTokUsersCatalogTest() throws ApiException {
+        String query = null;
+        UserCatalogSearchMatch match = null;
+        SearchTikTokUsersCatalogResponse response = api.searchTikTokUsersCatalog(query, match);
         // TODO: test validations
     }
 

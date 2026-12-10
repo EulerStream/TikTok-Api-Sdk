@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -108,6 +108,14 @@ public class AlertResponseShapeTest {
     @Test
     public void updatedAtTest() {
         // TODO: test updatedAt
+    }
+
+    /**
+     * Test the property 'alertCreatorLastLiveAt'
+     */
+    @Test
+    public void alertCreatorLastLiveAtTest() {
+        // TODO: test alertCreatorLastLiveAt
     }
 
     /**

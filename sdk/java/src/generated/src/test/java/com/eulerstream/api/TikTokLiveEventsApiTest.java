@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -43,11 +43,11 @@ public class TikTokLiveEventsApiTest {
      */
     @Test
     public void retrieveWebcastAnchorEventsTest() throws ApiException {
-        String anchorId = null;
+        String numericId = null;
         Double page = null;
         String xOauthToken = null;
         String xCookieHeader = null;
-        RetrieveWebcastAnchorEventsResponse response = api.retrieveWebcastAnchorEvents(anchorId, page, xOauthToken, xCookieHeader);
+        RetrieveWebcastAnchorEventsResponse response = api.retrieveWebcastAnchorEvents(numericId, page, xOauthToken, xCookieHeader);
         // TODO: test validations
     }
 

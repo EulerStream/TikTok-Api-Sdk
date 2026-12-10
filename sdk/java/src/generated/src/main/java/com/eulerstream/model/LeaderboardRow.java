@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -14,7 +14,9 @@
 package com.eulerstream.model;
 
 import java.util.Objects;
+import com.eulerstream.model.LeaderboardRowLiveStatus;
 import com.eulerstream.model.LeaderboardRowUser;
+import com.eulerstream.model.RankingLeagueName;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -49,7 +51,7 @@ import com.eulerstream.JSON;
 /**
  * LeaderboardRow
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-09-21T01:30:55.330854-04:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
 public class LeaderboardRow {
   public static final String SERIALIZED_NAME_RANK = "rank";
   @SerializedName(SERIALIZED_NAME_RANK)
@@ -65,6 +67,16 @@ public class LeaderboardRow {
   @SerializedName(SERIALIZED_NAME_SCORE_DESCRIPTION)
   @javax.annotation.Nonnull
   private String scoreDescription;
+
+  public static final String SERIALIZED_NAME_LEAGUE = "league";
+  @SerializedName(SERIALIZED_NAME_LEAGUE)
+  @javax.annotation.Nullable
+  private RankingLeagueName league;
+
+  public static final String SERIALIZED_NAME_IS_LIVE = "is_live";
+  @SerializedName(SERIALIZED_NAME_IS_LIVE)
+  @javax.annotation.Nonnull
+  private LeaderboardRowLiveStatus isLive;
 
   public static final String SERIALIZED_NAME_USER = "user";
   @SerializedName(SERIALIZED_NAME_USER)
@@ -131,6 +143,44 @@ public class LeaderboardRow {
   }
 
 
+  public LeaderboardRow league(@javax.annotation.Nullable RankingLeagueName league) {
+    this.league = league;
+    return this;
+  }
+
+  /**
+   * The creator&#39;s league tier when the board reports it (Daily and Hourly Ranking).
+   * @return league
+   */
+  @javax.annotation.Nullable
+  public RankingLeagueName getLeague() {
+    return league;
+  }
+
+  public void setLeague(@javax.annotation.Nullable RankingLeagueName league) {
+    this.league = league;
+  }
+
+
+  public LeaderboardRow isLive(@javax.annotation.Nonnull LeaderboardRowLiveStatus isLive) {
+    this.isLive = isLive;
+    return this;
+  }
+
+  /**
+   * Get isLive
+   * @return isLive
+   */
+  @javax.annotation.Nonnull
+  public LeaderboardRowLiveStatus getIsLive() {
+    return isLive;
+  }
+
+  public void setIsLive(@javax.annotation.Nonnull LeaderboardRowLiveStatus isLive) {
+    this.isLive = isLive;
+  }
+
+
   public LeaderboardRow user(@javax.annotation.Nonnull LeaderboardRowUser user) {
     this.user = user;
     return this;
@@ -163,12 +213,14 @@ public class LeaderboardRow {
     return Objects.equals(this.rank, leaderboardRow.rank) &&
         Objects.equals(this.score, leaderboardRow.score) &&
         Objects.equals(this.scoreDescription, leaderboardRow.scoreDescription) &&
+        Objects.equals(this.league, leaderboardRow.league) &&
+        Objects.equals(this.isLive, leaderboardRow.isLive) &&
         Objects.equals(this.user, leaderboardRow.user);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(rank, score, scoreDescription, user);
+    return Objects.hash(rank, score, scoreDescription, league, isLive, user);
   }
 
   @Override
@@ -178,6 +230,8 @@ public class LeaderboardRow {
     sb.append("    rank: ").append(toIndentedString(rank)).append("\n");
     sb.append("    score: ").append(toIndentedString(score)).append("\n");
     sb.append("    scoreDescription: ").append(toIndentedString(scoreDescription)).append("\n");
+    sb.append("    league: ").append(toIndentedString(league)).append("\n");
+    sb.append("    isLive: ").append(toIndentedString(isLive)).append("\n");
     sb.append("    user: ").append(toIndentedString(user)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -197,10 +251,10 @@ public class LeaderboardRow {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("rank", "score", "score_description", "user"));
+    openapiFields = new HashSet<String>(Arrays.asList("rank", "score", "score_description", "league", "is_live", "user"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("rank", "score", "score_description", "user"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("rank", "score", "score_description", "is_live", "user"));
   }
 
   /**
@@ -234,6 +288,12 @@ public class LeaderboardRow {
       if (!jsonObj.get("score_description").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `score_description` to be a primitive type in the JSON string but got `%s`", jsonObj.get("score_description").toString()));
       }
+      // validate the optional field `league`
+      if (jsonObj.get("league") != null && !jsonObj.get("league").isJsonNull()) {
+        RankingLeagueName.validateJsonElement(jsonObj.get("league"));
+      }
+      // validate the required field `is_live`
+      LeaderboardRowLiveStatus.validateJsonElement(jsonObj.get("is_live"));
       // validate the required field `user`
       LeaderboardRowUser.validateJsonElement(jsonObj.get("user"));
   }

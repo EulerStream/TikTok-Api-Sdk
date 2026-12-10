@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -14,6 +14,7 @@
 package com.eulerstream.model;
 
 import java.util.Objects;
+import com.eulerstream.model.TikTokUserBasicExtraInfo;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -50,7 +51,7 @@ import com.eulerstream.JSON;
 /**
  * TikTokUserBasicUser
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-09-21T01:30:55.330854-04:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
 public class TikTokUserBasicUser {
   public static final String SERIALIZED_NAME_AVATAR_LARGER = "avatar_larger";
   @SerializedName(SERIALIZED_NAME_AVATAR_LARGER)
@@ -81,6 +82,11 @@ public class TikTokUserBasicUser {
   @SerializedName(SERIALIZED_NAME_UNIQUE_ID)
   @javax.annotation.Nonnull
   private String uniqueId;
+
+  public static final String SERIALIZED_NAME_EXTRA_INFO = "extra_info";
+  @SerializedName(SERIALIZED_NAME_EXTRA_INFO)
+  @javax.annotation.Nullable
+  private TikTokUserBasicExtraInfo extraInfo;
 
   public TikTokUserBasicUser() {
   }
@@ -223,6 +229,25 @@ public class TikTokUserBasicUser {
   }
 
 
+  public TikTokUserBasicUser extraInfo(@javax.annotation.Nullable TikTokUserBasicExtraInfo extraInfo) {
+    this.extraInfo = extraInfo;
+    return this;
+  }
+
+  /**
+   * What the user catalog knows about the account, however old: present only when it has a record of the handle. Each field is present only when the record carries it.
+   * @return extraInfo
+   */
+  @javax.annotation.Nullable
+  public TikTokUserBasicExtraInfo getExtraInfo() {
+    return extraInfo;
+  }
+
+  public void setExtraInfo(@javax.annotation.Nullable TikTokUserBasicExtraInfo extraInfo) {
+    this.extraInfo = extraInfo;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -238,12 +263,13 @@ public class TikTokUserBasicUser {
         Objects.equals(this.avatarThumb, tikTokUserBasicUser.avatarThumb) &&
         Objects.equals(this.nickname, tikTokUserBasicUser.nickname) &&
         Objects.equals(this.region, tikTokUserBasicUser.region) &&
-        Objects.equals(this.uniqueId, tikTokUserBasicUser.uniqueId);
+        Objects.equals(this.uniqueId, tikTokUserBasicUser.uniqueId) &&
+        Objects.equals(this.extraInfo, tikTokUserBasicUser.extraInfo);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(avatarLarger, avatarMedium, avatarThumb, nickname, region, uniqueId);
+    return Objects.hash(avatarLarger, avatarMedium, avatarThumb, nickname, region, uniqueId, extraInfo);
   }
 
   @Override
@@ -256,6 +282,7 @@ public class TikTokUserBasicUser {
     sb.append("    nickname: ").append(toIndentedString(nickname)).append("\n");
     sb.append("    region: ").append(toIndentedString(region)).append("\n");
     sb.append("    uniqueId: ").append(toIndentedString(uniqueId)).append("\n");
+    sb.append("    extraInfo: ").append(toIndentedString(extraInfo)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -274,7 +301,7 @@ public class TikTokUserBasicUser {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("avatar_larger", "avatar_medium", "avatar_thumb", "nickname", "region", "unique_id"));
+    openapiFields = new HashSet<String>(Arrays.asList("avatar_larger", "avatar_medium", "avatar_thumb", "nickname", "region", "unique_id", "extra_info"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("avatar_larger", "avatar_medium", "avatar_thumb", "nickname", "region", "unique_id"));
@@ -334,6 +361,10 @@ public class TikTokUserBasicUser {
       }
       if (!jsonObj.get("unique_id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `unique_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("unique_id").toString()));
+      }
+      // validate the optional field `extra_info`
+      if (jsonObj.get("extra_info") != null && !jsonObj.get("extra_info").isJsonNull()) {
+        TikTokUserBasicExtraInfo.validateJsonElement(jsonObj.get("extra_info"));
       }
   }
 

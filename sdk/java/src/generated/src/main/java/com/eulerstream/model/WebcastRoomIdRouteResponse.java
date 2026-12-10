@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -14,6 +14,7 @@
 package com.eulerstream.model;
 
 import java.util.Objects;
+import com.eulerstream.model.RoomResolutionDetail;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -50,7 +51,7 @@ import com.eulerstream.JSON;
 /**
  * WebcastRoomIdRouteResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-09-21T01:30:55.330854-04:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
 public class WebcastRoomIdRouteResponse {
   public static final String SERIALIZED_NAME_CODE = "code";
   @SerializedName(SERIALIZED_NAME_CODE)
@@ -91,6 +92,11 @@ public class WebcastRoomIdRouteResponse {
   @SerializedName(SERIALIZED_NAME_SOURCE)
   @javax.annotation.Nullable
   private String source;
+
+  public static final String SERIALIZED_NAME_DETAIL = "detail";
+  @SerializedName(SERIALIZED_NAME_DETAIL)
+  @javax.annotation.Nullable
+  private RoomResolutionDetail detail;
 
   public WebcastRoomIdRouteResponse() {
   }
@@ -255,6 +261,25 @@ public class WebcastRoomIdRouteResponse {
   }
 
 
+  public WebcastRoomIdRouteResponse detail(@javax.annotation.Nullable RoomResolutionDetail detail) {
+    this.detail = detail;
+    return this;
+  }
+
+  /**
+   * Why the answer came out as it did, or null when there is nothing to add. Only a 404 carries it today; read it on any answer.
+   * @return detail
+   */
+  @javax.annotation.Nullable
+  public RoomResolutionDetail getDetail() {
+    return detail;
+  }
+
+  public void setDetail(@javax.annotation.Nullable RoomResolutionDetail detail) {
+    this.detail = detail;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -272,12 +297,13 @@ public class WebcastRoomIdRouteResponse {
         Objects.equals(this.isLive, webcastRoomIdRouteResponse.isLive) &&
         Objects.equals(this.roomId, webcastRoomIdRouteResponse.roomId) &&
         Objects.equals(this.roomStatus, webcastRoomIdRouteResponse.roomStatus) &&
-        Objects.equals(this.source, webcastRoomIdRouteResponse.source);
+        Objects.equals(this.source, webcastRoomIdRouteResponse.source) &&
+        Objects.equals(this.detail, webcastRoomIdRouteResponse.detail);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, message, ok, routesAttempted, isLive, roomId, roomStatus, source);
+    return Objects.hash(code, message, ok, routesAttempted, isLive, roomId, roomStatus, source, detail);
   }
 
   @Override
@@ -292,6 +318,7 @@ public class WebcastRoomIdRouteResponse {
     sb.append("    roomId: ").append(toIndentedString(roomId)).append("\n");
     sb.append("    roomStatus: ").append(toIndentedString(roomStatus)).append("\n");
     sb.append("    source: ").append(toIndentedString(source)).append("\n");
+    sb.append("    detail: ").append(toIndentedString(detail)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -310,10 +337,10 @@ public class WebcastRoomIdRouteResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("code", "message", "ok", "routes_attempted", "is_live", "room_id", "room_status", "source"));
+    openapiFields = new HashSet<String>(Arrays.asList("code", "message", "ok", "routes_attempted", "is_live", "room_id", "room_status", "source", "detail"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("code", "ok", "routes_attempted"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("code", "ok", "routes_attempted", "detail"));
   }
 
   /**
@@ -358,6 +385,10 @@ public class WebcastRoomIdRouteResponse {
       }
       if ((jsonObj.get("source") != null && !jsonObj.get("source").isJsonNull()) && !jsonObj.get("source").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `source` to be a primitive type in the JSON string but got `%s`", jsonObj.get("source").toString()));
+      }
+      if (jsonObj.get("detail") != null && !jsonObj.get("detail").isJsonNull()) {
+      // validate the required field `detail`
+      RoomResolutionDetail.validateJsonElement(jsonObj.get("detail"));
       }
   }
 

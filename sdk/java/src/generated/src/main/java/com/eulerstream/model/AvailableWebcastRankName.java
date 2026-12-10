@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -31,9 +31,21 @@ public enum AvailableWebcastRankName {
   
   DAILY_RANK("DAILY_RANK"),
   
+  HOURLY_RANK("HOURLY_RANK"),
+  
   FANS_TEAM_RANK("FANS_TEAM_RANK"),
   
   SALE_RANK("SALE_RANK"),
+  
+  DAILY_GAME_RANK("DAILY_GAME_RANK"),
+  
+  WEEKLY_GAME_RANK("WEEKLY_GAME_RANK"),
+  
+  WEEKLY_GAME_HIGHLIGHT_1("WEEKLY_GAME_HIGHLIGHT_1"),
+  
+  WEEKLY_GAME_HIGHLIGHT_2("WEEKLY_GAME_HIGHLIGHT_2"),
+  
+  WEEKLY_GAME_HIGHLIGHT_3("WEEKLY_GAME_HIGHLIGHT_3"),
   
   RANKING_LEAGUE("RANKING_LEAGUE");
 

@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -14,6 +14,7 @@
 package com.eulerstream.api;
 
 import com.eulerstream.ApiException;
+import com.eulerstream.model.CreatorIdType;
 import com.eulerstream.model.GetAvailableDates503Response;
 import com.eulerstream.model.LiveAnalyticsUserInteractionsAPIResponse;
 import com.eulerstream.model.LiveAnalyticsVideoDetailAPIResponse;
@@ -28,6 +29,7 @@ import com.eulerstream.model.WebcastFetchPlatform;
 import com.eulerstream.model.WebcastGiftGalleryResponse;
 import com.eulerstream.model.WebcastLanguage;
 import com.eulerstream.model.WebcastRoomIdRouteResponse;
+import com.eulerstream.model.WebcastRoomInfoFromHtmlRouteResponse;
 import com.eulerstream.model.WebcastRoomInfoRouteResponse;
 import com.eulerstream.model.WebcastUserEarningsOutputPeriod;
 import com.eulerstream.model.WebcastUserEarningsResponse;
@@ -56,15 +58,15 @@ public class TikTokLiveAnchorsApiTest {
     @Test
     public void addRoomModeratorTest() throws ApiException {
         String toUserId = null;
-        String anchorId = null;
+        String numericId = null;
         String xOauthToken = null;
         String xCookieHeader = null;
-        RoomAdminUpdateAPIResponse response = api.addRoomModerator(toUserId, anchorId, xOauthToken, xCookieHeader);
+        RoomAdminUpdateAPIResponse response = api.addRoomModerator(toUserId, numericId, xOauthToken, xCookieHeader);
         // TODO: test validations
     }
 
     /**
-     * Fetch the WebSocket URL &amp; first payload for a TikTok LIVE Room given the anchor&#39;s unique ID (handle).  Resolves the handle to its current Room ID, then behaves exactly as fetching by Room ID. Requires the Business plan.  **Authentication (Optional):** Anonymous access is supported. For authenticated requests, provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+     * Fetch the WebSocket URL &amp; first payload for a TikTok LIVE Room given the anchor&#39;s unique ID (handle).  Resolves the handle to its current Room ID, then behaves exactly as fetching by Room ID. Requires the Business plan.  **Authentication (Optional):** Anonymous access is supported. For authenticated requests, provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.  With a JWT, encode the session in the JWT instead (&#x60;websockets.config.oauthToken&#x60;, or &#x60;sessionId&#x60; and &#x60;ttTargetIdc&#x60;); a JWT request may not send these headers. The &#x60;mobile&#x60; platform requires a session.
      *
      * @throws ApiException if the Api call fails
      */
@@ -90,10 +92,10 @@ public class TikTokLiveAnchorsApiTest {
     @Test
     public void removeRoomModeratorTest() throws ApiException {
         String toUserId = null;
-        String anchorId = null;
+        String numericId = null;
         String xOauthToken = null;
         String xCookieHeader = null;
-        RoomAdminUpdateAPIResponse response = api.removeRoomModerator(toUserId, anchorId, xOauthToken, xCookieHeader);
+        RoomAdminUpdateAPIResponse response = api.removeRoomModerator(toUserId, numericId, xOauthToken, xCookieHeader);
         // TODO: test validations
     }
 
@@ -159,27 +161,42 @@ public class TikTokLiveAnchorsApiTest {
     }
 
     /**
-     * Fetch Room ID for a given uniqueId &amp; whether that user is live.
+     * Fetch the Room ID for a creator, by handle or numeric user ID, and whether they are live.
      *
      * @throws ApiException if the Api call fails
      */
     @Test
     public void retrieveRoomIdTest() throws ApiException {
-        String uniqueId = null;
-        WebcastRoomIdRouteResponse response = api.retrieveRoomId(uniqueId);
+        String creatorId = null;
+        CreatorIdType creatorIdType = null;
+        WebcastRoomIdRouteResponse response = api.retrieveRoomId(creatorId, creatorIdType);
         // TODO: test validations
     }
 
     /**
-     * Retrieve TikTok Live Room Information
+     * Retrieve TikTok Live Room Information for a creator, by handle or numeric user ID.
      *
      * @throws ApiException if the Api call fails
      */
     @Test
     public void retrieveRoomInfoTest() throws ApiException {
+        String creatorId = null;
+        CreatorIdType creatorIdType = null;
+        RouteImageSource xImageSource = null;
+        WebcastRoomInfoRouteResponse response = api.retrieveRoomInfo(creatorId, creatorIdType, xImageSource);
+        // TODO: test validations
+    }
+
+    /**
+     * Retrieve TikTok Live Room Information from the state the creator&#39;s LIVE page (&#x60;tiktok.com/@{unique_id}/live&#x60;) renders. &#x60;data.raw&#x60; is that page&#39;s &#x60;LiveRoom&#x60; state.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void retrieveRoomInfoFromHtmlTest() throws ApiException {
         String uniqueId = null;
         RouteImageSource xImageSource = null;
-        WebcastRoomInfoRouteResponse response = api.retrieveRoomInfo(uniqueId, xImageSource);
+        WebcastRoomInfoFromHtmlRouteResponse response = api.retrieveRoomInfoFromHtml(uniqueId, xImageSource);
         // TODO: test validations
     }
 
@@ -190,16 +207,16 @@ public class TikTokLiveAnchorsApiTest {
      */
     @Test
     public void retrieveRoomModeratorsTest() throws ApiException {
-        String anchorId = null;
+        String numericId = null;
         String xOauthToken = null;
         String xCookieHeader = null;
         RouteImageSource xImageSource = null;
-        RoomModeratorsAPIResponse response = api.retrieveRoomModerators(anchorId, xOauthToken, xCookieHeader, xImageSource);
+        RoomModeratorsAPIResponse response = api.retrieveRoomModerators(numericId, xOauthToken, xCookieHeader, xImageSource);
         // TODO: test validations
     }
 
     /**
-     * Retrieve the TikTok LIVE gift gallery (sponsorable gifts + sponsorship progress) for a creator.  The gallery is rendered per-viewer, so a session is required.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+     * Retrieve the TikTok LIVE gift gallery (sponsorable gifts, special gift lists and sponsorship progress) for a creator, live or not.  The gallery is rendered per-viewer, so a session is required.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
      *
      * @throws ApiException if the Api call fails
      */

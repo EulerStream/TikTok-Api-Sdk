@@ -38,11 +38,6 @@ namespace EulerApiSdk
         public ITikTokCaptchasApi Captchas { get; }
 
         /// <summary>
-        /// General API group.
-        /// </summary>
-        public ITikTokGeneralApi General { get; }
-
-        /// <summary>
         /// TikTokLiveAgencies API group.
         /// </summary>
         public ITikTokLIVEAgenciesApi TikTokLiveAgencies { get; }
@@ -93,9 +88,34 @@ namespace EulerApiSdk
         public ITikTokLIVERoomsApi TikTokLiveRooms { get; }
 
         /// <summary>
+        /// TikTokLinks API group.
+        /// </summary>
+        public ITikTokLinksApi TikTokLinks { get; }
+
+        /// <summary>
+        /// TikTokOAuth API group.
+        /// </summary>
+        public ITikTokOAuthApi TikTokOAuth { get; }
+
+        /// <summary>
+        /// TikTokSearch API group.
+        /// </summary>
+        public ITikTokSearchApi TikTokSearch { get; }
+
+        /// <summary>
         /// TikTokSigning API group.
         /// </summary>
         public ITikTokSigningApi TikTokSigning { get; }
+
+        /// <summary>
+        /// TikTokSounds API group.
+        /// </summary>
+        public ITikTokSoundsApi TikTokSounds { get; }
+
+        /// <summary>
+        /// TikTokTags API group.
+        /// </summary>
+        public ITikTokTagsApi TikTokTags { get; }
 
         /// <summary>
         /// TikTokUsers API group.
@@ -156,7 +176,6 @@ namespace EulerApiSdk
             Analytics = _serviceProvider.GetRequiredService<IAnalyticsApi>();
             Authentication = _serviceProvider.GetRequiredService<IAuthenticationApi>();
             Captchas = _serviceProvider.GetRequiredService<ITikTokCaptchasApi>();
-            General = _serviceProvider.GetRequiredService<ITikTokGeneralApi>();
             TikTokLiveAgencies = _serviceProvider.GetRequiredService<ITikTokLIVEAgenciesApi>();
             AlertTargets = _serviceProvider.GetRequiredService<ITikTokLIVEAlertTargetsApi>();
             Alerts = _serviceProvider.GetRequiredService<ITikTokLIVEAlertsApi>();
@@ -167,7 +186,12 @@ namespace EulerApiSdk
             Moderation = _serviceProvider.GetRequiredService<ITikTokLIVEModerationApi>();
             TikTokLiveRankings = _serviceProvider.GetRequiredService<ITikTokLIVERankingsApi>();
             TikTokLiveRooms = _serviceProvider.GetRequiredService<ITikTokLIVERoomsApi>();
+            TikTokLinks = _serviceProvider.GetRequiredService<ITikTokLinksApi>();
+            TikTokOAuth = _serviceProvider.GetRequiredService<ITikTokOAuthApi>();
+            TikTokSearch = _serviceProvider.GetRequiredService<ITikTokSearchApi>();
             TikTokSigning = _serviceProvider.GetRequiredService<ITikTokSigningApi>();
+            TikTokSounds = _serviceProvider.GetRequiredService<ITikTokSoundsApi>();
+            TikTokTags = _serviceProvider.GetRequiredService<ITikTokTagsApi>();
             TikTokUsers = _serviceProvider.GetRequiredService<ITikTokUsersApi>();
             TikTokVideos = _serviceProvider.GetRequiredService<ITikTokVideosApi>();
             TikTokWebSocketAPI = _serviceProvider.GetRequiredService<ITikTokWebSocketAPIApi>();

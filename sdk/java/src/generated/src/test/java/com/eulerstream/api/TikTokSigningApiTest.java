@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -14,8 +14,12 @@
 package com.eulerstream.api;
 
 import com.eulerstream.ApiException;
+import com.eulerstream.model.DecryptEDataBody;
+import com.eulerstream.model.DecryptEDataResponse;
 import com.eulerstream.model.DecryptEcDataBody;
 import com.eulerstream.model.DecryptEcDataResponse;
+import com.eulerstream.model.DecryptShopBsRtDataBody;
+import com.eulerstream.model.DecryptShopBsRtDataResponse;
 import com.eulerstream.model.DecryptStrDataBody;
 import com.eulerstream.model.DecryptStrDataResponse;
 import com.eulerstream.model.DecryptXDynosaurBody;
@@ -45,6 +49,18 @@ public class TikTokSigningApiTest {
     private final TikTokSigningApi api = new TikTokSigningApi();
 
     /**
+     * Decrypt a TikTok captcha &#x60;edata&#x60; payload into the JSON object it carries.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void decryptTikTokEDataTest() throws ApiException {
+        DecryptEDataBody decryptEDataBody = null;
+        DecryptEDataResponse response = api.decryptTikTokEData(decryptEDataBody);
+        // TODO: test validations
+    }
+
+    /**
      * Decode a TikTok &#x60;ecData&#x60; payload, the environment report webmssdk posts to &#x60;/web/report&#x60;, into the fields it carries.
      *
      * @throws ApiException if the Api call fails
@@ -53,6 +69,18 @@ public class TikTokSigningApiTest {
     public void decryptTikTokEcDataTest() throws ApiException {
         DecryptEcDataBody decryptEcDataBody = null;
         DecryptEcDataResponse response = api.decryptTikTokEcData(decryptEcDataBody);
+        // TODO: test validations
+    }
+
+    /**
+     * Decrypt a TikTok Shop bs-rt payload into its named fingerprint fields using the original request metadata.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void decryptTikTokShopBsRtDataTest() throws ApiException {
+        DecryptShopBsRtDataBody decryptShopBsRtDataBody = null;
+        DecryptShopBsRtDataResponse response = api.decryptTikTokShopBsRtData(decryptShopBsRtDataBody);
         // TODO: test validations
     }
 
@@ -95,7 +123,7 @@ public class TikTokSigningApiTest {
     }
 
     /**
-     * Sign a non-LIVE TikTok URL. This is NOT available to customers in any public package, and access is approved on a case-by-case basis.
+     * Sign a TikTok URL. A Pro plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
      *
      * @throws ApiException if the Api call fails
      */

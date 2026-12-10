@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -49,7 +49,7 @@ import com.eulerstream.JSON;
 /**
  * Public, snake_case response shape for an alert. The gRPC {@link LivePushAlert} model is camelCase; the public API has always exposed alerts in snake_case, so we convert before serializing. Only the field casing is changed here — types and field membership are left as-is.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-09-21T01:30:55.330854-04:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
 public class AlertResponseShape {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -95,6 +95,11 @@ public class AlertResponseShape {
   @SerializedName(SERIALIZED_NAME_UPDATED_AT)
   @javax.annotation.Nonnull
   private OffsetDateTime updatedAt;
+
+  public static final String SERIALIZED_NAME_ALERT_CREATOR_LAST_LIVE_AT = "alert_creator_last_live_at";
+  @SerializedName(SERIALIZED_NAME_ALERT_CREATOR_LAST_LIVE_AT)
+  @javax.annotation.Nullable
+  private OffsetDateTime alertCreatorLastLiveAt;
 
   public static final String SERIALIZED_NAME_ALERT_CREATOR_AVATAR_URL = "alert_creator_avatar_url";
   @Deprecated
@@ -282,6 +287,25 @@ public class AlertResponseShape {
   }
 
 
+  public AlertResponseShape alertCreatorLastLiveAt(@javax.annotation.Nullable OffsetDateTime alertCreatorLastLiveAt) {
+    this.alertCreatorLastLiveAt = alertCreatorLastLiveAt;
+    return this;
+  }
+
+  /**
+   * When the creator was last seen live: when they went live, or when that live ended. Unset when never seen live; a creator who has not been live for a long time may no longer exist on TikTok.
+   * @return alertCreatorLastLiveAt
+   */
+  @javax.annotation.Nullable
+  public OffsetDateTime getAlertCreatorLastLiveAt() {
+    return alertCreatorLastLiveAt;
+  }
+
+  public void setAlertCreatorLastLiveAt(@javax.annotation.Nullable OffsetDateTime alertCreatorLastLiveAt) {
+    this.alertCreatorLastLiveAt = alertCreatorLastLiveAt;
+  }
+
+
   @Deprecated
   public AlertResponseShape alertCreatorAvatarUrl(@javax.annotation.Nullable String alertCreatorAvatarUrl) {
     this.alertCreatorAvatarUrl = alertCreatorAvatarUrl;
@@ -347,13 +371,14 @@ public class AlertResponseShape {
         Objects.equals(this.alertCreatorUserId, alertResponseShape.alertCreatorUserId) &&
         Objects.equals(this.createdAt, alertResponseShape.createdAt) &&
         Objects.equals(this.updatedAt, alertResponseShape.updatedAt) &&
+        Objects.equals(this.alertCreatorLastLiveAt, alertResponseShape.alertCreatorLastLiveAt) &&
         Objects.equals(this.alertCreatorAvatarUrl, alertResponseShape.alertCreatorAvatarUrl) &&
         Objects.equals(this.alertCreatorNickname, alertResponseShape.alertCreatorNickname);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, accountId, alertCreatorId, readOnly, enabled, alertCreatorUsername, alertCreatorUserId, createdAt, updatedAt, alertCreatorAvatarUrl, alertCreatorNickname);
+    return Objects.hash(id, accountId, alertCreatorId, readOnly, enabled, alertCreatorUsername, alertCreatorUserId, createdAt, updatedAt, alertCreatorLastLiveAt, alertCreatorAvatarUrl, alertCreatorNickname);
   }
 
   @Override
@@ -369,6 +394,7 @@ public class AlertResponseShape {
     sb.append("    alertCreatorUserId: ").append(toIndentedString(alertCreatorUserId)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
+    sb.append("    alertCreatorLastLiveAt: ").append(toIndentedString(alertCreatorLastLiveAt)).append("\n");
     sb.append("    alertCreatorAvatarUrl: ").append(toIndentedString(alertCreatorAvatarUrl)).append("\n");
     sb.append("    alertCreatorNickname: ").append(toIndentedString(alertCreatorNickname)).append("\n");
     sb.append("}");
@@ -389,7 +415,7 @@ public class AlertResponseShape {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "account_id", "alert_creator_id", "read_only", "enabled", "alert_creator_username", "alert_creator_user_id", "created_at", "updated_at", "alert_creator_avatar_url", "alert_creator_nickname"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "account_id", "alert_creator_id", "read_only", "enabled", "alert_creator_username", "alert_creator_user_id", "created_at", "updated_at", "alert_creator_last_live_at", "alert_creator_avatar_url", "alert_creator_nickname"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("id", "account_id", "alert_creator_id", "read_only", "enabled", "alert_creator_username", "created_at", "updated_at"));

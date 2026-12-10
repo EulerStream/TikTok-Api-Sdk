@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -15,6 +15,7 @@ package com.eulerstream.model;
 
 import java.util.Objects;
 import com.eulerstream.model.AvailableWebcastRankName;
+import com.eulerstream.model.LeaderboardEarnings;
 import com.eulerstream.model.LeaderboardRow;
 import com.eulerstream.model.RankingLeagueName;
 import com.google.gson.TypeAdapter;
@@ -54,7 +55,7 @@ import com.eulerstream.JSON;
 /**
  * LeaderboardResponse
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-09-21T01:30:55.330854-04:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
 public class LeaderboardResponse {
   public static final String SERIALIZED_NAME_CODE = "code";
   @SerializedName(SERIALIZED_NAME_CODE)
@@ -100,6 +101,16 @@ public class LeaderboardResponse {
   @SerializedName(SERIALIZED_NAME_IS_LATEST)
   @javax.annotation.Nullable
   private Boolean isLatest;
+
+  public static final String SERIALIZED_NAME_EARNINGS = "earnings";
+  @SerializedName(SERIALIZED_NAME_EARNINGS)
+  @javax.annotation.Nullable
+  private LeaderboardEarnings earnings;
+
+  public static final String SERIALIZED_NAME_TOTAL_LIVE = "total_live";
+  @SerializedName(SERIALIZED_NAME_TOTAL_LIVE)
+  @javax.annotation.Nullable
+  private Integer totalLive;
 
   public static final String SERIALIZED_NAME_RANKS = "ranks";
   @SerializedName(SERIALIZED_NAME_RANKS)
@@ -280,6 +291,44 @@ public class LeaderboardResponse {
   }
 
 
+  public LeaderboardResponse earnings(@javax.annotation.Nullable LeaderboardEarnings earnings) {
+    this.earnings = earnings;
+    return this;
+  }
+
+  /**
+   * Diamond totals of the board for &#x60;date&#x60;, the day before, and the seven-day average; every field null unless the board scores in diamonds (DAILY_RANK).
+   * @return earnings
+   */
+  @javax.annotation.Nullable
+  public LeaderboardEarnings getEarnings() {
+    return earnings;
+  }
+
+  public void setEarnings(@javax.annotation.Nullable LeaderboardEarnings earnings) {
+    this.earnings = earnings;
+  }
+
+
+  public LeaderboardResponse totalLive(@javax.annotation.Nullable Integer totalLive) {
+    this.totalLive = totalLive;
+    return this;
+  }
+
+  /**
+   * Creators live when this snapshot was taken: for a region, its rows whose &#x60;is_live.status&#x60; is true; for the worldwide merge (a capped list), the day&#39;s deduplicated live count across every region&#39;s daily board, so only DAILY_RANK carries it.
+   * @return totalLive
+   */
+  @javax.annotation.Nullable
+  public Integer getTotalLive() {
+    return totalLive;
+  }
+
+  public void setTotalLive(@javax.annotation.Nullable Integer totalLive) {
+    this.totalLive = totalLive;
+  }
+
+
   public LeaderboardResponse ranks(@javax.annotation.Nullable List<LeaderboardRow> ranks) {
     this.ranks = ranks;
     return this;
@@ -326,6 +375,8 @@ public class LeaderboardResponse {
         Objects.equals(this.league, leaderboardResponse.league) &&
         Objects.equals(this.resetsAt, leaderboardResponse.resetsAt) &&
         Objects.equals(this.isLatest, leaderboardResponse.isLatest) &&
+        Objects.equals(this.earnings, leaderboardResponse.earnings) &&
+        Objects.equals(this.totalLive, leaderboardResponse.totalLive) &&
         Objects.equals(this.ranks, leaderboardResponse.ranks);
   }
 
@@ -335,7 +386,7 @@ public class LeaderboardResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, message, ts, date, region, rankName, league, resetsAt, isLatest, ranks);
+    return Objects.hash(code, message, ts, date, region, rankName, league, resetsAt, isLatest, earnings, totalLive, ranks);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -358,6 +409,8 @@ public class LeaderboardResponse {
     sb.append("    league: ").append(toIndentedString(league)).append("\n");
     sb.append("    resetsAt: ").append(toIndentedString(resetsAt)).append("\n");
     sb.append("    isLatest: ").append(toIndentedString(isLatest)).append("\n");
+    sb.append("    earnings: ").append(toIndentedString(earnings)).append("\n");
+    sb.append("    totalLive: ").append(toIndentedString(totalLive)).append("\n");
     sb.append("    ranks: ").append(toIndentedString(ranks)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -377,7 +430,7 @@ public class LeaderboardResponse {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("code", "message", "ts", "date", "region", "rank_name", "league", "resets_at", "is_latest", "ranks"));
+    openapiFields = new HashSet<String>(Arrays.asList("code", "message", "ts", "date", "region", "rank_name", "league", "resets_at", "is_latest", "earnings", "total_live", "ranks"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("code"));
@@ -433,6 +486,10 @@ public class LeaderboardResponse {
       }
       if ((jsonObj.get("resets_at") != null && !jsonObj.get("resets_at").isJsonNull()) && !jsonObj.get("resets_at").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `resets_at` to be a primitive type in the JSON string but got `%s`", jsonObj.get("resets_at").toString()));
+      }
+      // validate the optional field `earnings`
+      if (jsonObj.get("earnings") != null && !jsonObj.get("earnings").isJsonNull()) {
+        LeaderboardEarnings.validateJsonElement(jsonObj.get("earnings"));
       }
       if (jsonObj.get("ranks") != null && !jsonObj.get("ranks").isJsonNull()) {
         JsonArray jsonArrayranks = jsonObj.getAsJsonArray("ranks");

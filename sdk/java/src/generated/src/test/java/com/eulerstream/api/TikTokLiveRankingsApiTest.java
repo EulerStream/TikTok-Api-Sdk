@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -18,14 +18,18 @@ import com.eulerstream.model.AvailableDatesResponse;
 import com.eulerstream.model.AvailableRankingsResponse;
 import com.eulerstream.model.AvailableWebcastRankName;
 import com.eulerstream.model.GetAvailableDates503Response;
+import com.eulerstream.model.LeaderboardRegion;
 import com.eulerstream.model.LeaderboardResponse;
 import java.time.OffsetDateTime;
 import com.eulerstream.model.RankingLeagueName;
+import com.eulerstream.model.RankingRegion;
 import com.eulerstream.model.RetrieveAccountSelf429Response;
 import com.eulerstream.model.RetrieveAccountSelf500Response;
 import com.eulerstream.model.SearchUserResponse;
+import com.eulerstream.model.UserDayHistoryResponse;
 import com.eulerstream.model.UserHistoryResponse;
 import com.eulerstream.model.UserLeaderboardsResponse;
+import com.eulerstream.model.UserStreamsResponse;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -50,7 +54,7 @@ public class TikTokLiveRankingsApiTest {
     @Test
     public void getAvailableDatesTest() throws ApiException {
         AvailableWebcastRankName rankName = null;
-        String region = null;
+        LeaderboardRegion region = null;
         RankingLeagueName league = null;
         AvailableDatesResponse response = api.getAvailableDates(rankName, region, league);
         // TODO: test validations
@@ -75,10 +79,25 @@ public class TikTokLiveRankingsApiTest {
     @Test
     public void getLeaderboardTest() throws ApiException {
         AvailableWebcastRankName rankName = null;
-        String region = null;
+        LeaderboardRegion region = null;
         OffsetDateTime date = null;
         RankingLeagueName league = null;
         LeaderboardResponse response = api.getLeaderboard(rankName, region, date, league);
+        // TODO: test validations
+    }
+
+    /**
+     * Retrieve every intraday datapoint recorded for a creator on a given board for a single UTC date, oldest first. Consecutive points carry the day&#39;s cumulative score as it grew — the deltas between them are the creator&#39;s per-interval earnings (e.g. for an earnings-per-hour view).  Requests to catalogue endpoints do NOT count towards normal API limits.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void getUserDayHistoryTest() throws ApiException {
+        AvailableWebcastRankName rankName = null;
+        RankingRegion region = null;
+        String numericId = null;
+        OffsetDateTime date = null;
+        UserDayHistoryResponse response = api.getUserDayHistory(rankName, region, numericId, date);
         // TODO: test validations
     }
 
@@ -90,11 +109,11 @@ public class TikTokLiveRankingsApiTest {
     @Test
     public void getUserHistoryTest() throws ApiException {
         AvailableWebcastRankName rankName = null;
-        String region = null;
-        String anchorId = null;
+        RankingRegion region = null;
+        String numericId = null;
         OffsetDateTime from = null;
         OffsetDateTime to = null;
-        UserHistoryResponse response = api.getUserHistory(rankName, region, anchorId, from, to);
+        UserHistoryResponse response = api.getUserHistory(rankName, region, numericId, from, to);
         // TODO: test validations
     }
 
@@ -105,10 +124,26 @@ public class TikTokLiveRankingsApiTest {
      */
     @Test
     public void getUserLeaderboardsOverTimespanTest() throws ApiException {
-        String anchorId = null;
+        String numericId = null;
         OffsetDateTime from = null;
         OffsetDateTime to = null;
-        UserLeaderboardsResponse response = api.getUserLeaderboardsOverTimespan(anchorId, from, to);
+        UserLeaderboardsResponse response = api.getUserLeaderboardsOverTimespan(numericId, from, to);
+        // TODO: test validations
+    }
+
+    /**
+     * Retrieve the list of Room IDs in which a creator was observed in the Top 99 of the given TikTok LIVE board over a UTC date range, newest first, with their estimated earnings across each stream (daily board only; every other board reports null earnings).  Requests to catalogue endpoints do NOT count towards normal API limits.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void getUserStreamsTest() throws ApiException {
+        AvailableWebcastRankName rankName = null;
+        RankingRegion region = null;
+        String numericId = null;
+        OffsetDateTime from = null;
+        OffsetDateTime to = null;
+        UserStreamsResponse response = api.getUserStreams(rankName, region, numericId, from, to);
         // TODO: test validations
     }
 

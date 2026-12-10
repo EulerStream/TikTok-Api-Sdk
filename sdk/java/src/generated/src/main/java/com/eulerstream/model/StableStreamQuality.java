@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -24,7 +24,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 
 /**
- * Mirrors of the SDK&#39;s &#x60;StreamQuality&#x60; / &#x60;StreamType&#x60; enums as literal unions.  Declared here rather than re-exported so the published spec is decoupled from SDK churn — the same reason the rest of this file exists. Same precedent as &#x60;RoomInfoForceSourceHeader&#x60;.
+ * Mirrors of the SDK&#39;s &#x60;StreamQuality&#x60; / &#x60;StreamType&#x60; enums as literal unions.  Declared here rather than re-exported so the published spec is decoupled from SDK churn — the same reason the rest of this file exists.
  */
 @JsonAdapter(StableStreamQuality.Adapter.class)
 public enum StableStreamQuality {

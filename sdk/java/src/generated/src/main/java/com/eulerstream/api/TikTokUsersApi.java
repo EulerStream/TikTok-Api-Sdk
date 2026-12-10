@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -29,10 +29,20 @@ import java.io.IOException;
 
 import com.eulerstream.model.RetrieveAccountSelf429Response;
 import com.eulerstream.model.RetrieveAccountSelf500Response;
+import com.eulerstream.model.RetrieveTikTokPlaylistVideosResponse;
 import com.eulerstream.model.RetrieveTikTokUserBasicResponse;
-import com.eulerstream.model.RetrieveTikTokUserDetailedResponse;
 import com.eulerstream.model.RetrieveTikTokUserInfoResponse;
+import com.eulerstream.model.RetrieveTikTokUserPlaylistsResponse;
+import com.eulerstream.model.RetrieveTikTokUserProfileCrawledResponse;
+import com.eulerstream.model.RetrieveTikTokUserProfileResponse;
+import com.eulerstream.model.RetrieveTikTokUserRepostsResponse;
+import com.eulerstream.model.RetrieveTikTokUserStoriesResponse;
+import com.eulerstream.model.RetrieveTikTokUserVideosResponse;
+import com.eulerstream.model.RetrieveTikTokUsersCatalogNumericIdResponse;
+import com.eulerstream.model.RetrieveTikTokUsersCatalogUsernameResponse;
 import com.eulerstream.model.RouteImageSource;
+import com.eulerstream.model.SearchTikTokUsersCatalogResponse;
+import com.eulerstream.model.UserCatalogSearchMatch;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -78,6 +88,177 @@ public class TikTokUsersApi {
     }
 
     /**
+     * Build call for retrieveTikTokPlaylistVideos
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param playlistId The numeric TikTok playlist ID. (required)
+     * @param page Zero-based page to fetch. Defaults to 0. (optional, default to 0)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokPlaylistVideosCall(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nonnull String playlistId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/tiktok/users/{unique_id}/profile/playlists/{playlist_id}"
+            .replace("{" + "unique_id" + "}", localVarApiClient.escapeString(uniqueId.toString()))
+            .replace("{" + "playlist_id" + "}", localVarApiClient.escapeString(playlistId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (xImageSource != null) {
+            localVarHeaderParams.put("x-image-source", localVarApiClient.parameterToString(xImageSource));
+        }
+
+
+        if (xCaptionSource != null) {
+            localVarHeaderParams.put("x-caption-source", localVarApiClient.parameterToString(xCaptionSource));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call retrieveTikTokPlaylistVideosValidateBeforeCall(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nonnull String playlistId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'uniqueId' is set
+        if (uniqueId == null) {
+            throw new ApiException("Missing the required parameter 'uniqueId' when calling retrieveTikTokPlaylistVideos(Async)");
+        }
+
+        // verify the required parameter 'playlistId' is set
+        if (playlistId == null) {
+            throw new ApiException("Missing the required parameter 'playlistId' when calling retrieveTikTokPlaylistVideos(Async)");
+        }
+
+        return retrieveTikTokPlaylistVideosCall(uniqueId, playlistId, page, xImageSource, xCaptionSource, _callback);
+
+    }
+
+    /**
+     * 
+     * Retrieve the videos in a TikTok playlist by its numeric playlist ID. The playlist is found by its ID alone; the handle in the path is not checked. Requires the Business plan.
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param playlistId The numeric TikTok playlist ID. (required)
+     * @param page Zero-based page to fetch. Defaults to 0. (optional, default to 0)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return RetrieveTikTokPlaylistVideosResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public RetrieveTikTokPlaylistVideosResponse retrieveTikTokPlaylistVideos(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nonnull String playlistId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource) throws ApiException {
+        ApiResponse<RetrieveTikTokPlaylistVideosResponse> localVarResp = retrieveTikTokPlaylistVideosWithHttpInfo(uniqueId, playlistId, page, xImageSource, xCaptionSource);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * Retrieve the videos in a TikTok playlist by its numeric playlist ID. The playlist is found by its ID alone; the handle in the path is not checked. Requires the Business plan.
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param playlistId The numeric TikTok playlist ID. (required)
+     * @param page Zero-based page to fetch. Defaults to 0. (optional, default to 0)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return ApiResponse&lt;RetrieveTikTokPlaylistVideosResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<RetrieveTikTokPlaylistVideosResponse> retrieveTikTokPlaylistVideosWithHttpInfo(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nonnull String playlistId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource) throws ApiException {
+        okhttp3.Call localVarCall = retrieveTikTokPlaylistVideosValidateBeforeCall(uniqueId, playlistId, page, xImageSource, xCaptionSource, null);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokPlaylistVideosResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * Retrieve the videos in a TikTok playlist by its numeric playlist ID. The playlist is found by its ID alone; the handle in the path is not checked. Requires the Business plan.
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param playlistId The numeric TikTok playlist ID. (required)
+     * @param page Zero-based page to fetch. Defaults to 0. (optional, default to 0)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokPlaylistVideosAsync(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nonnull String playlistId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource, final ApiCallback<RetrieveTikTokPlaylistVideosResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = retrieveTikTokPlaylistVideosValidateBeforeCall(uniqueId, playlistId, page, xImageSource, xCaptionSource, _callback);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokPlaylistVideosResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for retrieveTikTokUserBasic
      * @param uniqueId The unique ID (handle) of the TikTok user. (required)
      * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
@@ -110,7 +291,7 @@ public class TikTokUsersApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/tiktok/users/{unique_id}/basic"
+        String localVarPath = "/tiktok/users/{unique_id}/profile/basic"
             .replace("{" + "unique_id" + "}", localVarApiClient.escapeString(uniqueId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -156,7 +337,7 @@ public class TikTokUsersApi {
 
     /**
      * 
-     * Retrieve basic public profile info (avatars, nickname, region) for a TikTok user by their unique ID (handle).
+     * Retrieve basic public profile info (avatars, nickname, region) for a TikTok user by their unique ID (handle). Works for 18+ accounts &amp; private accounts.
      * @param uniqueId The unique ID (handle) of the TikTok user. (required)
      * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
      * @return RetrieveTikTokUserBasicResponse
@@ -177,7 +358,7 @@ public class TikTokUsersApi {
 
     /**
      * 
-     * Retrieve basic public profile info (avatars, nickname, region) for a TikTok user by their unique ID (handle).
+     * Retrieve basic public profile info (avatars, nickname, region) for a TikTok user by their unique ID (handle). Works for 18+ accounts &amp; private accounts.
      * @param uniqueId The unique ID (handle) of the TikTok user. (required)
      * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
      * @return ApiResponse&lt;RetrieveTikTokUserBasicResponse&gt;
@@ -199,7 +380,7 @@ public class TikTokUsersApi {
 
     /**
      *  (asynchronously)
-     * Retrieve basic public profile info (avatars, nickname, region) for a TikTok user by their unique ID (handle).
+     * Retrieve basic public profile info (avatars, nickname, region) for a TikTok user by their unique ID (handle). Works for 18+ accounts &amp; private accounts.
      * @param uniqueId The unique ID (handle) of the TikTok user. (required)
      * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -222,8 +403,8 @@ public class TikTokUsersApi {
         return localVarCall;
     }
     /**
-     * Build call for retrieveTikTokUserDetailed
-     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * Build call for retrieveTikTokUserInfo
+     * @param numericId The numeric TikTok user ID. (required)
      * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -237,7 +418,7 @@ public class TikTokUsersApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call retrieveTikTokUserDetailedCall(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call retrieveTikTokUserInfoCall(@javax.annotation.Nonnull String numericId, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -254,7 +435,303 @@ public class TikTokUsersApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/tiktok/users/{unique_id}/detailed"
+        String localVarPath = "/tiktok/users/{numeric_id}/profile/by_numeric_id"
+            .replace("{" + "numeric_id" + "}", localVarApiClient.escapeString(numericId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (xImageSource != null) {
+            localVarHeaderParams.put("x-image-source", localVarApiClient.parameterToString(xImageSource));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call retrieveTikTokUserInfoValidateBeforeCall(@javax.annotation.Nonnull String numericId, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'numericId' is set
+        if (numericId == null) {
+            throw new ApiException("Missing the required parameter 'numericId' when calling retrieveTikTokUserInfo(Async)");
+        }
+
+        return retrieveTikTokUserInfoCall(numericId, xImageSource, _callback);
+
+    }
+
+    /**
+     * 
+     * Retrieve profile info (avatars, follow counts, verification) for a TikTok user by their numeric user ID.
+     * @param numericId The numeric TikTok user ID. (required)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return RetrieveTikTokUserInfoResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public RetrieveTikTokUserInfoResponse retrieveTikTokUserInfo(@javax.annotation.Nonnull String numericId, @javax.annotation.Nullable RouteImageSource xImageSource) throws ApiException {
+        ApiResponse<RetrieveTikTokUserInfoResponse> localVarResp = retrieveTikTokUserInfoWithHttpInfo(numericId, xImageSource);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * Retrieve profile info (avatars, follow counts, verification) for a TikTok user by their numeric user ID.
+     * @param numericId The numeric TikTok user ID. (required)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return ApiResponse&lt;RetrieveTikTokUserInfoResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<RetrieveTikTokUserInfoResponse> retrieveTikTokUserInfoWithHttpInfo(@javax.annotation.Nonnull String numericId, @javax.annotation.Nullable RouteImageSource xImageSource) throws ApiException {
+        okhttp3.Call localVarCall = retrieveTikTokUserInfoValidateBeforeCall(numericId, xImageSource, null);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokUserInfoResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * Retrieve profile info (avatars, follow counts, verification) for a TikTok user by their numeric user ID.
+     * @param numericId The numeric TikTok user ID. (required)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokUserInfoAsync(@javax.annotation.Nonnull String numericId, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback<RetrieveTikTokUserInfoResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = retrieveTikTokUserInfoValidateBeforeCall(numericId, xImageSource, _callback);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokUserInfoResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for retrieveTikTokUserPlaylists
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param page Zero-based page to fetch. Defaults to 0. (optional, default to 0)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokUserPlaylistsCall(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/tiktok/users/{unique_id}/profile/playlists"
+            .replace("{" + "unique_id" + "}", localVarApiClient.escapeString(uniqueId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (xImageSource != null) {
+            localVarHeaderParams.put("x-image-source", localVarApiClient.parameterToString(xImageSource));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call retrieveTikTokUserPlaylistsValidateBeforeCall(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'uniqueId' is set
+        if (uniqueId == null) {
+            throw new ApiException("Missing the required parameter 'uniqueId' when calling retrieveTikTokUserPlaylists(Async)");
+        }
+
+        return retrieveTikTokUserPlaylistsCall(uniqueId, page, xImageSource, _callback);
+
+    }
+
+    /**
+     * 
+     * Retrieve the playlists on a TikTok user&#39;s profile by their unique ID (handle).
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param page Zero-based page to fetch. Defaults to 0. (optional, default to 0)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return RetrieveTikTokUserPlaylistsResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public RetrieveTikTokUserPlaylistsResponse retrieveTikTokUserPlaylists(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable RouteImageSource xImageSource) throws ApiException {
+        ApiResponse<RetrieveTikTokUserPlaylistsResponse> localVarResp = retrieveTikTokUserPlaylistsWithHttpInfo(uniqueId, page, xImageSource);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * Retrieve the playlists on a TikTok user&#39;s profile by their unique ID (handle).
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param page Zero-based page to fetch. Defaults to 0. (optional, default to 0)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return ApiResponse&lt;RetrieveTikTokUserPlaylistsResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<RetrieveTikTokUserPlaylistsResponse> retrieveTikTokUserPlaylistsWithHttpInfo(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable RouteImageSource xImageSource) throws ApiException {
+        okhttp3.Call localVarCall = retrieveTikTokUserPlaylistsValidateBeforeCall(uniqueId, page, xImageSource, null);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokUserPlaylistsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * Retrieve the playlists on a TikTok user&#39;s profile by their unique ID (handle).
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param page Zero-based page to fetch. Defaults to 0. (optional, default to 0)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokUserPlaylistsAsync(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback<RetrieveTikTokUserPlaylistsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = retrieveTikTokUserPlaylistsValidateBeforeCall(uniqueId, page, xImageSource, _callback);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokUserPlaylistsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for retrieveTikTokUserProfile
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokUserProfileCall(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/tiktok/users/{unique_id}/profile"
             .replace("{" + "unique_id" + "}", localVarApiClient.escapeString(uniqueId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -288,22 +765,22 @@ public class TikTokUsersApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call retrieveTikTokUserDetailedValidateBeforeCall(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call retrieveTikTokUserProfileValidateBeforeCall(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'uniqueId' is set
         if (uniqueId == null) {
-            throw new ApiException("Missing the required parameter 'uniqueId' when calling retrieveTikTokUserDetailed(Async)");
+            throw new ApiException("Missing the required parameter 'uniqueId' when calling retrieveTikTokUserProfile(Async)");
         }
 
-        return retrieveTikTokUserDetailedCall(uniqueId, xImageSource, _callback);
+        return retrieveTikTokUserProfileCall(uniqueId, xImageSource, _callback);
 
     }
 
     /**
      * 
-     * Retrieve a TikTok user&#39;s detailed public profile (bio, verification, privacy, follower, following and like counts) and their latest videos by their unique ID (handle).
+     * Retrieve a TikTok user&#39;s profile by their unique ID (handle): identifiers, nickname, bio, avatars, verification, and follower, following, like and video counts. A private account&#39;s profile is returned with &#x60;is_private&#x60; set.
      * @param uniqueId The unique ID (handle) of the TikTok user. (required)
      * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
-     * @return RetrieveTikTokUserDetailedResponse
+     * @return RetrieveTikTokUserProfileResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -314,17 +791,17 @@ public class TikTokUsersApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
-    public RetrieveTikTokUserDetailedResponse retrieveTikTokUserDetailed(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable RouteImageSource xImageSource) throws ApiException {
-        ApiResponse<RetrieveTikTokUserDetailedResponse> localVarResp = retrieveTikTokUserDetailedWithHttpInfo(uniqueId, xImageSource);
+    public RetrieveTikTokUserProfileResponse retrieveTikTokUserProfile(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable RouteImageSource xImageSource) throws ApiException {
+        ApiResponse<RetrieveTikTokUserProfileResponse> localVarResp = retrieveTikTokUserProfileWithHttpInfo(uniqueId, xImageSource);
         return localVarResp.getData();
     }
 
     /**
      * 
-     * Retrieve a TikTok user&#39;s detailed public profile (bio, verification, privacy, follower, following and like counts) and their latest videos by their unique ID (handle).
+     * Retrieve a TikTok user&#39;s profile by their unique ID (handle): identifiers, nickname, bio, avatars, verification, and follower, following, like and video counts. A private account&#39;s profile is returned with &#x60;is_private&#x60; set.
      * @param uniqueId The unique ID (handle) of the TikTok user. (required)
      * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
-     * @return ApiResponse&lt;RetrieveTikTokUserDetailedResponse&gt;
+     * @return ApiResponse&lt;RetrieveTikTokUserProfileResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -335,15 +812,15 @@ public class TikTokUsersApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<RetrieveTikTokUserDetailedResponse> retrieveTikTokUserDetailedWithHttpInfo(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable RouteImageSource xImageSource) throws ApiException {
-        okhttp3.Call localVarCall = retrieveTikTokUserDetailedValidateBeforeCall(uniqueId, xImageSource, null);
-        Type localVarReturnType = new TypeToken<RetrieveTikTokUserDetailedResponse>(){}.getType();
+    public ApiResponse<RetrieveTikTokUserProfileResponse> retrieveTikTokUserProfileWithHttpInfo(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable RouteImageSource xImageSource) throws ApiException {
+        okhttp3.Call localVarCall = retrieveTikTokUserProfileValidateBeforeCall(uniqueId, xImageSource, null);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokUserProfileResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      *  (asynchronously)
-     * Retrieve a TikTok user&#39;s detailed public profile (bio, verification, privacy, follower, following and like counts) and their latest videos by their unique ID (handle).
+     * Retrieve a TikTok user&#39;s profile by their unique ID (handle): identifiers, nickname, bio, avatars, verification, and follower, following, like and video counts. A private account&#39;s profile is returned with &#x60;is_private&#x60; set.
      * @param uniqueId The unique ID (handle) of the TikTok user. (required)
      * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
      * @param _callback The callback to be executed when the API call finishes
@@ -358,16 +835,16 @@ public class TikTokUsersApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call retrieveTikTokUserDetailedAsync(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback<RetrieveTikTokUserDetailedResponse> _callback) throws ApiException {
+    public okhttp3.Call retrieveTikTokUserProfileAsync(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback<RetrieveTikTokUserProfileResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = retrieveTikTokUserDetailedValidateBeforeCall(uniqueId, xImageSource, _callback);
-        Type localVarReturnType = new TypeToken<RetrieveTikTokUserDetailedResponse>(){}.getType();
+        okhttp3.Call localVarCall = retrieveTikTokUserProfileValidateBeforeCall(uniqueId, xImageSource, _callback);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokUserProfileResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
-     * Build call for retrieveTikTokUserInfo
-     * @param numericUserId The numeric TikTok user ID. (required)
+     * Build call for retrieveTikTokUserProfileCrawled
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
      * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -381,7 +858,7 @@ public class TikTokUsersApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call retrieveTikTokUserInfoCall(@javax.annotation.Nonnull String numericUserId, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call retrieveTikTokUserProfileCrawledCall(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -398,8 +875,8 @@ public class TikTokUsersApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/tiktok/users/{numeric_user_id}"
-            .replace("{" + "numeric_user_id" + "}", localVarApiClient.escapeString(numericUserId.toString()));
+        String localVarPath = "/tiktok/users/{unique_id}/profile/crawled"
+            .replace("{" + "unique_id" + "}", localVarApiClient.escapeString(uniqueId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -432,22 +909,22 @@ public class TikTokUsersApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call retrieveTikTokUserInfoValidateBeforeCall(@javax.annotation.Nonnull String numericUserId, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'numericUserId' is set
-        if (numericUserId == null) {
-            throw new ApiException("Missing the required parameter 'numericUserId' when calling retrieveTikTokUserInfo(Async)");
+    private okhttp3.Call retrieveTikTokUserProfileCrawledValidateBeforeCall(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'uniqueId' is set
+        if (uniqueId == null) {
+            throw new ApiException("Missing the required parameter 'uniqueId' when calling retrieveTikTokUserProfileCrawled(Async)");
         }
 
-        return retrieveTikTokUserInfoCall(numericUserId, xImageSource, _callback);
+        return retrieveTikTokUserProfileCrawledCall(uniqueId, xImageSource, _callback);
 
     }
 
     /**
      * 
-     * Retrieve profile info (avatars, follow counts, verification) for a TikTok user by their numeric user ID.
-     * @param numericUserId The numeric TikTok user ID. (required)
+     * Retrieve a TikTok user&#39;s profile by their unique ID (handle), read from their public profile page. Carries the same profile as the profile route, plus the account&#39;s creation time and language. Requires the Business plan.
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
      * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
-     * @return RetrieveTikTokUserInfoResponse
+     * @return RetrieveTikTokUserProfileCrawledResponse
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -458,17 +935,17 @@ public class TikTokUsersApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
-    public RetrieveTikTokUserInfoResponse retrieveTikTokUserInfo(@javax.annotation.Nonnull String numericUserId, @javax.annotation.Nullable RouteImageSource xImageSource) throws ApiException {
-        ApiResponse<RetrieveTikTokUserInfoResponse> localVarResp = retrieveTikTokUserInfoWithHttpInfo(numericUserId, xImageSource);
+    public RetrieveTikTokUserProfileCrawledResponse retrieveTikTokUserProfileCrawled(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable RouteImageSource xImageSource) throws ApiException {
+        ApiResponse<RetrieveTikTokUserProfileCrawledResponse> localVarResp = retrieveTikTokUserProfileCrawledWithHttpInfo(uniqueId, xImageSource);
         return localVarResp.getData();
     }
 
     /**
      * 
-     * Retrieve profile info (avatars, follow counts, verification) for a TikTok user by their numeric user ID.
-     * @param numericUserId The numeric TikTok user ID. (required)
+     * Retrieve a TikTok user&#39;s profile by their unique ID (handle), read from their public profile page. Carries the same profile as the profile route, plus the account&#39;s creation time and language. Requires the Business plan.
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
      * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
-     * @return ApiResponse&lt;RetrieveTikTokUserInfoResponse&gt;
+     * @return ApiResponse&lt;RetrieveTikTokUserProfileCrawledResponse&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -479,16 +956,16 @@ public class TikTokUsersApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<RetrieveTikTokUserInfoResponse> retrieveTikTokUserInfoWithHttpInfo(@javax.annotation.Nonnull String numericUserId, @javax.annotation.Nullable RouteImageSource xImageSource) throws ApiException {
-        okhttp3.Call localVarCall = retrieveTikTokUserInfoValidateBeforeCall(numericUserId, xImageSource, null);
-        Type localVarReturnType = new TypeToken<RetrieveTikTokUserInfoResponse>(){}.getType();
+    public ApiResponse<RetrieveTikTokUserProfileCrawledResponse> retrieveTikTokUserProfileCrawledWithHttpInfo(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable RouteImageSource xImageSource) throws ApiException {
+        okhttp3.Call localVarCall = retrieveTikTokUserProfileCrawledValidateBeforeCall(uniqueId, xImageSource, null);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokUserProfileCrawledResponse>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      *  (asynchronously)
-     * Retrieve profile info (avatars, follow counts, verification) for a TikTok user by their numeric user ID.
-     * @param numericUserId The numeric TikTok user ID. (required)
+     * Retrieve a TikTok user&#39;s profile by their unique ID (handle), read from their public profile page. Carries the same profile as the profile route, plus the account&#39;s creation time and language. Requires the Business plan.
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
      * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -502,10 +979,909 @@ public class TikTokUsersApi {
         <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call retrieveTikTokUserInfoAsync(@javax.annotation.Nonnull String numericUserId, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback<RetrieveTikTokUserInfoResponse> _callback) throws ApiException {
+    public okhttp3.Call retrieveTikTokUserProfileCrawledAsync(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback<RetrieveTikTokUserProfileCrawledResponse> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = retrieveTikTokUserInfoValidateBeforeCall(numericUserId, xImageSource, _callback);
-        Type localVarReturnType = new TypeToken<RetrieveTikTokUserInfoResponse>(){}.getType();
+        okhttp3.Call localVarCall = retrieveTikTokUserProfileCrawledValidateBeforeCall(uniqueId, xImageSource, _callback);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokUserProfileCrawledResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for retrieveTikTokUserReposts
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param page Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan. (optional, default to 0)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokUserRepostsCall(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/tiktok/users/{unique_id}/profile/reposts"
+            .replace("{" + "unique_id" + "}", localVarApiClient.escapeString(uniqueId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (xImageSource != null) {
+            localVarHeaderParams.put("x-image-source", localVarApiClient.parameterToString(xImageSource));
+        }
+
+
+        if (xCaptionSource != null) {
+            localVarHeaderParams.put("x-caption-source", localVarApiClient.parameterToString(xCaptionSource));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call retrieveTikTokUserRepostsValidateBeforeCall(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'uniqueId' is set
+        if (uniqueId == null) {
+            throw new ApiException("Missing the required parameter 'uniqueId' when calling retrieveTikTokUserReposts(Async)");
+        }
+
+        return retrieveTikTokUserRepostsCall(uniqueId, page, xImageSource, xCaptionSource, _callback);
+
+    }
+
+    /**
+     * 
+     * Retrieve the videos a TikTok user has reposted, by their unique ID (handle). The first page is open to any API key; later pages require the Business plan.
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param page Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan. (optional, default to 0)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return RetrieveTikTokUserRepostsResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public RetrieveTikTokUserRepostsResponse retrieveTikTokUserReposts(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource) throws ApiException {
+        ApiResponse<RetrieveTikTokUserRepostsResponse> localVarResp = retrieveTikTokUserRepostsWithHttpInfo(uniqueId, page, xImageSource, xCaptionSource);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * Retrieve the videos a TikTok user has reposted, by their unique ID (handle). The first page is open to any API key; later pages require the Business plan.
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param page Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan. (optional, default to 0)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return ApiResponse&lt;RetrieveTikTokUserRepostsResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<RetrieveTikTokUserRepostsResponse> retrieveTikTokUserRepostsWithHttpInfo(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource) throws ApiException {
+        okhttp3.Call localVarCall = retrieveTikTokUserRepostsValidateBeforeCall(uniqueId, page, xImageSource, xCaptionSource, null);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokUserRepostsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * Retrieve the videos a TikTok user has reposted, by their unique ID (handle). The first page is open to any API key; later pages require the Business plan.
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param page Zero-based page to fetch. Defaults to 0. Pages after the first require the Business plan. (optional, default to 0)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokUserRepostsAsync(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable Integer page, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource, final ApiCallback<RetrieveTikTokUserRepostsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = retrieveTikTokUserRepostsValidateBeforeCall(uniqueId, page, xImageSource, xCaptionSource, _callback);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokUserRepostsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for retrieveTikTokUserStories
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param cursor &#x60;cursor&#x60; from the previous page. Omit for the first page. Pages after the first require the Business plan. (optional)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokUserStoriesCall(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/tiktok/users/{unique_id}/profile/stories"
+            .replace("{" + "unique_id" + "}", localVarApiClient.escapeString(uniqueId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (cursor != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("cursor", cursor));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (xImageSource != null) {
+            localVarHeaderParams.put("x-image-source", localVarApiClient.parameterToString(xImageSource));
+        }
+
+
+        if (xCaptionSource != null) {
+            localVarHeaderParams.put("x-caption-source", localVarApiClient.parameterToString(xCaptionSource));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call retrieveTikTokUserStoriesValidateBeforeCall(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'uniqueId' is set
+        if (uniqueId == null) {
+            throw new ApiException("Missing the required parameter 'uniqueId' when calling retrieveTikTokUserStories(Async)");
+        }
+
+        return retrieveTikTokUserStoriesCall(uniqueId, cursor, xImageSource, xCaptionSource, _callback);
+
+    }
+
+    /**
+     * 
+     * Retrieve a TikTok user&#39;s current stories by their unique ID (handle). Each story is a video with &#x60;story_expires_at&#x60; set. Omit &#x60;cursor&#x60; for the first page; while &#x60;has_more&#x60; is true, pass the returned &#x60;cursor&#x60; back for the next. The first page is open to any API key; later pages require the Business plan.
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param cursor &#x60;cursor&#x60; from the previous page. Omit for the first page. Pages after the first require the Business plan. (optional)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return RetrieveTikTokUserStoriesResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public RetrieveTikTokUserStoriesResponse retrieveTikTokUserStories(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource) throws ApiException {
+        ApiResponse<RetrieveTikTokUserStoriesResponse> localVarResp = retrieveTikTokUserStoriesWithHttpInfo(uniqueId, cursor, xImageSource, xCaptionSource);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * Retrieve a TikTok user&#39;s current stories by their unique ID (handle). Each story is a video with &#x60;story_expires_at&#x60; set. Omit &#x60;cursor&#x60; for the first page; while &#x60;has_more&#x60; is true, pass the returned &#x60;cursor&#x60; back for the next. The first page is open to any API key; later pages require the Business plan.
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param cursor &#x60;cursor&#x60; from the previous page. Omit for the first page. Pages after the first require the Business plan. (optional)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return ApiResponse&lt;RetrieveTikTokUserStoriesResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<RetrieveTikTokUserStoriesResponse> retrieveTikTokUserStoriesWithHttpInfo(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource) throws ApiException {
+        okhttp3.Call localVarCall = retrieveTikTokUserStoriesValidateBeforeCall(uniqueId, cursor, xImageSource, xCaptionSource, null);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokUserStoriesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * Retrieve a TikTok user&#39;s current stories by their unique ID (handle). Each story is a video with &#x60;story_expires_at&#x60; set. Omit &#x60;cursor&#x60; for the first page; while &#x60;has_more&#x60; is true, pass the returned &#x60;cursor&#x60; back for the next. The first page is open to any API key; later pages require the Business plan.
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param cursor &#x60;cursor&#x60; from the previous page. Omit for the first page. Pages after the first require the Business plan. (optional)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokUserStoriesAsync(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource, final ApiCallback<RetrieveTikTokUserStoriesResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = retrieveTikTokUserStoriesValidateBeforeCall(uniqueId, cursor, xImageSource, xCaptionSource, _callback);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokUserStoriesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for retrieveTikTokUserVideos
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param cursor &#x60;cursor&#x60; from the previous page. Omit for the first page. Pages after the first require the Business plan. (optional)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokUserVideosCall(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/tiktok/users/{unique_id}/videos"
+            .replace("{" + "unique_id" + "}", localVarApiClient.escapeString(uniqueId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (cursor != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("cursor", cursor));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (xImageSource != null) {
+            localVarHeaderParams.put("x-image-source", localVarApiClient.parameterToString(xImageSource));
+        }
+
+
+        if (xCaptionSource != null) {
+            localVarHeaderParams.put("x-caption-source", localVarApiClient.parameterToString(xCaptionSource));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call retrieveTikTokUserVideosValidateBeforeCall(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'uniqueId' is set
+        if (uniqueId == null) {
+            throw new ApiException("Missing the required parameter 'uniqueId' when calling retrieveTikTokUserVideos(Async)");
+        }
+
+        return retrieveTikTokUserVideosCall(uniqueId, cursor, xImageSource, xCaptionSource, _callback);
+
+    }
+
+    /**
+     * 
+     * Retrieve a TikTok user&#39;s videos and photo posts, newest first, by their unique ID (handle). Omit &#x60;cursor&#x60; for the first page; while &#x60;has_more&#x60; is true, pass the returned &#x60;cursor&#x60; back for the next. The first page is open to any API key; later pages require the Business plan.
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param cursor &#x60;cursor&#x60; from the previous page. Omit for the first page. Pages after the first require the Business plan. (optional)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return RetrieveTikTokUserVideosResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public RetrieveTikTokUserVideosResponse retrieveTikTokUserVideos(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource) throws ApiException {
+        ApiResponse<RetrieveTikTokUserVideosResponse> localVarResp = retrieveTikTokUserVideosWithHttpInfo(uniqueId, cursor, xImageSource, xCaptionSource);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * Retrieve a TikTok user&#39;s videos and photo posts, newest first, by their unique ID (handle). Omit &#x60;cursor&#x60; for the first page; while &#x60;has_more&#x60; is true, pass the returned &#x60;cursor&#x60; back for the next. The first page is open to any API key; later pages require the Business plan.
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param cursor &#x60;cursor&#x60; from the previous page. Omit for the first page. Pages after the first require the Business plan. (optional)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return ApiResponse&lt;RetrieveTikTokUserVideosResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<RetrieveTikTokUserVideosResponse> retrieveTikTokUserVideosWithHttpInfo(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource) throws ApiException {
+        okhttp3.Call localVarCall = retrieveTikTokUserVideosValidateBeforeCall(uniqueId, cursor, xImageSource, xCaptionSource, null);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokUserVideosResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * Retrieve a TikTok user&#39;s videos and photo posts, newest first, by their unique ID (handle). Omit &#x60;cursor&#x60; for the first page; while &#x60;has_more&#x60; is true, pass the returned &#x60;cursor&#x60; back for the next. The first page is open to any API key; later pages require the Business plan.
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param cursor &#x60;cursor&#x60; from the previous page. Omit for the first page. Pages after the first require the Business plan. (optional)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param xCaptionSource Where returned caption (subtitle) URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokUserVideosAsync(@javax.annotation.Nonnull String uniqueId, @javax.annotation.Nullable String cursor, @javax.annotation.Nullable RouteImageSource xImageSource, @javax.annotation.Nullable String xCaptionSource, final ApiCallback<RetrieveTikTokUserVideosResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = retrieveTikTokUserVideosValidateBeforeCall(uniqueId, cursor, xImageSource, xCaptionSource, _callback);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokUserVideosResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for retrieveTikTokUsersCatalogNumericId
+     * @param numericId The numeric ID of the TikTok user (e.g. 7602356191083907865). (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokUsersCatalogNumericIdCall(@javax.annotation.Nonnull String numericId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/tiktok/users/catalog/numeric_ids/{numeric_id}"
+            .replace("{" + "numeric_id" + "}", localVarApiClient.escapeString(numericId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call retrieveTikTokUsersCatalogNumericIdValidateBeforeCall(@javax.annotation.Nonnull String numericId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'numericId' is set
+        if (numericId == null) {
+            throw new ApiException("Missing the required parameter 'numericId' when calling retrieveTikTokUsersCatalogNumericId(Async)");
+        }
+
+        return retrieveTikTokUsersCatalogNumericIdCall(numericId, _callback);
+
+    }
+
+    /**
+     * 
+     * Look a numeric TikTok user ID up in the TikTok users catalog, from any record our pipelines have stored, however old.  An ID the catalog has never seen answers 404; use the live user routes to resolve it from TikTok.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+     * @param numericId The numeric ID of the TikTok user (e.g. 7602356191083907865). (required)
+     * @return RetrieveTikTokUsersCatalogNumericIdResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public RetrieveTikTokUsersCatalogNumericIdResponse retrieveTikTokUsersCatalogNumericId(@javax.annotation.Nonnull String numericId) throws ApiException {
+        ApiResponse<RetrieveTikTokUsersCatalogNumericIdResponse> localVarResp = retrieveTikTokUsersCatalogNumericIdWithHttpInfo(numericId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * Look a numeric TikTok user ID up in the TikTok users catalog, from any record our pipelines have stored, however old.  An ID the catalog has never seen answers 404; use the live user routes to resolve it from TikTok.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+     * @param numericId The numeric ID of the TikTok user (e.g. 7602356191083907865). (required)
+     * @return ApiResponse&lt;RetrieveTikTokUsersCatalogNumericIdResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<RetrieveTikTokUsersCatalogNumericIdResponse> retrieveTikTokUsersCatalogNumericIdWithHttpInfo(@javax.annotation.Nonnull String numericId) throws ApiException {
+        okhttp3.Call localVarCall = retrieveTikTokUsersCatalogNumericIdValidateBeforeCall(numericId, null);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokUsersCatalogNumericIdResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * Look a numeric TikTok user ID up in the TikTok users catalog, from any record our pipelines have stored, however old.  An ID the catalog has never seen answers 404; use the live user routes to resolve it from TikTok.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+     * @param numericId The numeric ID of the TikTok user (e.g. 7602356191083907865). (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokUsersCatalogNumericIdAsync(@javax.annotation.Nonnull String numericId, final ApiCallback<RetrieveTikTokUsersCatalogNumericIdResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = retrieveTikTokUsersCatalogNumericIdValidateBeforeCall(numericId, _callback);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokUsersCatalogNumericIdResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for retrieveTikTokUsersCatalogUsername
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokUsersCatalogUsernameCall(@javax.annotation.Nonnull String uniqueId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/tiktok/users/catalog/usernames/{unique_id}"
+            .replace("{" + "unique_id" + "}", localVarApiClient.escapeString(uniqueId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call retrieveTikTokUsersCatalogUsernameValidateBeforeCall(@javax.annotation.Nonnull String uniqueId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'uniqueId' is set
+        if (uniqueId == null) {
+            throw new ApiException("Missing the required parameter 'uniqueId' when calling retrieveTikTokUsersCatalogUsername(Async)");
+        }
+
+        return retrieveTikTokUsersCatalogUsernameCall(uniqueId, _callback);
+
+    }
+
+    /**
+     * 
+     * Look a handle (unique_id) up in the TikTok users catalog: the user who most recently held it, from any record our pipelines have stored, however old.  The handle is matched exactly after normalization (a leading @ and letter case are ignored). A handle the catalog has never seen answers 404; use the live user routes to resolve it from TikTok.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @return RetrieveTikTokUsersCatalogUsernameResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public RetrieveTikTokUsersCatalogUsernameResponse retrieveTikTokUsersCatalogUsername(@javax.annotation.Nonnull String uniqueId) throws ApiException {
+        ApiResponse<RetrieveTikTokUsersCatalogUsernameResponse> localVarResp = retrieveTikTokUsersCatalogUsernameWithHttpInfo(uniqueId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * Look a handle (unique_id) up in the TikTok users catalog: the user who most recently held it, from any record our pipelines have stored, however old.  The handle is matched exactly after normalization (a leading @ and letter case are ignored). A handle the catalog has never seen answers 404; use the live user routes to resolve it from TikTok.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @return ApiResponse&lt;RetrieveTikTokUsersCatalogUsernameResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<RetrieveTikTokUsersCatalogUsernameResponse> retrieveTikTokUsersCatalogUsernameWithHttpInfo(@javax.annotation.Nonnull String uniqueId) throws ApiException {
+        okhttp3.Call localVarCall = retrieveTikTokUsersCatalogUsernameValidateBeforeCall(uniqueId, null);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokUsersCatalogUsernameResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * Look a handle (unique_id) up in the TikTok users catalog: the user who most recently held it, from any record our pipelines have stored, however old.  The handle is matched exactly after normalization (a leading @ and letter case are ignored). A handle the catalog has never seen answers 404; use the live user routes to resolve it from TikTok.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+     * @param uniqueId The unique ID (handle) of the TikTok user. (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveTikTokUsersCatalogUsernameAsync(@javax.annotation.Nonnull String uniqueId, final ApiCallback<RetrieveTikTokUsersCatalogUsernameResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = retrieveTikTokUsersCatalogUsernameValidateBeforeCall(uniqueId, _callback);
+        Type localVarReturnType = new TypeToken<RetrieveTikTokUsersCatalogUsernameResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for searchTikTokUsersCatalog
+     * @param query The handle or display name text to search for: 3 to 256 characters. (required)
+     * @param match The one field the query is matched against: &#x60;unique_id&#x60; (the handle) or &#x60;nickname&#x60; (the display name). Defaults to &#x60;unique_id&#x60;. (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call searchTikTokUsersCatalogCall(@javax.annotation.Nonnull String query, @javax.annotation.Nullable UserCatalogSearchMatch match, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/tiktok/users/catalog/search";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (query != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("query", query));
+        }
+
+        if (match != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("match", match));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call searchTikTokUsersCatalogValidateBeforeCall(@javax.annotation.Nonnull String query, @javax.annotation.Nullable UserCatalogSearchMatch match, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'query' is set
+        if (query == null) {
+            throw new ApiException("Missing the required parameter 'query' when calling searchTikTokUsersCatalog(Async)");
+        }
+
+        return searchTikTokUsersCatalogCall(query, match, _callback);
+
+    }
+
+    /**
+     * 
+     * Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by &#x60;match&#x60;: the handle (&#x60;unique_id&#x60;, the default) or the display name (&#x60;nickname&#x60;). A search never matches the other field.  The match is a case-insensitive substring match served by the catalog&#39;s trigram index, so the query must be at least 3 characters. Results are ranked exact match first, then prefix match, then substring match; ties go to the higher follower count, then to the more recently updated record. At most 10 users are returned.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+     * @param query The handle or display name text to search for: 3 to 256 characters. (required)
+     * @param match The one field the query is matched against: &#x60;unique_id&#x60; (the handle) or &#x60;nickname&#x60; (the display name). Defaults to &#x60;unique_id&#x60;. (optional)
+     * @return SearchTikTokUsersCatalogResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public SearchTikTokUsersCatalogResponse searchTikTokUsersCatalog(@javax.annotation.Nonnull String query, @javax.annotation.Nullable UserCatalogSearchMatch match) throws ApiException {
+        ApiResponse<SearchTikTokUsersCatalogResponse> localVarResp = searchTikTokUsersCatalogWithHttpInfo(query, match);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by &#x60;match&#x60;: the handle (&#x60;unique_id&#x60;, the default) or the display name (&#x60;nickname&#x60;). A search never matches the other field.  The match is a case-insensitive substring match served by the catalog&#39;s trigram index, so the query must be at least 3 characters. Results are ranked exact match first, then prefix match, then substring match; ties go to the higher follower count, then to the more recently updated record. At most 10 users are returned.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+     * @param query The handle or display name text to search for: 3 to 256 characters. (required)
+     * @param match The one field the query is matched against: &#x60;unique_id&#x60; (the handle) or &#x60;nickname&#x60; (the display name). Defaults to &#x60;unique_id&#x60;. (optional)
+     * @return ApiResponse&lt;SearchTikTokUsersCatalogResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<SearchTikTokUsersCatalogResponse> searchTikTokUsersCatalogWithHttpInfo(@javax.annotation.Nonnull String query, @javax.annotation.Nullable UserCatalogSearchMatch match) throws ApiException {
+        okhttp3.Call localVarCall = searchTikTokUsersCatalogValidateBeforeCall(query, match, null);
+        Type localVarReturnType = new TypeToken<SearchTikTokUsersCatalogResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * Search the TikTok users catalog: every user our pipelines have recorded, matched on ONE field chosen by &#x60;match&#x60;: the handle (&#x60;unique_id&#x60;, the default) or the display name (&#x60;nickname&#x60;). A search never matches the other field.  The match is a case-insensitive substring match served by the catalog&#39;s trigram index, so the query must be at least 3 characters. Results are ranked exact match first, then prefix match, then substring match; ties go to the higher follower count, then to the more recently updated record. At most 10 users are returned.  This is a special route, it does NOT fetch data live, and therefore does not count to your hourly/daily rate limits.
+     * @param query The handle or display name text to search for: 3 to 256 characters. (required)
+     * @param match The one field the query is matched against: &#x60;unique_id&#x60; (the handle) or &#x60;nickname&#x60; (the display name). Defaults to &#x60;unique_id&#x60;. (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call searchTikTokUsersCatalogAsync(@javax.annotation.Nonnull String query, @javax.annotation.Nullable UserCatalogSearchMatch match, final ApiCallback<SearchTikTokUsersCatalogResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = searchTikTokUsersCatalogValidateBeforeCall(query, match, _callback);
+        Type localVarReturnType = new TypeToken<SearchTikTokUsersCatalogResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

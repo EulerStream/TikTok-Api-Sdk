@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -48,7 +48,7 @@ import com.eulerstream.JSON;
 /**
  * Per-gift sponsorship progress entry (&#x60;data.current_user_progress[giftId]&#x60;).
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-09-21T01:30:55.330854-04:00[America/Toronto]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T22:07:30.702042089Z[Etc/UTC]", comments = "Generator version: 7.24.0")
 public class GiftGalleryProgressItem {
   public static final String SERIALIZED_NAME_SPONSOR_ID = "sponsor_id";
   @SerializedName(SERIALIZED_NAME_SPONSOR_ID)

@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -14,7 +14,6 @@
 package com.eulerstream.api;
 
 import com.eulerstream.ApiException;
-import com.eulerstream.model.CaptchaCreditsResponse;
 import java.io.File;
 import com.eulerstream.model.IconCaptchaResponse;
 import com.eulerstream.model.PuzzleCaptchaResponse;
@@ -86,17 +85,6 @@ public class TikTokCaptchasApiTest {
         File outerImage = null;
         File innerImage = null;
         WhirlCaptchaResponse response = api.completeWhirlCaptcha(outerImage, innerImage);
-        // TODO: test validations
-    }
-
-    /**
-     * Retrieve the rate limits for the provided API key.  This route is deprecated as CAPTCHAs are no longer billed for usage.
-     *
-     * @throws ApiException if the Api call fails
-     */
-    @Test
-    public void retrieveCaptchaCreditsTest() throws ApiException {
-        CaptchaCreditsResponse response = api.retrieveCaptchaCredits();
         // TODO: test validations
     }
 

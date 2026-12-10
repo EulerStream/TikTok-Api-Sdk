@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -52,7 +52,7 @@ public class TikTokLiveAlertTargetsApiTest {
     }
 
     /**
-     * Delete an alert target from the Sign API
+     * Delete an alert target from the Euler Stream API
      *
      * @throws ApiException if the Api call fails
      */

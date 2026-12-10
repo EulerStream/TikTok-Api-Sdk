@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -37,6 +37,7 @@ import com.eulerstream.model.WebcastFetchPlatform;
 import com.eulerstream.model.WebcastLanguage;
 import com.eulerstream.model.WebcastRoomChatRouteResponse;
 import com.eulerstream.model.WebcastRoomInfoByRoomIdRouteResponse;
+import com.eulerstream.model.WebcastRoomRankingsResponse;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -193,7 +194,7 @@ public class TikTokLiveRoomsApi {
 
     /**
      * 
-     * Fetch the WebSocket URL &amp; first payload for a TikTok LIVE Room given a Room ID.  **Authentication (Optional):** Anonymous access is supported. For authenticated requests, provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+     * Fetch the WebSocket URL &amp; first payload for a TikTok LIVE Room given a Room ID.  **Authentication (Optional):** Anonymous access is supported. For authenticated requests, provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.  With a JWT, encode the session in the JWT instead (&#x60;websockets.config.oauthToken&#x60;, or &#x60;sessionId&#x60; and &#x60;ttTargetIdc&#x60;); a JWT request may not send these headers. The &#x60;mobile&#x60; platform requires a session.
      * @param roomId The room ID to fetch the Webcast URL for. Must be a numeric string. (required)
      * @param client The client library identifier. Used for metrics. (optional, default to ttlive-other)
      * @param cursor Starting cursor for the webcast connection, if any (optional)
@@ -221,7 +222,7 @@ public class TikTokLiveRoomsApi {
 
     /**
      * 
-     * Fetch the WebSocket URL &amp; first payload for a TikTok LIVE Room given a Room ID.  **Authentication (Optional):** Anonymous access is supported. For authenticated requests, provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+     * Fetch the WebSocket URL &amp; first payload for a TikTok LIVE Room given a Room ID.  **Authentication (Optional):** Anonymous access is supported. For authenticated requests, provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.  With a JWT, encode the session in the JWT instead (&#x60;websockets.config.oauthToken&#x60;, or &#x60;sessionId&#x60; and &#x60;ttTargetIdc&#x60;); a JWT request may not send these headers. The &#x60;mobile&#x60; platform requires a session.
      * @param roomId The room ID to fetch the Webcast URL for. Must be a numeric string. (required)
      * @param client The client library identifier. Used for metrics. (optional, default to ttlive-other)
      * @param cursor Starting cursor for the webcast connection, if any (optional)
@@ -250,7 +251,7 @@ public class TikTokLiveRoomsApi {
 
     /**
      *  (asynchronously)
-     * Fetch the WebSocket URL &amp; first payload for a TikTok LIVE Room given a Room ID.  **Authentication (Optional):** Anonymous access is supported. For authenticated requests, provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+     * Fetch the WebSocket URL &amp; first payload for a TikTok LIVE Room given a Room ID.  **Authentication (Optional):** Anonymous access is supported. For authenticated requests, provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.  With a JWT, encode the session in the JWT instead (&#x60;websockets.config.oauthToken&#x60;, or &#x60;sessionId&#x60; and &#x60;ttTargetIdc&#x60;); a JWT request may not send these headers. The &#x60;mobile&#x60; platform requires a session.
      * @param roomId The room ID to fetch the Webcast URL for. Must be a numeric string. (required)
      * @param client The client library identifier. Used for metrics. (optional, default to ttlive-other)
      * @param cursor Starting cursor for the webcast connection, if any (optional)
@@ -571,6 +572,185 @@ public class TikTokLiveRoomsApi {
 
         okhttp3.Call localVarCall = retrieveRoomInfoByRoomIdValidateBeforeCall(roomId, xImageSource, _callback);
         Type localVarReturnType = new TypeToken<WebcastRoomInfoByRoomIdRouteResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for retrieveRoomRankings
+     * @param roomId The numeric room ID of the LIVE. (required)
+     * @param anchorId The numeric user ID of the room&#39;s host. (required)
+     * @param xOauthToken OAuth access token for session resolution (optional)
+     * @param xCookieHeader Cookie header containing sessionid and tt-target-idc (optional)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveRoomRankingsCall(@javax.annotation.Nonnull String roomId, @javax.annotation.Nonnull String anchorId, @javax.annotation.Nullable String xOauthToken, @javax.annotation.Nullable String xCookieHeader, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/webcast/rooms/{room_id}/rankings"
+            .replace("{" + "room_id" + "}", localVarApiClient.escapeString(roomId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (anchorId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("anchor_id", anchorId));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (xOauthToken != null) {
+            localVarHeaderParams.put("x-oauth-token", localVarApiClient.parameterToString(xOauthToken));
+        }
+
+
+        if (xCookieHeader != null) {
+            localVarHeaderParams.put("x-cookie-header", localVarApiClient.parameterToString(xCookieHeader));
+        }
+
+
+        if (xImageSource != null) {
+            localVarHeaderParams.put("x-image-source", localVarApiClient.parameterToString(xImageSource));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call retrieveRoomRankingsValidateBeforeCall(@javax.annotation.Nonnull String roomId, @javax.annotation.Nonnull String anchorId, @javax.annotation.Nullable String xOauthToken, @javax.annotation.Nullable String xCookieHeader, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'roomId' is set
+        if (roomId == null) {
+            throw new ApiException("Missing the required parameter 'roomId' when calling retrieveRoomRankings(Async)");
+        }
+
+        // verify the required parameter 'anchorId' is set
+        if (anchorId == null) {
+            throw new ApiException("Missing the required parameter 'anchorId' when calling retrieveRoomRankings(Async)");
+        }
+
+        return retrieveRoomRankingsCall(roomId, anchorId, xOauthToken, xCookieHeader, xImageSource, _callback);
+
+    }
+
+    /**
+     * 
+     * Retrieve the top viewers of a TikTok LIVE room: who is watching and how many coins each has given this LIVE, ranked. &#x60;total&#x60; is the audience count TikTok reports; &#x60;ranks&#x60; lists only the viewers it ranks.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+     * @param roomId The numeric room ID of the LIVE. (required)
+     * @param anchorId The numeric user ID of the room&#39;s host. (required)
+     * @param xOauthToken OAuth access token for session resolution (optional)
+     * @param xCookieHeader Cookie header containing sessionid and tt-target-idc (optional)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return WebcastRoomRankingsResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public WebcastRoomRankingsResponse retrieveRoomRankings(@javax.annotation.Nonnull String roomId, @javax.annotation.Nonnull String anchorId, @javax.annotation.Nullable String xOauthToken, @javax.annotation.Nullable String xCookieHeader, @javax.annotation.Nullable RouteImageSource xImageSource) throws ApiException {
+        ApiResponse<WebcastRoomRankingsResponse> localVarResp = retrieveRoomRankingsWithHttpInfo(roomId, anchorId, xOauthToken, xCookieHeader, xImageSource);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * Retrieve the top viewers of a TikTok LIVE room: who is watching and how many coins each has given this LIVE, ranked. &#x60;total&#x60; is the audience count TikTok reports; &#x60;ranks&#x60; lists only the viewers it ranks.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+     * @param roomId The numeric room ID of the LIVE. (required)
+     * @param anchorId The numeric user ID of the room&#39;s host. (required)
+     * @param xOauthToken OAuth access token for session resolution (optional)
+     * @param xCookieHeader Cookie header containing sessionid and tt-target-idc (optional)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @return ApiResponse&lt;WebcastRoomRankingsResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<WebcastRoomRankingsResponse> retrieveRoomRankingsWithHttpInfo(@javax.annotation.Nonnull String roomId, @javax.annotation.Nonnull String anchorId, @javax.annotation.Nullable String xOauthToken, @javax.annotation.Nullable String xCookieHeader, @javax.annotation.Nullable RouteImageSource xImageSource) throws ApiException {
+        okhttp3.Call localVarCall = retrieveRoomRankingsValidateBeforeCall(roomId, anchorId, xOauthToken, xCookieHeader, xImageSource, null);
+        Type localVarReturnType = new TypeToken<WebcastRoomRankingsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * Retrieve the top viewers of a TikTok LIVE room: who is watching and how many coins each has given this LIVE, ranked. &#x60;total&#x60; is the audience count TikTok reports; &#x60;ranks&#x60; lists only the viewers it ranks.  **Authentication:** Provide exactly one of the following headers: - &#x60;x-oauth-token&#x60;: An OAuth access token. The sessionId and ttTargetIdc are resolved from the stored OAuth session. [Read More](https://www.eulerstream.com/docs/oauth) - &#x60;x-cookie-header&#x60;: A cookie header string containing &#x60;sessionid&#x60; and &#x60;tt-target-idc&#x60; cookies from TikTok.
+     * @param roomId The numeric room ID of the LIVE. (required)
+     * @param anchorId The numeric user ID of the room&#39;s host. (required)
+     * @param xOauthToken OAuth access token for session resolution (optional)
+     * @param xCookieHeader Cookie header containing sessionid and tt-target-idc (optional)
+     * @param xImageSource Where returned image URLs are served from (ORIGIN, CDN, CDN_CNAME). (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+        <tr><td> 503 </td><td> Service Unavailable </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call retrieveRoomRankingsAsync(@javax.annotation.Nonnull String roomId, @javax.annotation.Nonnull String anchorId, @javax.annotation.Nullable String xOauthToken, @javax.annotation.Nullable String xCookieHeader, @javax.annotation.Nullable RouteImageSource xImageSource, final ApiCallback<WebcastRoomRankingsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = retrieveRoomRankingsValidateBeforeCall(roomId, anchorId, xOauthToken, xCookieHeader, xImageSource, _callback);
+        Type localVarReturnType = new TypeToken<WebcastRoomRankingsResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

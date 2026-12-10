@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -27,8 +27,12 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import com.eulerstream.model.DecryptEDataBody;
+import com.eulerstream.model.DecryptEDataResponse;
 import com.eulerstream.model.DecryptEcDataBody;
 import com.eulerstream.model.DecryptEcDataResponse;
+import com.eulerstream.model.DecryptShopBsRtDataBody;
+import com.eulerstream.model.DecryptShopBsRtDataResponse;
 import com.eulerstream.model.DecryptStrDataBody;
 import com.eulerstream.model.DecryptStrDataResponse;
 import com.eulerstream.model.DecryptXDynosaurBody;
@@ -85,6 +89,141 @@ public class TikTokSigningApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for decryptTikTokEData
+     * @param decryptEDataBody The payload to decrypt (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call decryptTikTokEDataCall(@javax.annotation.Nonnull DecryptEDataBody decryptEDataBody, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = decryptEDataBody;
+
+        // create path and map variables
+        String localVarPath = "/tiktok/signing/decrypt/e-data";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call decryptTikTokEDataValidateBeforeCall(@javax.annotation.Nonnull DecryptEDataBody decryptEDataBody, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'decryptEDataBody' is set
+        if (decryptEDataBody == null) {
+            throw new ApiException("Missing the required parameter 'decryptEDataBody' when calling decryptTikTokEData(Async)");
+        }
+
+        return decryptTikTokEDataCall(decryptEDataBody, _callback);
+
+    }
+
+    /**
+     * 
+     * Decrypt a TikTok captcha &#x60;edata&#x60; payload into the JSON object it carries.
+     * @param decryptEDataBody The payload to decrypt (required)
+     * @return DecryptEDataResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public DecryptEDataResponse decryptTikTokEData(@javax.annotation.Nonnull DecryptEDataBody decryptEDataBody) throws ApiException {
+        ApiResponse<DecryptEDataResponse> localVarResp = decryptTikTokEDataWithHttpInfo(decryptEDataBody);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * Decrypt a TikTok captcha &#x60;edata&#x60; payload into the JSON object it carries.
+     * @param decryptEDataBody The payload to decrypt (required)
+     * @return ApiResponse&lt;DecryptEDataResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<DecryptEDataResponse> decryptTikTokEDataWithHttpInfo(@javax.annotation.Nonnull DecryptEDataBody decryptEDataBody) throws ApiException {
+        okhttp3.Call localVarCall = decryptTikTokEDataValidateBeforeCall(decryptEDataBody, null);
+        Type localVarReturnType = new TypeToken<DecryptEDataResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * Decrypt a TikTok captcha &#x60;edata&#x60; payload into the JSON object it carries.
+     * @param decryptEDataBody The payload to decrypt (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call decryptTikTokEDataAsync(@javax.annotation.Nonnull DecryptEDataBody decryptEDataBody, final ApiCallback<DecryptEDataResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = decryptTikTokEDataValidateBeforeCall(decryptEDataBody, _callback);
+        Type localVarReturnType = new TypeToken<DecryptEDataResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for decryptTikTokEcData
      * @param decryptEcDataBody The payload to decode (required)
@@ -217,6 +356,141 @@ public class TikTokSigningApi {
 
         okhttp3.Call localVarCall = decryptTikTokEcDataValidateBeforeCall(decryptEcDataBody, _callback);
         Type localVarReturnType = new TypeToken<DecryptEcDataResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for decryptTikTokShopBsRtData
+     * @param decryptShopBsRtDataBody The payload and original request metadata (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call decryptTikTokShopBsRtDataCall(@javax.annotation.Nonnull DecryptShopBsRtDataBody decryptShopBsRtDataBody, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = decryptShopBsRtDataBody;
+
+        // create path and map variables
+        String localVarPath = "/tiktok/signing/decrypt/shop-bs-rt-data";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "api_key_query", "api_key_header" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call decryptTikTokShopBsRtDataValidateBeforeCall(@javax.annotation.Nonnull DecryptShopBsRtDataBody decryptShopBsRtDataBody, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'decryptShopBsRtDataBody' is set
+        if (decryptShopBsRtDataBody == null) {
+            throw new ApiException("Missing the required parameter 'decryptShopBsRtDataBody' when calling decryptTikTokShopBsRtData(Async)");
+        }
+
+        return decryptTikTokShopBsRtDataCall(decryptShopBsRtDataBody, _callback);
+
+    }
+
+    /**
+     * 
+     * Decrypt a TikTok Shop bs-rt payload into its named fingerprint fields using the original request metadata.
+     * @param decryptShopBsRtDataBody The payload and original request metadata (required)
+     * @return DecryptShopBsRtDataResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public DecryptShopBsRtDataResponse decryptTikTokShopBsRtData(@javax.annotation.Nonnull DecryptShopBsRtDataBody decryptShopBsRtDataBody) throws ApiException {
+        ApiResponse<DecryptShopBsRtDataResponse> localVarResp = decryptTikTokShopBsRtDataWithHttpInfo(decryptShopBsRtDataBody);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * Decrypt a TikTok Shop bs-rt payload into its named fingerprint fields using the original request metadata.
+     * @param decryptShopBsRtDataBody The payload and original request metadata (required)
+     * @return ApiResponse&lt;DecryptShopBsRtDataResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<DecryptShopBsRtDataResponse> decryptTikTokShopBsRtDataWithHttpInfo(@javax.annotation.Nonnull DecryptShopBsRtDataBody decryptShopBsRtDataBody) throws ApiException {
+        okhttp3.Call localVarCall = decryptTikTokShopBsRtDataValidateBeforeCall(decryptShopBsRtDataBody, null);
+        Type localVarReturnType = new TypeToken<DecryptShopBsRtDataResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * Decrypt a TikTok Shop bs-rt payload into its named fingerprint fields using the original request metadata.
+     * @param decryptShopBsRtDataBody The payload and original request metadata (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Ok </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too Many Requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> Internal Server Error </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call decryptTikTokShopBsRtDataAsync(@javax.annotation.Nonnull DecryptShopBsRtDataBody decryptShopBsRtDataBody, final ApiCallback<DecryptShopBsRtDataResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = decryptTikTokShopBsRtDataValidateBeforeCall(decryptShopBsRtDataBody, _callback);
+        Type localVarReturnType = new TypeToken<DecryptShopBsRtDataResponse>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -719,7 +993,7 @@ public class TikTokSigningApi {
 
     /**
      * 
-     * Sign a non-LIVE TikTok URL. This is NOT available to customers in any public package, and access is approved on a case-by-case basis.
+     * Sign a TikTok URL. A Pro plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
      * @param signTikTokUrlBody Config for the signature generation (required)
      * @param client The TikTokLive client making the request (optional, default to ttlive-other)
      * @return SignTikTokUrlResponse
@@ -740,7 +1014,7 @@ public class TikTokSigningApi {
 
     /**
      * 
-     * Sign a non-LIVE TikTok URL. This is NOT available to customers in any public package, and access is approved on a case-by-case basis.
+     * Sign a TikTok URL. A Pro plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
      * @param signTikTokUrlBody Config for the signature generation (required)
      * @param client The TikTokLive client making the request (optional, default to ttlive-other)
      * @return ApiResponse&lt;SignTikTokUrlResponse&gt;
@@ -762,7 +1036,7 @@ public class TikTokSigningApi {
 
     /**
      *  (asynchronously)
-     * Sign a non-LIVE TikTok URL. This is NOT available to customers in any public package, and access is approved on a case-by-case basis.
+     * Sign a TikTok URL. A Pro plan signs the TikTok LIVE chat, feed, like, gift send, gift list and share routes; the TikTok Signature Access add-on signs any TikTok LIVE webcast or TikTok web URL except /passport.
      * @param signTikTokUrlBody Config for the signature generation (required)
      * @param client The TikTokLive client making the request (optional, default to ttlive-other)
      * @param _callback The callback to be executed when the API call finishes

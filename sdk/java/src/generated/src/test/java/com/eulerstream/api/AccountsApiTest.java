@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -48,7 +48,7 @@ public class AccountsApiTest {
     }
 
     /**
-     * Retrieve an account from the Sign API
+     * Retrieve an account from the Euler Stream API
      *
      * @throws ApiException if the Api call fails
      */

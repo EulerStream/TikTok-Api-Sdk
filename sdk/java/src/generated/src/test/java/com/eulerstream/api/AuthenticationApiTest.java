@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -14,11 +14,11 @@
 package com.eulerstream.api;
 
 import com.eulerstream.ApiException;
-import com.eulerstream.model.CreateJWTRequest;
 import com.eulerstream.model.CreateJWTResponse;
 import com.eulerstream.model.CreateKeyPayload;
 import com.eulerstream.model.CreateKeyResponse;
 import com.eulerstream.model.DeleteKeyResponse;
+import com.eulerstream.model.JWTConfiguration;
 import com.eulerstream.model.ListKeysResponse;
 import com.eulerstream.model.RetrieveAccountSelf429Response;
 import com.eulerstream.model.RetrieveAccountSelf500Response;
@@ -49,8 +49,8 @@ public class AuthenticationApiTest {
     @Test
     public void createJWTTest() throws ApiException {
         Double accountId = null;
-        CreateJWTRequest createJWTRequest = null;
-        CreateJWTResponse response = api.createJWT(accountId, createJWTRequest);
+        JWTConfiguration jwTConfiguration = null;
+        CreateJWTResponse response = api.createJWT(accountId, jwTConfiguration);
         // TODO: test validations
     }
 

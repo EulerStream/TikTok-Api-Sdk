@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -14,8 +14,8 @@
 package com.eulerstream.model;
 
 import com.eulerstream.model.AvailableWebcastRankName;
+import com.eulerstream.model.UserDayHistoryResponseUser;
 import com.eulerstream.model.UserHistoryPoint;
-import com.eulerstream.model.UserHistoryResponseUser;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;

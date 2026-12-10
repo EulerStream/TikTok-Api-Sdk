@@ -1,6 +1,6 @@
 /*
- * Euler Stream Sign API
- * Sign Server API Documentation
+ * Euler Stream API
+ * Euler Stream API Documentation
  *
  * The version of the OpenAPI document: dev
  * 
@@ -68,8 +68,8 @@ public class TikTokLiveAgenciesApiTest {
      */
     @Test
     public void retrieveAgencyByAnchorIdTest() throws ApiException {
-        String anchorId = null;
-        AgencyCatalogEntryResponse response = api.retrieveAgencyByAnchorId(anchorId);
+        String numericId = null;
+        AgencyCatalogEntryResponse response = api.retrieveAgencyByAnchorId(numericId);
         // TODO: test validations
     }
 
